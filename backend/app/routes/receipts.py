@@ -526,26 +526,58 @@ def parse_ocr_text_heuristics(text: str) -> dict:
     }
 
 
+ALLOWED_RECEIPT_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".pdf"}
+MAX_RECEIPT_SIZE_BYTES = 10 * 1024 * 1024 # 10 MB maximum
+
 # -------------------------------------------------------------
 # MAIN ENDPOINT
 # -------------------------------------------------------------
 @router.post("", response_model=schemas.ReceiptDraftResponse)
-def scan_receipt(
+async def scan_receipt(
     file: UploadFile = File(...),
     current_user: models.User = Depends(auth.get_current_user),
     db: Session = Depends(get_db)
 ):
-    # Ensure upload directory exists
-    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+    # Ensure upload directory exists and is absolute
+    upload_dir = os.path.abspath(settings.UPLOAD_DIR)
+    os.makedirs(upload_dir, exist_ok=True)
     
-    # Save file locally
-    file_extension = os.path.splitext(file.filename)[1]
-    filename = f"receipt_{current_user.id}_{int(datetime.utcnow().timestamp())}{file_extension}"
-    file_path = os.path.join(settings.UPLOAD_DIR, filename)
+    # 1. Sanitize file extension
+    original_name = file.filename or "receipt"
+    file_extension = os.path.splitext(original_name)[1].lower()
+    if file_extension not in ALLOWED_RECEIPT_EXTENSIONS:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Unsupported file type '{file_extension}'. Allowed formats: JPG, JPEG, PNG, WEBP, PDF."
+        )
+
+    # 2. Check and enforce file size limit
+    file_content = await file.read()
+    if len(file_content) > MAX_RECEIPT_SIZE_BYTES:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"File exceeds maximum allowed size of 10 MB."
+        )
+    if len(file_content) == 0:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Uploaded file is empty."
+        )
+
+    # 3. Save with isolated system-controlled filename
+    safe_filename = f"receipt_{current_user.id}_{int(datetime.utcnow().timestamp())}_{os.urandom(4).hex()}{file_extension}"
+    file_path = os.path.join(upload_dir, safe_filename)
+
+    # Verify path sits strictly within upload_dir (Path traversal defense)
+    if not os.path.abspath(file_path).startswith(upload_dir):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid upload path destination."
+        )
     
     try:
         with open(file_path, "wb") as buffer:
-            shutil.copyfileobj(file.file, buffer)
+            buffer.write(file_content)
     except Exception as e:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -651,11 +683,19 @@ def confirm_receipt(
     db.add(new_expense)
     db.flush() # flush to get new_expense.id
 
-    # 3. Save receipt record linked to expense
+    # 3. Sanitize and validate image_path belongs inside UPLOAD_DIR
+    clean_image_path = None
+    if confirm_in.image_path:
+        upload_dir = os.path.abspath(settings.UPLOAD_DIR)
+        target_path = os.path.abspath(confirm_in.image_path)
+        if target_path.startswith(upload_dir) and os.path.exists(target_path):
+            clean_image_path = target_path
+
+    # 4. Save receipt record linked to expense
     new_receipt = models.Receipt(
         expense_id=new_expense.id,
         user_id=current_user.id,
-        image_path=confirm_in.image_path,
+        image_path=clean_image_path,
         raw_ocr_text=confirm_in.raw_ocr_text,
         verified=True
     )

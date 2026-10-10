@@ -3,6 +3,7 @@ import json
 import time
 import urllib.request
 import urllib.error
+import urllib.parse
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -13,8 +14,10 @@ from app.config import settings
 
 router = APIRouter(prefix="/insights", tags=["AI Analyst Insights"])
 
+ALLOWED_LOCAL_GATEWAYS = {"127.0.0.1", "localhost", "host.docker.internal", "192.168.65.254"}
+
 def build_candidate_urls(base_url: str, default_port: int, path_suffix: str) -> list[str]:
-    """Generates candidate URLs for local LLMs to resolve Docker vs Host networking seamlessly."""
+    """Generates candidate URLs for local LLMs strictly adhering to loopback/gateway validation."""
     raw = (base_url or "").strip()
     candidates = []
 
@@ -29,12 +32,14 @@ def build_candidate_urls(base_url: str, default_port: int, path_suffix: str) -> 
                 normalized = normalized[:-len(suffix)].rstrip("/")
                 break
 
-        root_url = normalized
-        candidates.append(f"{root_url}{path_suffix}")
+        # Validate host portion belongs to loopback / local network
+        parsed = urllib.parse.urlparse(normalized)
+        host = (parsed.hostname or "").lower()
+        if host in ALLOWED_LOCAL_GATEWAYS or host.startswith("127."):
+            candidates.append(f"{normalized}{path_suffix}")
 
-    # Standard Docker and local gateways (fast and reliable only)
-    gateways = ["host.docker.internal", "192.168.65.254", "127.0.0.1", "localhost"]
-    for gw in gateways:
+    # Standard Docker and local gateways (loopback only)
+    for gw in ["127.0.0.1", "localhost", "host.docker.internal"]:
         candidates.append(f"http://{gw}:{default_port}{path_suffix}")
 
     # Remove duplicates preserving order

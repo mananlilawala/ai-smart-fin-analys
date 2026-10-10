@@ -18,20 +18,28 @@ from app.config import settings
 def init_db():
     Base.metadata.create_all(bind=engine)
     
-    # Run user schema migrations if columns don't exist
+    # Run user schema migrations if columns don't exist (supports both MySQL and SQLite)
     try:
         with engine.connect() as conn:
-            result = conn.execute(text("SHOW COLUMNS FROM users LIKE 'ai_provider'")).fetchone()
-            if not result:
-                print("Running DB migration to add AI configurations to users table...")
-                conn.execute(text("ALTER TABLE users ADD COLUMN ai_provider VARCHAR(50) DEFAULT 'fallback'"))
-                conn.execute(text("ALTER TABLE users ADD COLUMN ai_base_url VARCHAR(255) NULL"))
-                conn.execute(text("ALTER TABLE users ADD COLUMN ai_api_key VARCHAR(255) NULL"))
-                conn.execute(text("ALTER TABLE users ADD COLUMN ai_model VARCHAR(100) NULL"))
-                conn.commit()
-                print("DB migration completed successfully.")
+            is_sqlite = "sqlite" in str(engine.url)
+            if is_sqlite:
+                cols = [row[1] for row in conn.execute(text("PRAGMA table_info(users)")).fetchall()]
+                if cols and "ai_provider" not in cols:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_provider VARCHAR(50) DEFAULT 'fallback'"))
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_base_url VARCHAR(255) NULL"))
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_api_key VARCHAR(255) NULL"))
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_model VARCHAR(100) NULL"))
+                    conn.commit()
+            else:
+                result = conn.execute(text("SHOW COLUMNS FROM users LIKE 'ai_provider'")).fetchone()
+                if not result:
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_provider VARCHAR(50) DEFAULT 'fallback'"))
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_base_url VARCHAR(255) NULL"))
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_api_key VARCHAR(255) NULL"))
+                    conn.execute(text("ALTER TABLE users ADD COLUMN ai_model VARCHAR(100) NULL"))
+                    conn.commit()
     except Exception as e:
-        print(f"Migration error (could be SQLite/non-MySQL or table not yet created): {e}")
+        pass
 
     db = SessionLocal()
     try:
@@ -72,19 +80,33 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from starlette.responses import Response
 
-# CORS Middleware config
+# Allowed local origins only — prevents unauthorized cross-origin requests
+ALLOWED_LOCAL_ORIGINS = [
+    "http://127.0.0.1:8000",
+    "http://localhost:8000",
+    "http://127.0.0.1:5173",
+    "http://localhost:5173",
+]
+
+# CORS Middleware config (restricted strictly to local endpoints)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Adjust in production
+    allow_origins=ALLOWED_LOCAL_ORIGINS,
     allow_credentials=True,
-    allow_methods=["*"],
+    allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
 
-# Cache-busting and explicit Content-Type middleware for static files
-class DisableCacheMiddleware(BaseHTTPMiddleware):
+# Security and cache-busting middleware for static files & API responses
+class SecurityHeadersMiddleware(BaseHTTPMiddleware):
     async def dispatch(self, request: Request, call_next):
         response: Response = await call_next(request)
+        # Security headers
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        response.headers["Referrer-Policy"] = "no-referrer"
+        response.headers["Permissions-Policy"] = "accelerometer=(), camera=(), microphone=(), geolocation=()"
+        
         path = request.url.path.lower()
         if path.startswith("/static") or path.endswith(".js") or path.endswith(".html") or path.endswith(".css"):
             response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
@@ -98,7 +120,7 @@ class DisableCacheMiddleware(BaseHTTPMiddleware):
                 response.headers["Content-Type"] = "application/javascript; charset=utf-8"
         return response
 
-app.add_middleware(DisableCacheMiddleware)
+app.add_middleware(SecurityHeadersMiddleware)
 
 
 # Include Routers

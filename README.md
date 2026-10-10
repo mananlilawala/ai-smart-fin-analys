@@ -139,11 +139,28 @@ The platform supports offline, private AI intelligence without sending your fina
 
 ---
 
-## 🔒 Security & Privacy Policy
+## 🔒 Security, Privacy & Threat Model
 
-- **No Third-Party Telemetry**: There is no analytics tracking or telemetry SDKs installed.
-- **Excluded Sensitive Files**: `.gitignore` strictly ignores local databases (`*.db`, `*.sqlite`), uploaded receipt files, credentials, and virtual environments.
-- **Local OCR & ML**: OCR text recognition and stats run locally in your environment.
+- **Zero Third-Party Telemetry**: There is no analytics tracking (no Google Analytics, Sentry, Mixpanel, or PostHog). Zero network tracking calls are made.
+- **Strict Localhost Binding**: The application binds exclusively to `127.0.0.1` by default and does not expose ports to the local network or internet.
+- **Restricted CORS**: Cross-origin requests are limited strictly to local endpoints (`http://127.0.0.1:8000`, `http://localhost:8000`, `http://127.0.0.1:5173`).
+- **File Upload Protection**: Uploads are restricted to allowlisted formats (`.jpg`, `.jpeg`, `.png`, `.webp`, `.pdf`) and capped at 10 MB. Files are assigned randomized system filenames in an isolated folder to prevent path traversal (`../`) attacks.
+- **Local Secret & Key Storage**: AI API keys and JWT secrets are stored locally in the environment or user database and never exposed in client logs or repository commits.
+- **True Offline Mode**: All core CSS/JS frameworks (Bootstrap, Chart.js, FontAwesome) are bundled locally in `frontend/vendor`. All transaction math, forecasting, budgeting, and OCR operate without active internet connection.
+- **Local Storage Limitations & Disclaimers**: While local storage protects your financial data from cloud leaks and third-party tracking, it does not defend against local host compromise (malware with file access, unencrypted disk theft). For high-security environments, operating on an encrypted filesystem (BitLocker / FileVault / LUKS) and maintaining encrypted offline backups is recommended.
+
+---
+
+## 🧪 Clean-Install Verification
+
+To verify that your installation is 100% operational with SQLite and zero external network dependencies:
+
+```powershell
+cd backend
+python verify_clean_install.py
+```
+
+This automated suite tests registration, auth, transaction CRUD, budget calculation, what-if simulations, synthetic receipt upload, and deterministic offline AI reports.
 
 ---
 
