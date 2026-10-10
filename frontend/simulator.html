@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What-If Simulator — SmartFinance</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom Style sheets -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/mobile.css">
+    
+    <style>
+        .slider-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--color-primary-light);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.35rem;
+        }
+        .metric-big {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--color-secondary);
+            line-height: 1.1;
+        }
+        .metric-change-positive {
+            color: var(--color-success) !important;
+        }
+        .metric-change-negative {
+            color: var(--color-danger) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar-fin">
+            <a href="/static/dashboard.html" class="sidebar-brand-box">
+                <div class="brand-badge"><i class="fa-solid fa-wallet"></i></div>
+                <div>Smart<span>Finance</span></div>
+            </a>
+            
+            <div class="sidebar-nav-section-title">Overview</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="/static/dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/trends.html"><i class="fa-solid fa-chart-simple"></i> Analytics & Trends</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/transactions.html"><i class="fa-solid fa-receipt"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/scan-receipt.html"><i class="fa-solid fa-camera"></i> Scan Receipt</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-nav-section-title">Planning & AI</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item active">
+                    <a href="/static/simulator.html"><i class="fa-solid fa-sliders"></i> What-If Simulator</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/goals.html"><i class="fa-solid fa-bullseye"></i> Financial Goals</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/ai-analyst.html"><i class="fa-solid fa-robot"></i> AI Analyst</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-user-pill">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-avatar" id="sidebarUserInitials">U</div>
+                    <div>
+                        <div class="text-white fw-semibold small" style="font-size: 0.8rem;" id="sidebarUserName">Account</div>
+                        <div class="text-muted" style="font-size: 0.7rem;">Active Session</div>
+                    </div>
+                </div>
+                <a href="#" id="logoutBtnSidebar" class="text-muted hover-white p-1" title="Sign out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MOBILE HEADER -->
+        <div class="mobile-header-fin d-lg-none">
+            <a href="/static/dashboard.html" class="mobile-header-brand">
+                <i class="fa-solid fa-wallet text-success"></i> Smart<span>Finance</span>
+            </a>
+            <button class="btn btn-sm btn-outline-light border-0" id="logoutBtnMobile">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content-fin fade-in">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">What-If Allocation Simulator</h2>
+                    <p class="text-muted small mb-0">Model changes to category spend and instantly simulate impact on monthly savings and goals.</p>
+                </div>
+                <button class="btn btn-outline-secondary btn-sm" id="resetSlidersBtn">
+                    <i class="fa-solid fa-rotate-left me-1"></i> Reset Sliders
+                </button>
+            </div>
+
+            <!-- Top Baseline Stats Row -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-4">
+                    <div class="fin-card bg-white p-3 border-start border-4 border-primary">
+                        <span class="text-muted small d-block">Monthly Total Income</span>
+                        <div class="fs-4 fw-bold text-dark" id="baseIncomeDisp">₹0</div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="fin-card bg-white p-3 border-start border-4 border-secondary">
+                        <span class="text-muted small d-block">Simulated Monthly Spend</span>
+                        <div class="fs-4 fw-bold text-dark" id="simExpensesDisp">₹0</div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="fin-card bg-white p-3 border-start border-4 border-success">
+                        <span class="text-muted small d-block">Simulated Monthly Savings</span>
+                        <div class="fs-4 fw-bold text-success" id="simSavingsTopDisp">₹0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                
+                <!-- Sliders Panel -->
+                <div class="col-lg-7">
+                    <div class="fin-card bg-white mb-4">
+                        <h5 class="fw-bold mb-4">Modify Category Spend</h5>
+                        
+                        <!-- Food Slider -->
+                        <div class="mb-4">
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-utensils text-primary me-2"></i>Food Expenses</span>
+                                <div>
+                                    <span id="amountFood" class="text-muted small me-2">₹0</span>
+                                    <span id="valFood" class="badge bg-light text-dark border">0% change</span>
+                                </div>
+                            </div>
+                            <input type="range" class="form-range category-slider" id="sliderFood" min="-50" max="50" step="5" value="0" data-cat="Food">
+                        </div>
+
+                        <!-- Shopping Slider -->
+                        <div class="mb-4">
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-bag-shopping text-warning me-2"></i>Shopping Expenses</span>
+                                <div>
+                                    <span id="amountShopping" class="text-muted small me-2">₹0</span>
+                                    <span id="valShopping" class="badge bg-light text-dark border">0% change</span>
+                                </div>
+                            </div>
+                            <input type="range" class="form-range category-slider" id="sliderShopping" min="-50" max="50" step="5" value="0" data-cat="Shopping">
+                        </div>
+
+                        <!-- Transport Slider -->
+                        <div class="mb-4">
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-car text-info me-2"></i>Transport & Fuel</span>
+                                <div>
+                                    <span id="amountTransport" class="text-muted small me-2">₹0</span>
+                                    <span id="valTransport" class="badge bg-light text-dark border">0% change</span>
+                                </div>
+                            </div>
+                            <input type="range" class="form-range category-slider" id="sliderTransport" min="-50" max="50" step="5" value="0" data-cat="Transport">
+                        </div>
+
+                        <!-- Entertainment Slider -->
+                        <div class="mb-4">
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-gamepad text-danger me-2"></i>Entertainment & Dining Out</span>
+                                <div>
+                                    <span id="amountEntertainment" class="text-muted small me-2">₹0</span>
+                                    <span id="valEntertainment" class="badge bg-light text-dark border">0% change</span>
+                                </div>
+                            </div>
+                            <input type="range" class="form-range category-slider" id="sliderEntertainment" min="-50" max="50" step="5" value="0" data-cat="Entertainment">
+                        </div>
+
+                        <!-- Bills Slider -->
+                        <div class="mb-4">
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-file-invoice-dollar text-primary me-2"></i>Utilities & Bills</span>
+                                <div>
+                                    <span id="amountBills" class="text-muted small me-2">₹0</span>
+                                    <span id="valBills" class="badge bg-light text-dark border">0% change</span>
+                                </div>
+                            </div>
+                            <input type="range" class="form-range category-slider" id="sliderBills" min="-50" max="50" step="5" value="0" data-cat="Bills">
+                        </div>
+
+                        <!-- Other Slider -->
+                        <div>
+                            <div class="slider-label">
+                                <span><i class="fa-solid fa-shapes text-secondary me-2"></i>Other Discretionary Spend</span>
+                                <div>
+                                    <span id="amountOther" class="text-muted small me-2">₹0</span>
+                                    <span id="valOther" class="badge bg-light text-dark border">0% change</span>
+                                </div>
+                            </div>
+                            <input type="range" class="form-range category-slider" id="sliderOther" min="-50" max="50" step="5" value="0" data-cat="Other">
+                        </div>
+                    </div>
+
+                    <!-- Fixed Committed Expenses Card -->
+                    <div class="fin-card bg-white" style="border-top: 3px solid #F59E0B;">
+                        <div class="d-flex align-items-center justify-content-between mb-3">
+                            <h6 class="fw-bold mb-0"><i class="fa-solid fa-lock text-warning me-2"></i>Fixed Monthly Commitments</h6>
+                            <a href="/static/settings.html" class="btn btn-outline-secondary btn-sm" style="font-size:0.75rem;">
+                                <i class="fa-solid fa-pen me-1"></i>Edit
+                            </a>
+                        </div>
+                        <p class="text-muted small mb-3">These are deducted from income automatically. You can adjust them in <a href="/static/settings.html" class="text-decoration-none fw-semibold">Settings → Financial Profile</a>.</p>
+                        <div id="fixedExpensesBreakdown">
+                            <div class="text-muted small text-center py-2">Loading...</div>
+                        </div>
+                        <div class="border-top pt-2 mt-2 d-flex justify-content-between align-items-center">
+                            <span class="small fw-semibold text-muted">Total Fixed Commitments</span>
+                            <span class="fw-bold text-warning" id="fixedExpensesTotal">₹0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Results Panel -->
+                <div class="col-lg-5">
+                    <div class="fin-card bg-white mb-4 shadow-lg border-primary border-top border-3">
+                        <h5 class="fw-bold mb-4">Simulated Monthly Outlook</h5>
+                        
+                        <div class="mb-4">
+                            <span class="text-muted small d-block">Projected Monthly Savings</span>
+                            <div class="metric-big text-success" id="simSavings">₹0</div>
+                            <div class="small text-muted mt-1" id="savingsDeltaBadge">Base Savings: ₹0</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <span class="text-muted small d-block">Simulated Savings Rate</span>
+                            <div class="metric-big text-accent" id="simSavingsRate">0%</div>
+                        </div>
+
+                        <div class="border-top pt-3 mt-3">
+                            <h6 class="fw-bold text-muted mb-2">Savings Goal Impact</h6>
+                            <div id="simGoalImpact" class="text-success fw-bold small">
+                                <i class="fa-solid fa-circle-check me-1"></i>No active savings change modeled.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fin-card bg-white p-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-robot text-primary fs-3"></i>
+                            <div>
+                                <h6 class="fw-bold mb-1">Looking for AI Audit?</h6>
+                                <p class="small text-muted mb-0">Get full natural language audits and strategic recommendations on the <a href="/static/ai-analyst.html" class="text-decoration-none fw-semibold">AI Analyst Page</a>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- MOBILE NAV -->
+        <nav class="mobile-nav-fin d-lg-none">
+            <a href="/static/dashboard.html" class="mobile-nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="/static/transactions.html" class="mobile-nav-item">
+                <i class="fa-solid fa-list-check"></i>
+                <span>List</span>
+            </a>
+            <a href="/static/scan-receipt.html" class="mobile-nav-item">
+                <i class="fa-solid fa-camera"></i>
+                <span>Scan</span>
+            </a>
+            <a href="/static/goals.html" class="mobile-nav-item">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Goals</span>
+            </a>
+            <a href="/static/ai-analyst.html" class="mobile-nav-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS scripts with cache busting -->
+    <script src="/static/js/api.js?v=1.2.0"></script>
+    <script src="/static/js/simulator.js?v=1.2.0"></script>
+</body>
+</html>
+

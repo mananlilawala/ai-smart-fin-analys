@@ -1,0 +1,86 @@
+==================================================
+SERVER RUN & RESTART GUIDE
+==================================================
+
+--------------------------------------------------
+OPTION 1: RUNNING LOCALLY WITH VIRTUAL ENVIRONMENT (CURRENT / FASTEST)
+--------------------------------------------------
+A Python virtual environment is located in `backend\.venv`.
+
+Method A: Direct command (from project root)
+1. Open PowerShell in "d:\Minor Project-NEW":
+2. Run:
+   .\backend\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload --app-dir backend
+
+Method B: Inside the backend directory
+1. Open PowerShell and navigate to backend:
+   cd "d:\Minor Project-NEW\backend"
+2. Activate the virtual environment:
+   .\.venv\Scripts\Activate.ps1
+   (If PowerShell blocks script execution, run: Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass)
+3. Start the server:
+   python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+
+4. Restarting the server:
+   - Code changes: Server auto-reloads automatically due to `--reload`
+   - Hard restart: Press Ctrl + C in the terminal and re-run the command
+
+
+--------------------------------------------------
+OPTION 2: USING DOCKER (FULL STACK WITH MYSQL)
+--------------------------------------------------
+*Note: Docker Desktop must be installed and running first.*
+
+1. Open PowerShell in "d:\Minor Project-NEW":
+2. Start all containers (MySQL + FastAPI Backend):
+   docker compose up -d --build
+
+3. View live server logs:
+   docker compose logs -f
+
+4. Restart services:
+   docker compose restart
+
+5. Stop all containers:
+   docker compose down
+
+
+--------------------------------------------------
+OPTION 3: ADMIN DASHBOARD (REACT / VITE - OPTIONAL)
+--------------------------------------------------
+If you wish to run the React Admin Dashboard:
+1. Open PowerShell:
+   cd "d:\Minor Project-NEW\admin-dashboard"
+2. Start the Vite dev server:
+   npm run dev
+3. Access at: http://localhost:5173
+
+
+--------------------------------------------------
+TROUBLESHOOTING: PORT 8000 ALREADY IN USE / BUSY
+--------------------------------------------------
+If port 8000 is stuck or in use by another instance:
+1. Check process on port 8000:
+   Get-NetTCPConnection -LocalPort 8000 -ErrorAction SilentlyContinue
+
+2. Kill the process running on port 8000:
+   Stop-Process -Id (Get-NetTCPConnection -LocalPort 8000).OwningProcess -Force
+
+
+--------------------------------------------------
+ACCESS URLS
+--------------------------------------------------
+- Landing Page:         http://localhost:8000/
+- Dashboard:            http://localhost:8000/page/dashboard
+- Analytics:            http://localhost:8000/page/analytics
+- Transactions:         http://localhost:8000/page/transactions
+- AI Analyst:           http://localhost:8000/page/ai-analyst
+- What-If Simulator:    http://localhost:8000/page/
+- Goals:                http://localhost:8000/page/goals
+- Scan Receipt:         http://localhost:8000/page/scan-receipt
+- Settings:             http://localhost:8000/page/settings
+- API Health Status:    http://localhost:8000/health
+- API Swagger Docs:     http://localhost:8000/docs
+- API Redoc:            http://localhost:8000/redoc
+- Admin Dashboard:      http://localhost:5173 (if running Option 3)
+==================================================

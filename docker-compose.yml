@@ -1,0 +1,47 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: financial_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: financial_analysis
+      MYSQL_USER: financial_user
+      MYSQL_PASSWORD: financial_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "financial_user", "-pfinancial_password"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: financial_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=mysql+pymysql://financial_user:financial_password@db/financial_analysis
+      - JWT_SECRET=55c0e4414ef975d04d8050e0474668ba45cf45dbdf6b29d7e5d8ecfdf7f198b1
+      - JWT_ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=60
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - UPLOAD_DIR=/app/uploads
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./backend/app:/app/app
+      - ./frontend:/app/frontend
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:

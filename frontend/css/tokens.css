@@ -1,0 +1,434 @@
+/**
+ * ==============================================================================
+ * SMARTFINANCE DESIGN SYSTEM — VIBRANT CLAY-BRUTALIST TOKENS
+ * ==============================================================================
+ * Hybrid Aesthetic:
+ * - Claymorphism: Soft volumetric 3D bevels, inner lighting, pillowy radii
+ * - Neo-Brutalism: Bold 2.5px solid ink outlines, hard offset drop shadows
+ * - Minimalism: Disciplined structure, clean hierarchy, zero gradient clutter
+ * - Palette: Rich Vibrant Sapphire, Emerald, Amber, Crimson & Cyber Violet
+ * ==============================================================================
+ */
+
+:root {
+  /* ============================================================================
+   * 1. PRIMITIVE COLOR SCALES (Tier 1)
+   * ============================================================================ */
+  
+  /* Neutral Scale (Ink / Chalk / Obsidian Slate) */
+  --color-neutral-50:  #F4F5F9;
+  --color-neutral-100: #E9EBF2;
+  --color-neutral-200: #D8DCea;
+  --color-neutral-300: #B8C0D4;
+  --color-neutral-400: #8A96B4;
+  --color-neutral-500: #5E6D92;
+  --color-neutral-600: #434F70;
+  --color-neutral-700: #2C354E;
+  --color-neutral-800: #1B2236;
+  --color-neutral-900: #0F172A;
+  --color-neutral-950: #090D16;
+
+  /* Brand Scale (Electric Sapphire / Royal Cobalt) */
+  --color-brand-50:  #EFF6FF;
+  --color-brand-100: #DBEAFE;
+  --color-brand-200: #BFDBFE;
+  --color-brand-300: #93C5FD;
+  --color-brand-400: #60A5FA;
+  --color-brand-500: #3B82F6;
+  --color-brand-600: #2563EB;
+  --color-brand-700: #1D4ED8;
+  --color-brand-800: #1E40AF;
+  --color-brand-900: #172554;
+  --color-brand-950: #0B132B;
+
+  /* Success Scale (Lush Emerald / Mint Neo) */
+  --color-success-50:  #ECFDF5;
+  --color-success-100: #D1FAE5;
+  --color-success-200: #A7F3D0;
+  --color-success-300: #6EE7B7;
+  --color-success-400: #34D399;
+  --color-success-500: #10B981;
+  --color-success-600: #059669;
+  --color-success-700: #047857;
+  --color-success-800: #065F46;
+  --color-success-900: #064E3B;
+  --color-success-950: #022C22;
+
+  /* Warning Scale (Solar Amber / Golden Tangerine) */
+  --color-warning-50:  #FFFBEB;
+  --color-warning-100: #FEF3C7;
+  --color-warning-200: #FDE68A;
+  --color-warning-300: #FCD34D;
+  --color-warning-400: #FBBF24;
+  --color-warning-500: #F59E0B;
+  --color-warning-600: #D97706;
+  --color-warning-700: #B45309;
+  --color-warning-800: #92400E;
+  --color-warning-900: #78350F;
+  --color-warning-950: #451A03;
+
+  /* Error / Danger Scale (Vivid Crimson Coral / Ruby) */
+  --color-error-50:  #FEF2F2;
+  --color-error-100: #FEE2E2;
+  --color-error-200: #FECACA;
+  --color-error-300: #FCA5A5;
+  --color-error-400: #F87171;
+  --color-error-500: #EF4444;
+  --color-error-600: #DC2626;
+  --color-error-700: #B91C1C;
+  --color-error-800: #991B1B;
+  --color-error-900: #7F1D1D;
+  --color-error-950: #450A0A;
+
+  /* Info Scale (Cyan Sky) */
+  --color-info-50:  #F0F9FF;
+  --color-info-100: #E0F2FE;
+  --color-info-200: #BAE6FD;
+  --color-info-300: #7DD3FC;
+  --color-info-400: #38BDF8;
+  --color-info-500: #0EA5E9;
+  --color-info-600: #0284C7;
+  --color-info-700: #0369A1;
+  --color-info-800: #075985;
+  --color-info-900: #0C4A6E;
+  --color-info-950: #082F49;
+
+  /* Cyber Violet Scale (AI Intelligence & Predictive Analytics) */
+  --color-purple-50:  #FAF5FF;
+  --color-purple-100: #F3E8FF;
+  --color-purple-200: #E9D5FF;
+  --color-purple-300: #D8B4FE;
+  --color-purple-400: #C084FC;
+  --color-purple-500: #A855F7;
+  --color-purple-600: #8B5CF6;
+  --color-purple-700: #7C3AED;
+  --color-purple-800: #6B21A8;
+  --color-purple-900: #581C87;
+  --color-purple-950: #3B0764;
+
+  /* Absolute Tokens */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-transparent: transparent;
+
+
+  /* ============================================================================
+   * 2. TYPOGRAPHY TOKENS (Tier 1)
+   * ============================================================================ */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Geist', ui-monospace, SFMono-Regular, monospace;
+
+  /* Modular Size Scale */
+  --font-size-2xs: 0.6875rem; /* 11px */
+  --font-size-xs:  0.75rem;   /* 12px */
+  --font-size-sm:  0.875rem;  /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-md:   1.125rem; /* 18px */
+  --font-size-lg:   1.25rem;  /* 20px */
+  --font-size-xl:   1.5rem;   /* 24px */
+  --font-size-2xl:  1.875rem; /* 30px */
+  --font-size-3xl:  2.25rem;  /* 36px */
+  --font-size-4xl:  3rem;     /* 48px */
+  --font-size-5xl:  3.75rem;  /* 60px */
+
+  /* Font Weights */
+  --font-weight-light:     300;
+  --font-weight-regular:   400;
+  --font-weight-medium:    500;
+  --font-weight-semibold:  600;
+  --font-weight-bold:      700;
+  --font-weight-extrabold: 800;
+  --font-weight-black:     900;
+
+  /* Line Heights */
+  --line-height-none:     1;
+  --line-height-tight:    1.2;
+  --line-height-snug:     1.375;
+  --line-height-normal:   1.5;
+  --line-height-relaxed:  1.625;
+  --line-height-loose:    2;
+
+  /* Letter Spacing */
+  --letter-spacing-tighter: -0.035em;
+  --letter-spacing-tight:   -0.015em;
+  --letter-spacing-normal:   0em;
+  --letter-spacing-wide:     0.025em;
+  --letter-spacing-wider:    0.05em;
+  --letter-spacing-widest:   0.1em;
+
+
+  /* ============================================================================
+   * 3. 4PX-BASED SPACING SCALE (Tier 1)
+   * ============================================================================ */
+  --space-0:    0px;
+  --space-0-5:  0.125rem; /* 2px */
+  --space-1:    0.25rem;  /* 4px */
+  --space-1-5:  0.375rem; /* 6px */
+  --space-2:    0.5rem;   /* 8px */
+  --space-2-5:  0.625rem; /* 10px */
+  --space-3:    0.75rem;  /* 12px */
+  --space-3-5:  0.875rem; /* 14px */
+  --space-4:    1rem;     /* 16px */
+  --space-5:    1.25rem;  /* 20px */
+  --space-6:    1.5rem;   /* 24px */
+  --space-7:    1.75rem;  /* 28px */
+  --space-8:    2rem;     /* 32px */
+  --space-9:    2.25rem;  /* 36px */
+  --space-10:   2.5rem;   /* 40px */
+  --space-12:   3rem;     /* 48px */
+  --space-14:   3.5rem;   /* 56px */
+  --space-16:   4rem;     /* 64px */
+  --space-20:   5rem;     /* 80px */
+  --space-24:   6rem;     /* 96px */
+  --space-32:   8rem;     /* 128px */
+
+
+  /* ============================================================================
+   * 4. BORDER RADII (Chunky Volumetric Pillows)
+   * ============================================================================ */
+  --radius-none: 0px;
+  --radius-xs:   0.375rem; /* 6px */
+  --radius-sm:   0.625rem; /* 10px - Buttons, input wells */
+  --radius-md:   0.875rem; /* 14px - Interactive blocks, dropdowns */
+  --radius-lg:   1.125rem; /* 18px - Standard cards */
+  --radius-xl:   1.5rem;   /* 24px - Large containers, modals */
+  --radius-2xl:  2rem;     /* 32px - Hero widgets, floating cards */
+  --radius-full: 9999px;   /* Full pills & badges */
+
+
+  /* ============================================================================
+   * 5. MOTION & CLAY INTERACTION TOKENS
+   * ============================================================================ */
+  --motion-duration-instant:    50ms;
+  --motion-duration-fast:       100ms;
+  --motion-duration-normal:     200ms;
+  --motion-duration-slow:       350ms;
+  --motion-duration-deliberate: 500ms;
+
+  --motion-ease-subtle:   cubic-bezier(0.16, 1.0, 0.3, 1.0);
+  --motion-ease-spring:   cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --motion-ease-bounce:   cubic-bezier(0.34, 1.56, 0.64, 1.0);
+
+
+  /* ============================================================================
+   * 6. BREAKPOINTS & Z-INDEX LAYERS
+   * ============================================================================ */
+  --breakpoint-xs:  375px;
+  --breakpoint-sm:  640px;
+  --breakpoint-md:  768px;
+  --breakpoint-lg:  1024px;
+  --breakpoint-xl:  1280px;
+  --breakpoint-2xl: 1536px;
+
+  --z-deep:           -1;
+  --z-base:            0;
+  --z-raised:         10;
+  --z-dropdown:      100;
+  --z-sticky:        200;
+  --z-header:        300;
+  --z-drawer:        400;
+  --z-modal-backdrop: 500;
+  --z-modal:          600;
+  --z-popover:        700;
+  --z-toast:          800;
+  --z-tooltip:        900;
+  --z-max:           9999;
+
+
+  /* ============================================================================
+   * 7. SEMANTIC INTENT TOKENS — LIGHT THEME (Tier 2)
+   * ============================================================================ */
+  
+  /* Surface & Background Intents */
+  --color-bg-canvas:         #F3F4F8;                  /* Soft chalk clay base */
+  --color-bg-subtle:         #E8EAF2;                  /* Inset well / track strip */
+  --color-bg-muted:          #D8DCE8;                  /* Inactive divider */
+  --color-bg-surface:        #FFFFFF;                  /* Pure white clay face */
+  --color-bg-surface-raised: #FFFFFF;                  /* Modals, popovers */
+  --color-bg-surface-sunken: #EAECEF;                  /* Input wells */
+  --color-bg-overlay:        rgba(15, 23, 42, 0.75);   /* Backdrop wash */
+  --color-bg-sidebar:        #0F172A;                  /* Deep ink sidebar */
+
+  /* Direct Role Aliases */
+  --color-canvas:            var(--color-bg-canvas);
+  --color-surface:           var(--color-bg-surface);
+  --color-surface-raised:    var(--color-bg-surface-raised);
+  --color-surface-sunken:    var(--color-bg-surface-sunken);
+  --color-surface-subtle:    var(--color-bg-subtle);
+  --color-surface-muted:     var(--color-bg-muted);
+  --color-border:            var(--color-border-default);
+  --color-ring:              var(--color-ring-focus);
+
+  /* Typography Intents */
+  --color-text-primary:   #0F172A; /* Deep ink slate */
+  --color-text-secondary: #334155; /* Slate secondary */
+  --color-text-tertiary:  #64748B; /* Slate tertiary */
+  --color-text-disabled:  #94A3B8; /* Disabled */
+  --color-text-inverse:   #FFFFFF;
+  --color-text-brand:     #2563EB; /* Electric Sapphire */
+
+  /* Border & Brutalist Outline Tokens */
+  --color-border-subtle:      #CBD5E1;
+  --color-border-default:     #0F172A; /* Solid ink border (2.5px) */
+  --color-border-strong:      #020617;
+  --color-border-interactive: #2563EB;
+  --border-width-default:     2.5px;
+  --border-width-thick:       3px;
+
+  /* Clay Bevel Lighting */
+  --clay-bevel-top:    rgba(255, 255, 255, 0.95);
+  --clay-bevel-bottom: rgba(15, 23, 42, 0.08);
+  --shadow-solid:      #0F172A;
+
+  /* Ring / Focus Indicator */
+  --color-ring-focus:  #2563EB;
+  --color-ring-offset: #FFFFFF;
+
+  /* Interactive Action Intents (Vibrant Clay Buttons) */
+  /* Primary Action (Sapphire Blue) */
+  --color-action-primary-bg:     #2563EB;
+  --color-action-primary-hover:  #1D4ED8;
+  --color-action-primary-active: #1E40AF;
+  --color-action-primary-text:   #FFFFFF;
+
+  /* Secondary Action */
+  --color-action-secondary-bg:     #FFFFFF;
+  --color-action-secondary-hover:  #F8FAFC;
+  --color-action-secondary-active: #E2E8F0;
+  --color-action-secondary-text:   #0F172A;
+  --color-action-secondary-border: #0F172A;
+
+  /* Ghost Action */
+  --color-action-ghost-hover:  #E2E8F0;
+  --color-action-ghost-text:   #0F172A;
+
+  /* Destructive Action (Crimson Coral) */
+  --color-action-destructive-bg:     #EF4444;
+  --color-action-destructive-hover:  #DC2626;
+  --color-action-destructive-active: #B91C1C;
+  --color-action-destructive-text:   #FFFFFF;
+
+  /* Semantic Feedback States (Vibrant Clay Cards & Badges) */
+  /* Success (Emerald) */
+  --color-status-success-bg:      #ECFDF5;
+  --color-status-success-surface: #D1FAE5;
+  --color-status-success-border:  #0F172A;
+  --color-status-success-text:    #065F46;
+  --color-status-success-icon:    #10B981;
+
+  /* Warning (Amber) */
+  --color-status-warning-bg:      #FFFBEB;
+  --color-status-warning-surface: #FEF3C7;
+  --color-status-warning-border:  #0F172A;
+  --color-status-warning-text:    #92400E;
+  --color-status-warning-icon:    #F59E0B;
+
+  /* Error / Danger (Crimson) */
+  --color-status-error-bg:      #FEF2F2;
+  --color-status-error-surface: #FEE2E2;
+  --color-status-error-border:  #0F172A;
+  --color-status-error-text:    #991B1B;
+  --color-status-error-icon:    #EF4444;
+
+  /* Info (Cyan / Sky) */
+  --color-status-info-bg:      #F0F9FF;
+  --color-status-info-surface: #E0F2FE;
+  --color-status-info-border:  #0F172A;
+  --color-status-info-text:    #075985;
+  --color-status-info-icon:    #0EA5E9;
+
+
+  /* ============================================================================
+   * 8. CLAY-BRUTALIST ELEVATION TOKENS — LIGHT THEME
+   * ============================================================================ */
+  --elevation-0:     none;
+  --elevation-xs:    2px 2px 0px 0px var(--shadow-solid), inset 1.5px 1.5px 0px 0px var(--clay-bevel-top), inset -1.5px -1.5px 0px 0px var(--clay-bevel-bottom);
+  --elevation-sm:    3px 3px 0px 0px var(--shadow-solid), inset 2px 2px 0px 0px var(--clay-bevel-top), inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+  --elevation-md:    4px 4px 0px 0px var(--shadow-solid), inset 2px 2px 0px 0px var(--clay-bevel-top), inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+  --elevation-lg:    6px 6px 0px 0px var(--shadow-solid), inset 2.5px 2.5px 0px 0px var(--clay-bevel-top), inset -3px -3px 0px 0px var(--clay-bevel-bottom);
+  --elevation-xl:    8px 8px 0px 0px var(--shadow-solid), inset 3px 3px 0px 0px var(--clay-bevel-top), inset -4px -4px 0px 0px var(--clay-bevel-bottom);
+  --elevation-hover: 5px 5px 0px 0px var(--shadow-solid), inset 2px 2px 0px 0px var(--clay-bevel-top), inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+  --elevation-inner: inset 2.5px 2.5px 0px 0px rgba(15, 23, 42, 0.08), inset -1.5px -1.5px 0px 0px var(--clay-bevel-top);
+}
+
+
+/* ==============================================================================
+ * 9. DARK THEME OVERRIDES
+ * ============================================================================== */
+:root[data-theme="dark"],
+.dark,
+[data-theme="dark"] {
+  --color-bg-canvas:         #090D16;
+  --color-bg-subtle:         #101726;
+  --color-bg-muted:          #1A2438;
+  --color-bg-surface:        #141C2E;
+  --color-bg-surface-raised: #1C273E;
+  --color-bg-surface-sunken: #0C121F;
+  --color-bg-overlay:        rgba(0, 0, 0, 0.85);
+  --color-bg-sidebar:        #080C14;
+
+  --color-text-primary:   #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-tertiary:  #94A3B8;
+  --color-text-disabled:  #64748B;
+  --color-text-inverse:   #090D16;
+  --color-text-brand:     #60A5FA;
+
+  --color-border-subtle:      rgba(255, 255, 255, 0.15);
+  --color-border-default:     #FFFFFF;
+  --color-border-strong:      #FFFFFF;
+  --color-border-interactive: #60A5FA;
+
+  --clay-bevel-top:    rgba(255, 255, 255, 0.16);
+  --clay-bevel-bottom: rgba(0, 0, 0, 0.70);
+  --shadow-solid:      #FFFFFF;
+
+  --color-ring-focus:  #60A5FA;
+  --color-ring-offset: #090D16;
+
+  --color-action-primary-bg:     #3B82F6;
+  --color-action-primary-hover:  #2563EB;
+  --color-action-primary-active: #1D4ED8;
+  --color-action-primary-text:   #FFFFFF;
+
+  --color-action-secondary-bg:     #1C273E;
+  --color-action-secondary-hover:  #24324E;
+  --color-action-secondary-active: #2D3E60;
+  --color-action-secondary-text:   #FFFFFF;
+  --color-action-secondary-border: #FFFFFF;
+
+  --color-action-destructive-bg:     #EF4444;
+  --color-action-destructive-hover:  #DC2626;
+  --color-action-destructive-active: #B91C1C;
+  --color-action-destructive-text:   #FFFFFF;
+
+  --color-status-success-bg:      #064E3B;
+  --color-status-success-surface: #065F46;
+  --color-status-success-border:  #FFFFFF;
+  --color-status-success-text:    #A7F3D0;
+
+  --color-status-warning-bg:      #78350F;
+  --color-status-warning-surface: #92400E;
+  --color-status-warning-border:  #FFFFFF;
+  --color-status-warning-text:    #FDE68A;
+
+  --color-status-error-bg:      #7F1D1D;
+  --color-status-error-surface: #991B1B;
+  --color-status-error-border:  #FFFFFF;
+  --color-status-error-text:    #FECACA;
+
+  --color-status-info-bg:      #0C4A6E;
+  --color-status-info-surface: #075985;
+  --color-status-info-border:  #FFFFFF;
+  --color-status-info-text:    #BAE6FD;
+
+  --elevation-0:     none;
+  --elevation-xs:    2px 2px 0px 0px var(--shadow-solid), inset 1.5px 1.5px 0px 0px var(--clay-bevel-top), inset -1.5px -1.5px 0px 0px var(--clay-bevel-bottom);
+  --elevation-sm:    3px 3px 0px 0px var(--shadow-solid), inset 2px 2px 0px 0px var(--clay-bevel-top), inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+  --elevation-md:    4px 4px 0px 0px var(--shadow-solid), inset 2px 2px 0px 0px var(--clay-bevel-top), inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+  --elevation-lg:    6px 6px 0px 0px var(--shadow-solid), inset 2.5px 2.5px 0px 0px var(--clay-bevel-top), inset -3px -3px 0px 0px var(--clay-bevel-bottom);
+  --elevation-xl:    8px 8px 0px 0px var(--shadow-solid), inset 3px 3px 0px 0px var(--clay-bevel-top), inset -4px -4px 0px 0px var(--clay-bevel-bottom);
+  --elevation-hover: 5px 5px 0px 0px var(--shadow-solid), inset 2px 2px 0px 0px var(--clay-bevel-top), inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+  --elevation-inner: inset 2.5px 2.5px 0px 0px rgba(0, 0, 0, 0.70), inset -1.5px -1.5px 0px 0px var(--clay-bevel-top);
+}

@@ -1,0 +1,233 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-canvas: #f2f2f6;
+    --bg-surface: #ffffff;
+    --bg-surface-raised: #ffffff;
+    --bg-surface-subtle: #eaeaf0;
+    --bg-surface-sunken: #e2e2e9;
+    --text-primary: #000000;
+    --text-secondary: #3f3f46;
+    --text-tertiary: #71717a;
+    --border-color: #000000;
+    --border-subtle: #27272a;
+    --shadow-solid: #000000;
+    --focus-ring: #000000;
+    --clay-bevel-top: rgba(255, 255, 255, 0.95);
+    --clay-bevel-bottom: rgba(0, 0, 0, 0.08);
+    --sidebar-width: 16.5rem; /* 264px */
+    --header-height: 4.25rem; /* 68px */
+  }
+
+  .dark {
+    --bg-canvas: #09090b;
+    --bg-surface: #121216;
+    --bg-surface-raised: #18181f;
+    --bg-surface-subtle: #1c1c24;
+    --bg-surface-sunken: #0c0c0f;
+    --text-primary: #ffffff;
+    --text-secondary: #d4d4d8;
+    --text-tertiary: #a1a1aa;
+    --border-color: #ffffff;
+    --border-subtle: #3f3f46;
+    --shadow-solid: #ffffff;
+    --focus-ring: #ffffff;
+    --clay-bevel-top: rgba(255, 255, 255, 0.16);
+    --clay-bevel-bottom: rgba(0, 0, 0, 0.7);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  /* Accessible universal focus ring on keyboard navigation */
+  :focus-visible {
+    outline: 2.5px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+/* ==========================================================================
+   CLAYMORHPIC + NEO-BRUTALIST UTILITIES
+   ========================================================================== */
+@layer utilities {
+  /* Volumetric Clay-Brutalist Card */
+  .clay-card {
+    background-color: var(--bg-surface);
+    border: 2.5px solid var(--border-color);
+    box-shadow: 4px 4px 0px 0px var(--shadow-solid),
+                inset 2px 2px 0px 0px var(--clay-bevel-top),
+                inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+    transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .clay-card-hover:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0px 0px var(--shadow-solid),
+                inset 2px 2px 0px 0px var(--clay-bevel-top),
+                inset -2px -2px 0px 0px var(--clay-bevel-bottom);
+  }
+
+  /* Tactile Clay-Brutalist Button */
+  .clay-btn {
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0px 0px var(--shadow-solid),
+                inset 1.5px 1.5px 0px 0px var(--clay-bevel-top),
+                inset -1.5px -1.5px 0px 0px var(--clay-bevel-bottom);
+    transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  }
+
+  .clay-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px 0px var(--shadow-solid),
+                inset 1.5px 1.5px 0px 0px var(--clay-bevel-top),
+                inset -1.5px -1.5px 0px 0px var(--clay-bevel-bottom);
+  }
+
+  .clay-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-solid),
+                inset 1px 1px 0px 0px var(--clay-bevel-top),
+                inset -1px -1px 0px 0px var(--clay-bevel-bottom);
+  }
+
+  /* Primary Solid Inverted Clay Button */
+  .clay-btn-solid {
+    background-color: var(--text-primary);
+    color: var(--bg-surface);
+    border: 2px solid var(--border-color);
+    box-shadow: 3px 3px 0px 0px var(--shadow-solid),
+                inset 1.5px 1.5px 0px 0px rgba(255, 255, 255, 0.25),
+                inset -1.5px -1.5px 0px 0px rgba(0, 0, 0, 0.35);
+    transition: transform 80ms ease-out, box-shadow 80ms ease-out;
+  }
+
+  .clay-btn-solid:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px 0px var(--shadow-solid);
+  }
+
+  .clay-btn-solid:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+  }
+
+  /* Clay Inset Well (Inputs / Sinks) */
+  .clay-well {
+    background-color: var(--bg-surface-sunken);
+    border: 2px solid var(--border-color);
+    box-shadow: inset 2px 2px 0px 0px var(--clay-bevel-bottom),
+                inset -1px -1px 0px 0px var(--clay-bevel-top);
+  }
+
+  /* Heavy Popover / Modal Slab */
+  .clay-modal {
+    background-color: var(--bg-surface-raised);
+    border: 3px solid var(--border-color);
+    box-shadow: 8px 8px 0px 0px var(--shadow-solid),
+                inset 2px 2px 0px 0px var(--clay-bevel-top),
+                inset -3px -3px 0px 0px var(--clay-bevel-bottom);
+  }
+}
+
+/* ==========================================================================
+   CSS GRID DASHBOARD PAGE SHELL
+   ========================================================================== */
+.dashboard-grid-container {
+  display: grid;
+  min-height: 100vh;
+  width: 100%;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main"
+    "sidebar footer";
+  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-rows: auto 1fr auto;
+  transition: grid-template-columns 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dashboard-grid-container.collapsed {
+  --sidebar-width: 4.75rem; /* 76px icon rail */
+}
+
+/* Mobile & Tablet below MD (< 768px): Single column CSS Grid layout */
+@media (max-width: 767px) {
+  .dashboard-grid-container,
+  .dashboard-grid-container.collapsed {
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-columns: 1fr;
+    --sidebar-width: 0px;
+  }
+}
+
+.area-header {
+  grid-area: header;
+}
+
+.area-sidebar {
+  grid-area: sidebar;
+}
+
+.area-main {
+  grid-area: main;
+}
+
+.area-footer {
+  grid-area: footer;
+}
+
+/* ==========================================================================
+   TACTILE CHUNKY CUSTOM SCROLLBAR
+   ========================================================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-surface-subtle);
+  border-left: 1px solid var(--border-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-primary);
+  border: 1.5px solid var(--bg-surface);
+  border-radius: 4px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

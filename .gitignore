@@ -1,0 +1,69 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environments
+.venv/
+.venv*/
+venv/
+ENV/
+env/
+
+# Environment and Secrets (CRITICAL: Never commit financial keys or secrets)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Local Databases (CRITICAL: Zero financial data leakage)
+*.db
+*.sqlite
+*.sqlite3
+financial.db
+backend/financial.db
+
+# User Uploaded Receipts & Documents (CRITICAL: Private financial receipts)
+uploads/*
+!uploads/.gitkeep
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Node / Frontend build files
+node_modules/
+admin-dashboard/node_modules/
+admin-dashboard/dist/
+admin-dashboard/.oxlintcache
+
+# IDE, OS & Agent metadata
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+.gemini/

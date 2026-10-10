@@ -1,0 +1,185 @@
+/* ==============================================================================
+ * SMARTFINANCE CORE STYLESHEET — style.css
+ * Vibrant Clay-Brutalist Foundation with Neo-Brutalist Stroke & Tactile Depth
+ * ============================================================================== */
+
+@import url('./tokens.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap');
+
+:root {
+  /* Backward Compatibility Aliases */
+  --color-bg-base:    var(--color-bg-canvas);
+  --color-bg-subtle:  var(--color-bg-subtle);
+  --color-bg-card:    var(--color-bg-surface);
+  --color-bg-sidebar: #0B0F19;
+
+  /* Typography Aliases */
+  --color-text-main:   var(--color-text-primary);
+  --color-text-body:   var(--color-text-secondary);
+  --color-text-muted:  var(--color-text-tertiary);
+  --color-text-subtle: var(--color-text-disabled);
+  --color-text-white:  var(--color-white);
+
+  /* Action & Semantic Aliases */
+  --color-primary:          var(--color-brand-600);
+  --color-primary-light:    var(--color-brand-500);
+  --color-secondary:        var(--color-brand-600);
+  --color-secondary-hover:  var(--color-brand-700);
+  --color-secondary-subtle: var(--color-brand-50);
+
+  --color-success:        var(--color-success-600);
+  --color-success-subtle: var(--color-status-success-bg);
+  --color-warning:        var(--color-warning-600);
+  --color-warning-subtle: var(--color-status-warning-bg);
+  --color-danger:         var(--color-error-600);
+  --color-danger-subtle:  var(--color-status-error-bg);
+  --color-info:           var(--color-info-600);
+  --color-info-subtle:    var(--color-status-info-bg);
+  --color-purple:         var(--color-purple-600);
+  --color-purple-subtle:  var(--color-purple-50);
+
+  /* Border & Radius Aliases */
+  --border-color:        var(--color-border-default);
+  --border-color-subtle: var(--color-border-subtle);
+  --border-color-dark:   var(--color-neutral-800);
+
+  --border-radius-xs:   var(--radius-xs);
+  --border-radius-sm:   var(--radius-sm);
+  --border-radius-md:   var(--radius-md);
+  --border-radius-lg:   var(--radius-lg);
+  --border-radius-xl:   var(--radius-xl);
+  --border-radius-pill: var(--radius-full);
+
+  /* Elevation Aliases */
+  --shadow-xs:    var(--elevation-xs);
+  --shadow-sm:    var(--elevation-sm);
+  --shadow-md:    var(--elevation-md);
+  --shadow-lg:    var(--elevation-lg);
+  --shadow-hover: var(--elevation-hover);
+
+  /* Font Aliases */
+  --font-heading: var(--font-display);
+  --font-body:    var(--font-sans);
+  --font-mono:    var(--font-mono);
+}
+
+/* ==============================================================================
+ * BASE RESETS & TYPOGRAPHY
+ * ============================================================================== */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-bg-canvas);
+  color: var(--color-text-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color var(--motion-duration-normal) var(--motion-ease-subtle),
+              color var(--motion-duration-normal) var(--motion-ease-subtle);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-tight);
+}
+
+a {
+  color: var(--color-brand-600);
+  text-decoration: none;
+  transition: all var(--motion-duration-fast) ease;
+}
+
+a:hover {
+  color: var(--color-brand-700);
+}
+
+/* Universal accessible focus outline */
+:focus-visible {
+  outline: 2.5px solid var(--color-ring-focus);
+  outline-offset: 3px;
+}
+
+/* Page App Shell Grid/Flex Container */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--color-bg-canvas);
+  width: 100%;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg-canvas);
+}
+
+.content-body {
+  padding: var(--space-6) var(--space-8);
+  flex: 1;
+  max-width: 1600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Top Navbar Landmark */
+.top-navbar-fin {
+  height: 70px;
+  background-color: var(--color-bg-surface);
+  border-bottom: 2.5px solid var(--color-border-default);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-8);
+  position: sticky;
+  top: 0;
+  z-index: var(--z-header);
+  box-shadow: 0 2px 0px 0px var(--shadow-solid);
+}
+
+/* Custom Tactile Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-subtle);
+  border-left: 1.5px solid var(--color-border-default);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-default);
+  border: 1.5px solid var(--color-bg-surface);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-brand-600);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,895 @@
+/* ==============================================================================
+ * SMARTFINANCE UI COMPONENTS — components.css
+ * Vibrant Claymorphic + Neo-Brutalist Component System
+ * ============================================================================== */
+
+/* ==============================================================================
+ * 1. CLAY-BRUTALIST CARDS
+ * ============================================================================== */
+.fin-card {
+    background-color: var(--color-bg-surface);
+    border: 2.5px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elevation-md);
+    transition: transform var(--motion-duration-fast) var(--motion-ease-subtle),
+                box-shadow var(--motion-duration-fast) var(--motion-ease-subtle),
+                border-color var(--motion-duration-fast) var(--motion-ease-subtle);
+    padding: var(--space-5) var(--space-6);
+    position: relative;
+}
+
+.fin-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--elevation-hover);
+}
+
+.fin-card-interactive:active {
+    transform: translate(2px, 2px);
+    box-shadow: var(--elevation-xs);
+}
+
+/* Card Header */
+.card-header-flex {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-3);
+    border-bottom: 2px solid var(--color-border-subtle);
+}
+
+.card-title-main {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-extrabold);
+    color: var(--color-text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.card-subtitle-sub {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-tertiary);
+    margin-top: 2px;
+}
+
+/* ==============================================================================
+ * 2. KPI METRIC CARDS (With Volumetric Clay Bevels & Chunky Pads)
+ * ============================================================================== */
+.kpi-bklit-card {
+    background-color: var(--color-bg-surface);
+    border: 2.5px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    box-shadow: var(--elevation-md);
+    transition: transform var(--motion-duration-fast) var(--motion-ease-subtle),
+                box-shadow var(--motion-duration-fast) var(--motion-ease-subtle);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 172px;
+}
+
+.kpi-bklit-card:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--elevation-hover);
+}
+
+.kpi-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+}
+
+.kpi-label {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-tertiary);
+}
+
+.kpi-icon-pill {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-border-default);
+    box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-bold);
+}
+
+/* Vibrant Icon Variants */
+.kpi-icon-pill.bg-primary-subtle {
+    background-color: var(--color-brand-100);
+    color: var(--color-brand-700);
+}
+
+.kpi-icon-pill.bg-success-subtle {
+    background-color: var(--color-success-100);
+    color: var(--color-success-700);
+}
+
+.kpi-icon-pill.bg-warning-subtle {
+    background-color: var(--color-warning-100);
+    color: var(--color-warning-700);
+}
+
+.kpi-icon-pill.bg-danger-subtle {
+    background-color: var(--color-error-100);
+    color: var(--color-error-700);
+}
+
+.kpi-icon-pill.bg-purple-subtle {
+    background-color: var(--color-purple-100);
+    color: var(--color-purple-700);
+}
+
+.kpi-val-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: var(--space-1) 0;
+}
+
+.kpi-value {
+    font-family: var(--font-display);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-black);
+    color: var(--color-text-primary);
+    line-height: var(--line-height-none);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.kpi-badge-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-extrabold);
+    font-family: var(--font-mono);
+    padding: 3px var(--space-2-5);
+    border-radius: var(--radius-full);
+    border: 1.5px solid var(--color-border-default);
+    box-shadow: 1.5px 1.5px 0px 0px var(--shadow-solid);
+}
+
+.kpi-badge-delta.positive,
+.kpi-badge-delta.badge-success {
+    background-color: var(--color-success-100);
+    color: var(--color-success-800);
+}
+
+.kpi-badge-delta.negative,
+.kpi-badge-delta.badge-danger {
+    background-color: var(--color-error-100);
+    color: var(--color-error-800);
+}
+
+.kpi-sparkline-box {
+    height: 44px;
+    width: 100%;
+    position: relative;
+    margin-top: var(--space-2);
+}
+
+/* ==============================================================================
+ * 3. CLAY-BRUTALIST BUTTONS
+ * ============================================================================== */
+.btn-fin-primary {
+    background-color: var(--color-action-primary-bg);
+    color: #FFFFFF !important;
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-display);
+    font-size: var(--font-size-sm);
+    border: 2.5px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+    padding: var(--space-2-5) var(--space-4);
+    box-shadow: 3.5px 3.5px 0px 0px var(--shadow-solid),
+                inset 1.5px 1.5px 0px rgba(255, 255, 255, 0.35),
+                inset -1.5px -1.5px 0px rgba(0, 0, 0, 0.25);
+    transition: transform var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.btn-fin-primary:hover {
+    background-color: var(--color-action-primary-hover);
+    transform: translate(-1px, -1px);
+    box-shadow: 4.5px 4.5px 0px 0px var(--shadow-solid);
+    color: #FFFFFF !important;
+}
+
+.btn-fin-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+}
+
+.btn-fin-outline {
+    background-color: var(--color-bg-surface);
+    color: var(--color-text-primary) !important;
+    border: 2.5px solid var(--color-border-default);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-display);
+    font-size: var(--font-size-sm);
+    border-radius: var(--radius-md);
+    padding: var(--space-2-5) var(--space-4);
+    box-shadow: 3.5px 3.5px 0px 0px var(--shadow-solid),
+                inset 1.5px 1.5px 0px var(--clay-bevel-top),
+                inset -1.5px -1.5px 0px var(--clay-bevel-bottom);
+    transition: transform var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.btn-fin-outline:hover {
+    background-color: var(--color-bg-subtle);
+    transform: translate(-1px, -1px);
+    box-shadow: 4.5px 4.5px 0px 0px var(--shadow-solid);
+}
+
+.btn-fin-outline:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+}
+
+.btn-fin-subtle {
+    background-color: var(--color-brand-50);
+    color: var(--color-brand-700) !important;
+    border: 2px solid var(--color-border-default);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-display);
+    font-size: var(--font-size-xs);
+    border-radius: var(--radius-sm);
+    padding: var(--space-1-5) var(--space-3);
+    box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+    transition: transform var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.btn-fin-subtle:hover {
+    background-color: var(--color-brand-100);
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0px 0px var(--shadow-solid);
+}
+
+.btn-fin-subtle:active {
+    transform: translate(1.5px, 1.5px);
+    box-shadow: 0.5px 0.5px 0px 0px var(--shadow-solid);
+}
+
+.btn-fin-danger {
+    background-color: var(--color-action-destructive-bg);
+    color: #FFFFFF !important;
+    border: 2.5px solid var(--color-border-default);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-display);
+    font-size: var(--font-size-sm);
+    border-radius: var(--radius-md);
+    padding: var(--space-2-5) var(--space-4);
+    box-shadow: 3.5px 3.5px 0px 0px var(--shadow-solid);
+    transition: transform var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    text-decoration: none !important;
+    cursor: pointer;
+}
+
+.btn-fin-danger:hover {
+    background-color: var(--color-action-destructive-hover);
+    transform: translate(-1px, -1px);
+    box-shadow: 4.5px 4.5px 0px 0px var(--shadow-solid);
+}
+
+.btn-fin-danger:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+}
+
+/* ==============================================================================
+ * 4. SEGMENTED TABS (Chunky Clay Well)
+ * ============================================================================== */
+.bklit-segmented-tabs {
+    display: inline-flex;
+    background-color: var(--color-bg-sunken);
+    padding: 4px;
+    border-radius: var(--radius-md);
+    border: 2px solid var(--color-border-default);
+    box-shadow: inset 2px 2px 0px rgba(15, 23, 42, 0.08);
+    gap: 3px;
+}
+
+.bklit-tab-btn {
+    border: 2px solid transparent;
+    background: transparent;
+    font-family: var(--font-display);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-text-tertiary);
+    padding: var(--space-1-5) var(--space-3-5);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--motion-duration-fast) ease;
+    white-space: nowrap;
+}
+
+.bklit-tab-btn:hover {
+    color: var(--color-text-primary);
+}
+
+.bklit-tab-btn.active {
+    background-color: var(--color-brand-600);
+    color: #FFFFFF !important;
+    border-color: var(--color-border-default);
+    box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+    transform: translate(-0.5px, -0.5px);
+}
+
+/* ==============================================================================
+ * 5. FORMS & INPUTS (Clay Inset Wells)
+ * ============================================================================== */
+.form-group-fin {
+    margin-bottom: var(--space-4);
+}
+
+.form-label-fin {
+    display: block;
+    margin-bottom: var(--space-1-5);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.form-control-fin,
+.form-select-fin {
+    width: 100%;
+    padding: var(--space-3) var(--space-3-5);
+    font-family: var(--font-sans);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    background-color: var(--color-bg-surface-sunken);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-primary);
+    box-shadow: var(--elevation-inner);
+    transition: all var(--motion-duration-fast) ease;
+}
+
+.form-control-fin:focus,
+.form-select-fin:focus {
+    outline: none;
+    background-color: var(--color-bg-surface);
+    border-color: var(--color-brand-600);
+    box-shadow: 0 0 0 3.5px var(--color-ring-focus);
+}
+
+.form-control-fin::placeholder {
+    color: var(--color-text-disabled);
+}
+
+/* ==============================================================================
+ * 6. BADGES & PILL STATUS INDICATORS
+ * ============================================================================== */
+.badge-fin {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    padding: 3px var(--space-3);
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-extrabold);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    letter-spacing: var(--letter-spacing-wider);
+    text-transform: uppercase;
+    border: 1.5px solid var(--color-border-default);
+    box-shadow: 1.5px 1.5px 0px 0px var(--shadow-solid);
+}
+
+.badge-fin-success {
+    background-color: var(--color-success-100);
+    color: var(--color-success-800);
+}
+
+.badge-fin-danger {
+    background-color: var(--color-error-100);
+    color: var(--color-error-800);
+}
+
+.badge-fin-warning {
+    background-color: var(--color-warning-100);
+    color: var(--color-warning-800);
+}
+
+.badge-fin-info {
+    background-color: var(--color-info-100);
+    color: var(--color-info-800);
+}
+
+.badge-fin-purple {
+    background-color: var(--color-purple-100);
+    color: var(--color-purple-800);
+}
+
+.badge-fin-neutral {
+    background-color: var(--color-bg-subtle);
+    color: var(--color-text-secondary);
+}
+
+/* ==============================================================================
+ * 7. CLAY-BRUTALIST DATA TABLES
+ * ============================================================================== */
+.bklit-table-wrapper {
+    background-color: var(--color-bg-surface);
+    border: 2.5px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--elevation-md);
+    overflow: hidden;
+}
+
+.bklit-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.bklit-table thead th {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-black);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-primary);
+    padding: var(--space-3-5) var(--space-4);
+    border-bottom: 2.5px solid var(--color-border-default);
+    background-color: var(--color-bg-subtle);
+}
+
+.bklit-table tbody td {
+    padding: var(--space-3-5) var(--space-4);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+    border-bottom: 1.5px solid var(--color-border-subtle);
+    vertical-align: middle;
+}
+
+.bklit-table tbody tr {
+    transition: background-color var(--motion-duration-fast) ease;
+}
+
+.bklit-table tbody tr:hover {
+    background-color: var(--color-bg-subtle);
+}
+
+.bklit-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Category Avatar */
+.category-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--color-border-default);
+    box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-bold);
+    flex-shrink: 0;
+}
+
+/* ==============================================================================
+ * 8. SIDEBAR LAYOUT & MENU
+ * ============================================================================== */
+.sidebar-fin {
+    width: 260px;
+    background: #0B0F19 !important;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    border-right: 1.5px solid rgba(255, 255, 255, 0.1);
+    padding: var(--space-6) var(--space-4);
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: 2px 0 12px rgba(0, 0, 0, 0.25);
+    z-index: 100;
+}
+
+.sidebar-brand-box {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-black);
+    font-size: var(--font-size-md);
+    color: #FFFFFF !important;
+    margin-bottom: var(--space-6);
+    text-decoration: none !important;
+    padding: var(--space-1) var(--space-2);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.sidebar-brand-box .brand-badge {
+    width: 34px;
+    height: 34px;
+    background: var(--color-success-500);
+    border: 2px solid #FFFFFF;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    font-size: var(--font-size-md);
+    box-shadow: 2.5px 2.5px 0px 0px rgba(255, 255, 255, 0.5);
+}
+
+.sidebar-brand-box span {
+    color: #34D399;
+}
+
+.sidebar-nav-section-title {
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-black);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-widest);
+    color: rgba(255, 255, 255, 0.5);
+    padding: var(--space-1-5) var(--space-3);
+    margin-top: var(--space-3);
+    margin-bottom: var(--space-1);
+}
+
+.sidebar-menu-list {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+}
+
+.sidebar-menu-item a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2-5) var(--space-3-5);
+    border-radius: var(--radius-md);
+    color: rgba(255, 255, 255, 0.85) !important;
+    text-decoration: none !important;
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-bold);
+    font-size: var(--font-size-sm);
+    border: 2px solid transparent;
+    transition: all var(--motion-duration-fast) ease;
+}
+
+.sidebar-menu-item a i {
+    width: 20px;
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: rgba(255, 255, 255, 0.60);
+    transition: color var(--motion-duration-fast) ease;
+}
+
+.sidebar-menu-item a:hover {
+    color: #FFFFFF !important;
+    background-color: rgba(255, 255, 255, 0.10);
+    border-color: rgba(255, 255, 255, 0.25);
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0px 0px rgba(255, 255, 255, 0.3);
+}
+
+.sidebar-menu-item a:hover i {
+    color: #FFFFFF;
+}
+
+.sidebar-menu-item.active a {
+    background-color: var(--color-brand-600);
+    color: #FFFFFF !important;
+    font-weight: var(--font-weight-extrabold);
+    border: 2px solid #FFFFFF;
+    box-shadow: 3px 3px 0px 0px #FFFFFF;
+    transform: translate(-1px, -1px);
+}
+
+.sidebar-menu-item.active a i {
+    color: #FFFFFF;
+}
+
+/* User pill widget in sidebar footer */
+.sidebar-user-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-3-5);
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 2px solid rgba(255, 255, 255, 0.20);
+    border-radius: var(--radius-md);
+    margin-top: auto;
+    box-shadow: 2px 2px 0px 0px rgba(255, 255, 255, 0.2);
+}
+
+.sidebar-user-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2-5);
+}
+
+.sidebar-user-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--color-brand-600);
+    border: 2px solid #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-black);
+    font-family: var(--font-mono);
+    color: #FFFFFF;
+    box-shadow: 1.5px 1.5px 0px 0px #FFFFFF;
+}
+
+/* Progress track */
+.bklit-progress-track {
+    width: 100%;
+    height: 10px;
+    background-color: var(--color-bg-sunken);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+.bklit-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    border-right: 2px solid var(--color-border-default);
+    transition: width var(--motion-duration-deliberate) var(--motion-ease-subtle);
+}
+
+/* ==============================================================================
+ * 9. MODALS & DIALOGS (Heavy Clay-Brutalist Slabs)
+ * ============================================================================== */
+.modal-content {
+    background-color: var(--color-bg-surface-raised) !important;
+    border: 3px solid var(--color-border-default) !important;
+    border-radius: var(--radius-xl) !important;
+    box-shadow: var(--elevation-xl) !important;
+    overflow: hidden;
+}
+
+.modal-header {
+    background-color: var(--color-bg-subtle) !important;
+    border-bottom: 2.5px solid var(--color-border-default) !important;
+    padding: var(--space-4) var(--space-5) !important;
+}
+
+.modal-header .modal-title {
+    font-family: var(--font-display);
+    font-weight: var(--font-weight-black);
+    color: var(--color-text-primary);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.modal-body {
+    padding: var(--space-5) var(--space-6) !important;
+    background-color: var(--color-bg-surface);
+}
+
+.modal-footer {
+    background-color: var(--color-bg-subtle) !important;
+    border-top: 2.5px solid var(--color-border-default) !important;
+    padding: var(--space-4) var(--space-5) !important;
+}
+
+.btn-close {
+    border: 1.5px solid var(--color-border-default) !important;
+    border-radius: 50% !important;
+    opacity: 0.8 !important;
+    background-size: 0.75rem !important;
+    padding: 0.4rem !important;
+    transition: transform var(--motion-duration-fast) ease !important;
+}
+
+.btn-close:hover {
+    transform: scale(1.15) rotate(90deg);
+    opacity: 1 !important;
+}
+
+/* ==============================================================================
+ * 10. ALERTS & CALLOUTS
+ * ============================================================================== */
+.alert {
+    border: 2px solid var(--color-border-default) !important;
+    border-radius: var(--radius-md) !important;
+    box-shadow: 3px 3px 0px 0px var(--shadow-solid) !important;
+    font-weight: var(--font-weight-semibold);
+    padding: var(--space-3) var(--space-4) !important;
+}
+
+.alert-danger {
+    background-color: var(--color-error-100) !important;
+    color: var(--color-error-900) !important;
+}
+
+.alert-success {
+    background-color: var(--color-success-100) !important;
+    color: var(--color-success-900) !important;
+}
+
+.alert-info {
+    background-color: var(--color-info-100) !important;
+    color: var(--color-info-900) !important;
+}
+
+.alert-warning {
+    background-color: var(--color-warning-100) !important;
+    color: var(--color-warning-900) !important;
+}
+
+/* ==============================================================================
+ * 11. BOOTSTRAP TABLE OVERRIDES
+ * ============================================================================== */
+table.table {
+    --bs-table-bg: transparent;
+    border-collapse: collapse;
+}
+
+table.table thead th {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-black);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-primary);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 2.5px solid var(--color-border-default) !important;
+    background-color: var(--color-bg-subtle);
+}
+
+table.table tbody td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1.5px solid var(--color-border-subtle);
+    color: var(--color-text-secondary);
+}
+
+table.table-hover tbody tr:hover {
+    background-color: var(--color-bg-subtle) !important;
+}
+
+/* ==============================================================================
+ * 12. RANGE SLIDERS (Tactile Brutalist)
+ * ============================================================================== */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    background: var(--color-bg-sunken);
+    border: 2px solid var(--color-border-default);
+    border-radius: var(--radius-full);
+    outline: none;
+    box-shadow: inset 1px 1px 0px rgba(0,0,0,0.1);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--color-brand-600);
+    border: 2.5px solid var(--color-border-default);
+    box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+    cursor: pointer;
+    transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    box-shadow: 3px 3px 0px 0px var(--shadow-solid);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+    transform: scale(0.95);
+    box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+}
+
+/* ==============================================================================
+ * 13. BOOTSTRAP FORM CHECK & INPUT GROUPS
+ * ============================================================================== */
+.form-check-input {
+    border: 2px solid var(--color-border-default) !important;
+    box-shadow: 1.5px 1.5px 0px 0px var(--shadow-solid) !important;
+    cursor: pointer;
+}
+
+.form-check-input:checked {
+    background-color: var(--color-brand-600) !important;
+    border-color: var(--color-border-default) !important;
+}
+
+.input-group-text {
+    background-color: var(--color-bg-subtle) !important;
+    border: 2px solid var(--color-border-default) !important;
+    font-weight: var(--font-weight-bold) !important;
+    font-family: var(--font-mono) !important;
+}
+
+.input-group .form-control,
+.input-group .form-control-fin {
+    border: 2px solid var(--color-border-default);
+}
+
+/* Progress bar Bootstrap override */
+.progress {
+    height: 12px !important;
+    background-color: var(--color-bg-sunken) !important;
+    border: 2px solid var(--color-border-default) !important;
+    border-radius: var(--radius-full) !important;
+    overflow: hidden !important;
+    box-shadow: inset 1px 1px 0px rgba(0,0,0,0.1) !important;
+}
+
+.progress-bar,
+.progress-bar-fin {
+    background-color: var(--color-brand-600) !important;
+    border-radius: var(--radius-full) !important;
+    border-right: 2px solid var(--color-border-default) !important;
+}
+
+/* Donut center metric styling */
+.bklit-donut-center-metric {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.bklit-donut-center-metric .center-title {
+    font-size: var(--font-size-2xs);
+    font-weight: var(--font-weight-bold);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wider);
+    color: var(--color-text-tertiary);
+}
+
+.bklit-donut-center-metric .center-amount {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-black);
+    font-family: var(--font-display);
+    color: var(--color-text-primary);
+    letter-spacing: var(--letter-spacing-tight);
+}

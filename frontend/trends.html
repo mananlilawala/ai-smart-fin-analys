@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financial Analytics & Trends — SmartFinance</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom Style sheets (Bklit Minimalist Theme) -->
+    <link rel="stylesheet" href="/static/css/style.css?v=2.0.0">
+    <link rel="stylesheet" href="/static/css/components.css?v=2.0.0">
+    <link rel="stylesheet" href="/static/css/mobile.css?v=2.0.0">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar-fin">
+            <a href="/static/dashboard.html" class="sidebar-brand-box">
+                <div class="brand-badge"><i class="fa-solid fa-wallet"></i></div>
+                <div>Smart<span>Finance</span></div>
+            </a>
+            
+            <div class="sidebar-nav-section-title">Overview</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="/static/dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item active">
+                    <a href="/static/trends.html"><i class="fa-solid fa-chart-simple"></i> Analytics & Trends</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/transactions.html"><i class="fa-solid fa-receipt"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/scan-receipt.html"><i class="fa-solid fa-camera"></i> Scan Receipt</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-nav-section-title">Planning & AI</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="/static/simulator.html"><i class="fa-solid fa-sliders"></i> What-If Simulator</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/goals.html"><i class="fa-solid fa-bullseye"></i> Financial Goals</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/ai-analyst.html"><i class="fa-solid fa-robot"></i> AI Analyst</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-user-pill">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-avatar" id="sidebarUserInitials">U</div>
+                    <div>
+                        <div class="text-white fw-semibold small" style="font-size: 0.8rem;" id="sidebarUserName">Account</div>
+                        <div class="text-muted" style="font-size: 0.7rem;">Active Session</div>
+                    </div>
+                </div>
+                <a href="#" id="logoutBtnSidebar" class="text-muted hover-white p-1" title="Sign out">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MOBILE HEADER -->
+        <div class="mobile-header-fin d-lg-none">
+            <a href="/static/dashboard.html" class="mobile-header-brand">
+                <i class="fa-solid fa-wallet text-success"></i> Smart<span>Finance</span>
+            </a>
+            <button class="btn btn-sm btn-outline-light border-0" id="logoutBtnMobile">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content-fin fade-in">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mb-4 pb-1">
+                <div>
+                    <h2 class="fw-bold mb-1" style="letter-spacing: -0.03em;">Financial Analytics & Trends</h2>
+                    <p class="text-muted small mb-0">Statistical trend forecasting, category share breakdowns, and anomaly detection logs.</p>
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    <a href="/static/dashboard.html" class="btn btn-fin-outline">
+                        <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+                    </a>
+                </div>
+            </div>
+
+            <!-- Chart Row -->
+            <div class="row g-4 mb-4">
+                <!-- Cash Flow Trend Area Chart -->
+                <div class="col-lg-7">
+                    <div class="fin-card h-100">
+                        <div class="card-header-flex">
+                            <div>
+                                <h5 class="card-title-main">
+                                    <i class="fa-solid fa-chart-area text-primary"></i> Cash Flow Trajectory
+                                </h5>
+                                <div class="card-subtitle-sub">Income vs Outflow spline curves with area gradients</div>
+                            </div>
+                            <span class="badge-fin badge-fin-info">Timeline Trend</span>
+                        </div>
+                        <div style="height: 310px; position: relative;">
+                            <canvas id="cashFlowChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Share Donut -->
+                <div class="col-lg-5">
+                    <div class="fin-card h-100 d-flex flex-column justify-content-between">
+                        <div class="card-header-flex">
+                            <div>
+                                <h5 class="card-title-main">
+                                    <i class="fa-solid fa-chart-pie text-primary"></i> Expense Allocation
+                                </h5>
+                                <div class="card-subtitle-sub">Current distribution share</div>
+                            </div>
+                            <span class="badge-fin badge-fin-neutral" id="catCountBadge">0 categories</span>
+                        </div>
+                        <div class="bklit-chart-container my-auto py-2" style="height: 220px; display: flex; align-items: center; justify-content: center;">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Statistical Anomalies Row -->
+            <div class="fin-card mb-4">
+                <div class="card-header-flex flex-column flex-sm-row gap-2 align-items-start align-items-sm-center">
+                    <div>
+                        <h5 class="card-title-main">
+                            <i class="fa-solid fa-triangle-exclamation text-danger"></i> Statistical Anomalies & Outliers
+                        </h5>
+                        <div class="card-subtitle-sub">Transactions exceeding $\pm 2.5$ standard deviations from category mean</div>
+                    </div>
+                    <span class="badge-fin badge-fin-danger">
+                        <i class="fa-solid fa-bolt me-1"></i> Automated Z-Score Engine
+                    </span>
+                </div>
+                
+                <div class="table-responsive">
+                    <table class="bklit-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Merchant</th>
+                                <th>Category</th>
+                                <th>Z-Score</th>
+                                <th>Amount</th>
+                                <th>Statistical Reason / Insight</th>
+                            </tr>
+                        </thead>
+                        <tbody id="anomalyTableBody">
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">
+                                    <span class="spinner-border spinner-border-sm me-2 text-primary" role="status"></span>Auditing transaction variance...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <!-- MOBILE NAV -->
+        <nav class="mobile-nav-fin d-lg-none">
+            <a href="/static/dashboard.html" class="mobile-nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="/static/trends.html" class="mobile-nav-item active">
+                <i class="fa-solid fa-chart-simple"></i>
+                <span>Trends</span>
+            </a>
+            <a href="/static/transactions.html" class="mobile-nav-item">
+                <i class="fa-solid fa-receipt"></i>
+                <span>List</span>
+            </a>
+            <a href="/static/goals.html" class="mobile-nav-item">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Goals</span>
+            </a>
+            <a href="/static/ai-analyst.html" class="mobile-nav-item">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <!-- JS scripts -->
+    <script src="/static/js/api.js?v=2.0.0"></script>
+    <script src="/static/js/trends.js?v=2.0.1"></script>
+</body>
+</html>

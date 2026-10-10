@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Financial Analyst — SmartFinance</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom Style sheets -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/components.css">
+    <link rel="stylesheet" href="/static/css/mobile.css">
+    
+    <style>
+        /* ===== AI Hero Card — Vibrant Clay Slab =====  */
+        .ai-hero-card {
+            background: #FFFFFF;
+            border-radius: var(--radius-xl);
+            padding: 3.5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2.5px solid var(--color-border-default);
+            box-shadow: var(--elevation-lg);
+        }
+
+        .ai-orb-container {
+            position: relative;
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ai-orb-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--color-purple-100);
+            border: 2px solid var(--color-purple-500);
+            animation: orbPulse 3s ease-in-out infinite;
+        }
+        .ai-orb-inner {
+            width: 76px;
+            height: 76px;
+            border-radius: var(--radius-md);
+            background: var(--color-purple-600);
+            border: 2.5px solid var(--color-border-default);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            font-size: 1.75rem;
+            box-shadow: 3px 3px 0px 0px var(--shadow-solid);
+            position: relative;
+            z-index: 2;
+        }
+        @keyframes orbPulse {
+            0%, 100% { transform: scale(0.92); opacity: 0.5; }
+            50% { transform: scale(1.12); opacity: 0.9; }
+        }
+
+        .btn-ai-launch {
+            background-color: var(--color-purple-600);
+            color: #FFFFFF !important;
+            border: 2.5px solid var(--color-border-default);
+            padding: 0.9rem 2.75rem;
+            font-size: 1.1rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+            border-radius: var(--radius-full);
+            box-shadow: 4px 4px 0px 0px var(--shadow-solid),
+                        inset 1.5px 1.5px 0px rgba(255, 255, 255, 0.4),
+                        inset -1.5px -1.5px 0px rgba(0, 0, 0, 0.2);
+            transition: transform var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
+            cursor: pointer;
+        }
+        .btn-ai-launch:hover {
+            background-color: var(--color-purple-700);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px 0px var(--shadow-solid);
+            color: #FFFFFF !important;
+        }
+        .btn-ai-launch:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+        }
+
+        /* Scanning Console Card */
+        .scan-console-card {
+            background: #FFFFFF;
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-xl);
+            padding: 3.5rem 2rem;
+            text-align: center;
+            box-shadow: var(--elevation-lg);
+        }
+        .scan-radar {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 2rem;
+        }
+        .scan-radar-ring {
+            position: absolute;
+            inset: 0;
+            border: 3px solid var(--color-border-subtle);
+            border-top-color: var(--color-brand-600);
+            border-radius: 50%;
+            animation: radarSpin 1s linear infinite;
+        }
+        .scan-radar-core {
+            position: absolute;
+            inset: 15px;
+            background: var(--color-purple-100);
+            border: 2px solid var(--color-border-default);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-purple-700);
+            font-size: 1.75rem;
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+        }
+        @keyframes radarSpin { to { transform: rotate(360deg); } }
+
+        .scan-step-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.85rem 1.25rem;
+            border-radius: var(--radius-md);
+            background: var(--color-bg-subtle);
+            border: 2px solid var(--color-border-default);
+            margin-bottom: 0.75rem;
+            font-size: 0.925rem;
+            font-weight: var(--font-weight-medium);
+            color: var(--color-text-secondary);
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+            transition: all 0.2s ease;
+            text-align: left;
+        }
+        .scan-step-item.active {
+            background: var(--color-brand-100);
+            border-color: var(--color-border-default);
+            color: var(--color-brand-700);
+            font-weight: 700;
+            transform: translate(2px, 0);
+        }
+        .scan-step-item.completed {
+            background: var(--color-success-100);
+            border-color: var(--color-border-default);
+            color: var(--color-success-800);
+            font-weight: 700;
+        }
+        .scan-step-item .icon-box {
+            width: 24px;
+            text-align: center;
+        }
+
+        /* Results: Score Banner */
+        .score-hero-banner {
+            background-color: var(--color-neutral-900);
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-xl);
+            padding: 2rem 2.25rem;
+            color: #FFFFFF;
+            margin-bottom: 1.75rem;
+            box-shadow: var(--elevation-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-circle-display {
+            width: 105px;
+            height: 105px;
+            border-radius: 50%;
+            background: var(--color-neutral-800);
+            border: 3px solid var(--color-success-500);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 0px 0px #FFFFFF;
+        }
+        .score-number {
+            font-size: 2.25rem;
+            font-weight: 900;
+            line-height: 1;
+            font-family: var(--font-display);
+            color: var(--color-success-400);
+        }
+
+        /* KPI and Insight Cards */
+        .kpi-card {
+            background: var(--color-bg-surface);
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            height: 100%;
+            box-shadow: var(--elevation-md);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .kpi-card:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: var(--elevation-hover);
+        }
+
+        .insight-card {
+            background: var(--color-bg-surface);
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            margin-bottom: 1.25rem;
+            box-shadow: var(--elevation-md);
+        }
+        .insight-card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--color-text-primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid var(--color-border-subtle);
+        }
+        .recommendation-pill {
+            background: var(--color-bg-subtle);
+            border: 2px solid var(--color-border-default);
+            border-left: 5px solid var(--color-brand-600);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+        }
+        .ai-footer-info {
+            background: var(--color-bg-subtle);
+            border: 2px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1.25rem;
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- SIDEBAR -->
+        <aside class="sidebar-fin">
+            <a href="/static/dashboard.html" class="sidebar-brand-box">
+                <div class="brand-badge"><i class="fa-solid fa-wallet"></i></div>
+                <div>Smart<span>Finance</span></div>
+            </a>
+            
+            <div class="sidebar-nav-section-title">Overview</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="/static/dashboard.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/trends.html"><i class="fa-solid fa-chart-simple"></i> Analytics & Trends</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/transactions.html"><i class="fa-solid fa-receipt"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/scan-receipt.html"><i class="fa-solid fa-camera"></i> Scan Receipt</a>
+                </li>
+            </ul>
+
+            <div class="sidebar-nav-section-title">Planning & AI</div>
+            <ul class="sidebar-menu-list">
+                <li class="sidebar-menu-item">
+                    <a href="/static/simulator.html"><i class="fa-solid fa-sliders"></i> What-If Simulator</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/goals.html"><i class="fa-solid fa-bullseye"></i> Financial Goals</a>
+                </li>
+                <li class="sidebar-menu-item active">
+                    <a href="/static/ai-analyst.html"><i class="fa-solid fa-robot"></i> AI Analyst</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+                </li>
+            </ul>
+            
+            <div class="sidebar-user-pill">
+                <div class="sidebar-user-info">
+                    <div class="sidebar-user-avatar" id="sidebarUserInitials">U</div>
+                    <div>
+                        <div class="text-white fw-semibold small" style="font-size: 0.8rem;" id="sidebarUserName">Account</div>
+                        <div class="text-muted" style="font-size: 0.7rem;">Active Session</div>
+                    </div>
+                </div>
+                <a href="#" id="logoutBtnSidebar" class="text-muted hover-white p-1" title="Sign out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- MOBILE HEADER -->
+        <div class="mobile-header-fin d-lg-none">
+            <a href="/static/dashboard.html" class="mobile-header-brand">
+                <i class="fa-solid fa-wallet text-success"></i> Smart<span>Finance</span>
+            </a>
+            <button class="btn btn-sm btn-outline-light border-0" id="logoutBtnMobile">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content-fin fade-in">
+            <!-- Header bar -->
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                <div>
+                    <h2 class="fw-bold mb-1">AI Financial Analyst</h2>
+                    <p class="text-muted small mb-0">Autonomous financial auditing, anomaly alerts & milestone roadmap.</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary btn-sm" id="openAiConfigBtn" data-bs-toggle="modal" data-bs-target="#aiConfigModal">
+                        <i class="fa-solid fa-sliders me-1"></i> <span id="configBtnLabel">AI Engine Settings</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Status Alert (for notifications) -->
+            <div id="aiAlertContainer" class="d-none mb-4"></div>
+
+            <!-- ================= STATE 1: INITIAL / TRIGGER SCREEN ================= -->
+            <div id="aiInitialState" class="fade-in">
+                <div class="ai-hero-card">
+                    <div class="ai-hero-bg-glow"></div>
+                    <div class="ai-orb-container">
+                        <div class="ai-orb-pulse"></div>
+                        <div class="ai-orb-inner">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                    </div>
+
+                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill fw-semibold mb-3" style="border: 1px solid rgba(37,99,235,0.2);">
+                        <i class="fa-solid fa-microchip me-1"></i> SmartFinance AI Neural Core
+                    </span>
+                    <h2 class="fw-bold mb-2" style="color: var(--color-primary);">Run Your AI Financial Audit</h2>
+                    <p class="text-muted col-md-8 mx-auto mb-4" style="font-size: 1rem;">
+                        Our AI engine scans your full transaction ledger, evaluates category caps, detects spending anomalies, and checks if you are precisely on track to achieve your financial goals.
+                    </p>
+
+                    <button class="btn btn-ai-launch" id="startAnalysisBtn">
+                        <i class="fa-solid fa-sparkles me-2"></i> Start AI Analysis
+                    </button>
+
+                    <div class="ai-footer-info mt-4 mx-auto d-inline-flex flex-wrap justify-content-center align-items-center gap-3">
+                        <span><i class="fa-solid fa-shield-halved text-success me-1"></i> Bank-grade Encryption</span>
+                        <span class="text-muted">•</span>
+                        <span>Engine: <strong class="text-primary" id="initialEngineLabel">Automatic</strong></span>
+                        <span class="text-muted">•</span>
+                        <a href="#" class="text-primary text-decoration-none fw-semibold" data-bs-toggle="modal" data-bs-target="#aiConfigModal"><i class="fa-solid fa-sliders me-1"></i>Change Engine</a>
+                    </div>
+                </div>
+
+                <!-- Previous Audit Cache Box (if one was run before) -->
+                <div id="previousAuditBox" class="fin-card bg-white p-3 mt-4 border d-none d-flex flex-wrap align-items-center justify-content-between gap-3">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle p-2 bg-success bg-opacity-10 text-success">
+                            <i class="fa-solid fa-clock-rotate-left fs-4"></i>
+                        </div>
+                        <div>
+                            <div class="small text-muted">Cached Statement Available</div>
+                            <div class="fw-bold text-dark" id="prevAuditTimestamp">Last generated recently</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline-primary btn-sm" id="viewCachedReportBtn">
+                        <i class="fa-solid fa-eye me-1"></i> View Previous Audit
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= STATE 2: SCANNING ANIMATION SCREEN ================= -->
+            <div id="aiScanningState" class="scan-console-card d-none fade-in">
+                <div class="scan-radar">
+                    <div class="scan-radar-ring"></div>
+                    <div class="scan-radar-core">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                </div>
+
+                <h4 class="fw-bold mb-1" id="scanMainTitle">Analyzing Your Financial Ledger</h4>
+                <p class="text-muted small mb-4" id="scanSubtitle">Running multi-factor statistical and neural evaluations...</p>
+
+                <div class="mx-auto" style="max-width: 480px;">
+                    <div class="scan-step-item active" id="scanStep1">
+                        <div class="icon-box"><i class="fa-solid fa-spinner fa-spin"></i></div>
+                        <span>Ingesting transaction history & recurring commitments...</span>
+                    </div>
+                    <div class="scan-step-item" id="scanStep2">
+                        <div class="icon-box"><i class="fa-regular fa-circle"></i></div>
+                        <span>Auditing category budgets & statistical Z-score anomalies...</span>
+                    </div>
+                    <div class="scan-step-item" id="scanStep3">
+                        <div class="icon-box"><i class="fa-regular fa-circle"></i></div>
+                        <span>Simulating milestone trajectory & savings health...</span>
+                    </div>
+                    <div class="scan-step-item" id="scanStep4">
+                        <div class="icon-box"><i class="fa-regular fa-circle"></i></div>
+                        <span>Synthesizing AI Track Score & strategic recommendations...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= STATE 3: VISUAL RESULTS DASHBOARD ================= -->
+            <div id="aiResultDashboard" class="d-none fade-in">
+                
+                <!-- Score & Track Verdict Banner -->
+                <div class="score-hero-banner">
+                    <div class="row align-items-center g-4">
+                        <div class="col-auto">
+                            <div class="score-circle-display" id="scoreCircle">
+                                <span class="score-number" id="resHealthScore">88%</span>
+                                <small class="text-white text-opacity-75" style="font-size: 0.7rem;">HEALTH</small>
+                            </div>
+                        </div>
+                        <div class="col">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="badge bg-success" id="resTrackBadge">
+                                    <i class="fa-solid fa-circle-check me-1"></i> ON TRACK
+                                </span>
+                                <span class="small text-light text-opacity-60" id="resAuditDate">August 16, 2026</span>
+                            </div>
+                            <h3 class="fw-bold text-white mb-2" id="resTrackHeading">Your Finances Are in Strong Momentum!</h3>
+                            <p class="text-light text-opacity-80 mb-0 small col-lg-10" id="resTrackSummary">
+                                Your savings velocity is pacing ahead of minimum requirements, keeping your primary financial milestone on track.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 KPI Diagnostic Cards -->
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <small class="text-muted fw-semibold">Goal Trajectory</small>
+                                <i class="fa-solid fa-bullseye text-primary"></i>
+                            </div>
+                            <div class="fs-5 fw-bold text-dark" id="kpiGoalTrack">On Target</div>
+                            <small class="text-success" id="kpiGoalVelocity">+₹18,500/mo pacing</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <small class="text-muted fw-semibold">Budget Discipline</small>
+                                <i class="fa-solid fa-chart-pie text-success"></i>
+                            </div>
+                            <div class="fs-5 fw-bold text-dark" id="kpiBudgetScore">90%</div>
+                            <small class="text-muted" id="kpiBudgetStatus">Under limits in all categories</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <small class="text-muted fw-semibold">Savings Velocity</small>
+                                <i class="fa-solid fa-piggy-bank text-info"></i>
+                            </div>
+                            <div class="fs-5 fw-bold text-dark" id="kpiSavingsRate">32.5%</div>
+                            <small class="text-muted" id="kpiSavingsAmount">₹25,000 saved this mo</small>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="kpi-card">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <small class="text-muted fw-semibold">Anomaly Risk</small>
+                                <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+                            </div>
+                            <div class="fs-5 fw-bold text-dark" id="kpiAnomalyRisk">Low Risk</div>
+                            <small class="text-muted" id="kpiAnomalyCount">0 critical deviations</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strategic Recommendations Section -->
+                <div class="insight-card">
+                    <div class="insight-card-header">
+                        <i class="fa-solid fa-bolt text-warning"></i>
+                        <span>AI Strategic Recommendations & Action Plan</span>
+                    </div>
+                    <div id="resRecommendationsContainer">
+                        <!-- Injected dynamically -->
+                    </div>
+                </div>
+
+                <!-- Structured Insights Grid -->
+                <div class="row g-3 mb-4">
+                    <div class="col-lg-6">
+                        <div class="insight-card h-100 mb-0">
+                            <div class="insight-card-header">
+                                <i class="fa-solid fa-scale-balanced text-primary"></i>
+                                <span>Income & Cash Flow Balance</span>
+                            </div>
+                            <div class="small text-muted" id="resIncomeAnalysisBody">
+                                <!-- Injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="insight-card h-100 mb-0">
+                            <div class="insight-card-header">
+                                <i class="fa-solid fa-tags text-info"></i>
+                                <span>Category Spending & Budget Alerts</span>
+                            </div>
+                            <div class="small text-muted" id="resCategorySpendBody">
+                                <!-- Injected dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Toolbar -->
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 bg-white border rounded-3 mb-4">
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-fin-primary btn-sm" id="reRunAnalysisBtn">
+                            <i class="fa-solid fa-arrows-rotate me-1" id="reRunIcon"></i> Re-Run AI Audit
+                        </button>
+                        <a href="/static/simulator.html" class="btn btn-outline-primary btn-sm">
+                            <i class="fa-solid fa-sliders me-1"></i> Test in What-If Simulator
+                        </a>
+                    </div>
+                    <button class="btn btn-link text-muted btn-sm text-decoration-none" id="toggleRawStatementBtn" type="button" data-bs-toggle="collapse" data-bs-target="#rawStatementCollapse">
+                        <i class="fa-solid fa-file-lines me-1"></i> View Full Audit Statement
+                    </button>
+                </div>
+
+                <!-- Expandable Full Statement -->
+                <div class="collapse" id="rawStatementCollapse">
+                    <div class="fin-card bg-white p-4 border mb-4">
+                        <h6 class="fw-bold text-primary mb-3"><i class="fa-solid fa-scroll me-2"></i>Full Generated Statement</h6>
+                        <div class="small text-dark lh-lg" id="rawStatementBody"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- AI CONFIGURATION MODAL -->
+        <div class="modal fade" id="aiConfigModal" tabindex="-1" aria-labelledby="aiConfigModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content border-0 shadow-lg">
+                    <div class="modal-header border-bottom bg-light">
+                        <h5 class="modal-title fw-bold" id="aiConfigModalLabel">
+                            <i class="fa-solid fa-robot text-primary me-2"></i>AI Engine & API Setup
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body p-4">
+                        <form id="modalAiForm">
+                            <div class="mb-3">
+                                <label for="modalAiProvider" class="form-label fw-semibold small mb-1">AI Provider</label>
+                                <select id="modalAiProvider" class="form-select form-select-sm" required>
+                                    <option value="fallback">Offline Statistical Auditor (No API Key Required)</option>
+                                    <option value="openai">OpenAI API (Cloud GPT-4o / GPT-4o-mini)</option>
+                                    <option value="gemini">Google Gemini API (Cloud Gemini-1.5)</option>
+                                    <option value="deepseek">DeepSeek API (Cloud)</option>
+                                    <option value="lm-studio">LM Studio / Custom Local Server</option>
+                                    <option value="ollama">Ollama Inference Service</option>
+                                </select>
+                                <div class="form-text small" id="providerHintText">Select where your AI queries are processed.</div>
+                            </div>
+
+                            <div class="mb-3 d-none" id="modalUrlGroup">
+                                <label for="modalAiBaseUrl" class="form-label fw-semibold small mb-1">API Base URL</label>
+                                <input type="text" id="modalAiBaseUrl" class="form-control form-control-sm" placeholder="http://host.docker.internal:1234/v1">
+                                <div class="mt-1 d-flex gap-1">
+                                    <button type="button" class="btn btn-outline-secondary btn-xs py-0 px-2 small" id="presetDockerBtn" style="font-size: 0.75rem;">Preset: Docker Host</button>
+                                    <button type="button" class="btn btn-outline-secondary btn-xs py-0 px-2 small" id="presetLocalBtn" style="font-size: 0.75rem;">Preset: Localhost</button>
+                                </div>
+                                <div class="form-text small text-muted mt-1" id="urlHintText">For Docker backend, use <code>http://host.docker.internal:1234/v1</code>.</div>
+                            </div>
+
+                            <div class="mb-3 d-none" id="modalKeyGroup">
+                                <label for="modalAiApiKey" class="form-label fw-semibold small mb-1">API Key</label>
+                                <div class="input-group input-group-sm">
+                                    <input type="password" id="modalAiApiKey" class="form-control" placeholder="Enter API Key">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleKeyVisibilityBtn">
+                                        <i class="fa-regular fa-eye"></i>
+                                    </button>
+                                </div>
+                                <div class="form-text small" id="keySavedStatus">Leave empty to keep existing key unchanged.</div>
+                            </div>
+
+                            <div class="mb-3 d-none" id="modalModelGroup">
+                                <label for="modalAiModel" class="form-label fw-semibold small mb-1">Model Name / Identifier</label>
+                                <input type="text" id="modalAiModel" class="form-control form-control-sm" placeholder="e.g. gpt-4o-mini, gemini-1.5-flash, deepseek-chat">
+                                <div class="form-text small text-muted" id="modelHintText">e.g. <code>gpt-4o-mini</code>, <code>gemini-1.5-flash</code>, or custom model ID.</div>
+                            </div>
+
+                            <div id="modalTestResult" class="d-none alert py-2 small mb-3"></div>
+
+                            <div class="d-flex gap-2">
+                                <button type="button" class="btn btn-outline-secondary btn-sm flex-grow-1" id="modalTestConnBtn">
+                                    <i class="fa-solid fa-plug me-1"></i> Test Connection
+                                </button>
+                                <button type="submit" class="btn btn-fin-primary btn-sm flex-grow-1" id="modalSaveBtn">
+                                    <i class="fa-solid fa-floppy-disk me-1"></i> Save Configuration
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE NAV -->
+        <nav class="mobile-nav-fin d-lg-none">
+            <a href="/static/dashboard.html" class="mobile-nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Home</span>
+            </a>
+            <a href="/static/transactions.html" class="mobile-nav-item">
+                <i class="fa-solid fa-list-check"></i>
+                <span>List</span>
+            </a>
+            <a href="/static/scan-receipt.html" class="mobile-nav-item">
+                <i class="fa-solid fa-camera"></i>
+                <span>Scan</span>
+            </a>
+            <a href="/static/goals.html" class="mobile-nav-item">
+                <i class="fa-solid fa-bullseye"></i>
+                <span>Goals</span>
+            </a>
+            <a href="/static/ai-analyst.html" class="mobile-nav-item active">
+                <i class="fa-solid fa-robot"></i>
+                <span>AI</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- JS scripts with cache busting -->
+    <script src="/static/js/api.js?v=1.2.0"></script>
+    <script src="/static/js/analyst.js?v=1.2.0"></script>
+</body>
+</html>
+
+

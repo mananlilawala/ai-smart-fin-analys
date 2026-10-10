@@ -1,0 +1,160 @@
+/* ==============================================================================
+ * SMARTFINANCE MOBILE & RESPONSIVE LAYOUT — mobile.css
+ * Vibrant Clay-Brutalist Responsive Foundation
+ * ============================================================================== */
+
+/* Desktop Layout (>= 992px) */
+@media (min-width: 992px) {
+    .app-container {
+        display: flex;
+        min-height: 100vh;
+    }
+    .sidebar-fin {
+        width: 260px;
+        background: #0B0F19 !important;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        border-right: 1.5px solid rgba(255, 255, 255, 0.1);
+        padding: var(--space-6) var(--space-4);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        box-shadow: 2px 0 12px rgba(0, 0, 0, 0.25);
+    }
+    .main-content-fin {
+        flex-grow: 1;
+        padding: var(--space-8);
+        background-color: var(--color-bg-canvas);
+        overflow-y: auto;
+        transition: background-color var(--motion-duration-normal) var(--motion-ease-subtle);
+    }
+    .mobile-nav-fin {
+        display: none !important;
+    }
+    .mobile-header-fin {
+        display: none !important;
+    }
+}
+
+/* Tablet & Mobile Layout (< 992px) */
+@media (max-width: 991px) {
+    .app-container {
+        display: block;
+        padding-bottom: 80px; /* Space for bottom navigation */
+    }
+    
+    .sidebar-fin {
+        display: none !important;
+    }
+    
+    .main-content-fin {
+        padding: var(--space-5) var(--space-4);
+        background-color: var(--color-bg-canvas);
+        transition: background-color var(--motion-duration-normal) var(--motion-ease-subtle);
+    }
+    
+    /* Bottom Navigation Bar for Mobile */
+    .mobile-nav-fin {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 68px;
+        background: var(--color-bg-sidebar);
+        border-top: 2.5px solid var(--color-border-default);
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        z-index: var(--z-sticky);
+        padding: 0 var(--space-3);
+        box-shadow: 0 -3px 0px 0px var(--shadow-solid);
+    }
+    
+    .mobile-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: rgba(255, 255, 255, 0.70);
+        font-size: var(--font-size-2xs);
+        font-family: var(--font-display);
+        font-weight: var(--font-weight-bold);
+        gap: 3px;
+        padding: var(--space-1) var(--space-2);
+        border-radius: var(--radius-sm);
+        transition: all var(--motion-duration-fast) ease;
+    }
+    
+    .mobile-nav-item i {
+        font-size: var(--font-size-md);
+    }
+    
+    .mobile-nav-item.active,
+    .mobile-nav-item:hover {
+        color: #FFFFFF;
+        background: var(--color-brand-600);
+        border: 1.5px solid #FFFFFF;
+        box-shadow: 2px 2px 0px 0px #FFFFFF;
+    }
+
+    /* Mobile Headers */
+    .mobile-header-fin {
+        background-color: var(--color-bg-surface);
+        padding: var(--space-3-5) var(--space-5);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 2.5px solid var(--color-border-default);
+        box-shadow: 0 2px 0px 0px var(--shadow-solid);
+    }
+    
+    .mobile-header-brand {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-family: var(--font-display);
+        font-weight: var(--font-weight-black);
+        font-size: var(--font-size-md);
+        color: var(--color-text-primary);
+        text-decoration: none;
+    }
+    
+    .mobile-header-brand .brand-badge {
+        width: 30px;
+        height: 30px;
+        background: var(--color-success-500);
+        border: 1.5px solid var(--color-border-default);
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FFFFFF;
+        font-size: var(--font-size-sm);
+        box-shadow: 1.5px 1.5px 0px 0px var(--shadow-solid);
+    }
+
+    .mobile-header-brand span {
+        color: var(--color-success-600);
+    }
+}
+
+/* Small Smartphone Viewport Adjustments (< 576px) */
+@media (max-width: 575px) {
+    .main-content-fin {
+        padding: var(--space-4) var(--space-3);
+    }
+    
+    .fin-card {
+        padding: var(--space-4);
+    }
+    
+    h1 {
+        font-size: var(--font-size-xl);
+    }
+    
+    h2 {
+        font-size: var(--font-size-lg);
+    }
+}
