@@ -95,9 +95,9 @@ document.addEventListener("DOMContentLoaded", () => {
             if (!res.ok) throw new Error("Profile retrieval failed");
 
             const data = await res.json();
-            profileName.textContent = data.name;
-            profileEmail.textContent = data.email;
-            profileCurrency.textContent = data.currency || "INR";
+            if (profileName) profileName.textContent = data.name;
+            if (profileEmail) profileEmail.textContent = data.email || "Local On-Device Profile";
+            if (profileCurrency) profileCurrency.textContent = data.currency || "INR";
 
         } catch (err) {
             console.error("Profile load failed:", err);

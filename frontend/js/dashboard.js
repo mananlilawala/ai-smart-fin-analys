@@ -70,11 +70,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Cache transactions for live search
     let rawTransactions = [];
+    let currentFlowMode = "all";
+    let currentGranularity = "monthly";
     let cashFlowCache = {
-        labels: [],
-        incomes: [],
-        expenses: [],
-        netFlow: []
+        monthly: { labels: [], incomes: [], expenses: [], netFlow: [] },
+        daily: { labels: [], incomes: [], expenses: [], netFlow: [] }
     };
 
     // Set Date & Greeting
@@ -88,14 +88,31 @@ document.addEventListener("DOMContentLoaded", () => {
     // Load All Dashboard Data
     refreshDashboard();
 
+    // Cashflow Granularity (Monthly vs Daily) Listener
+    const cashFlowGranularityBtns = document.querySelectorAll("#cashFlowGranularityGroup .bklit-tab-btn");
+    cashFlowGranularityBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            cashFlowGranularityBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            currentGranularity = btn.getAttribute("data-granularity") || "monthly";
+            const sub = document.getElementById("cashFlowSubtitle");
+            if (sub) {
+                sub.textContent = currentGranularity === "monthly"
+                    ? "Monthly income, outflow, and net balance overview"
+                    : "Current month daily income, outflow, and net accumulation";
+            }
+            renderCashFlowTrajectoryChart(currentFlowMode, currentGranularity);
+        });
+    });
+
     // Cashflow Filter Tabs Listener
     const cashFlowFilterBtns = document.querySelectorAll("#cashFlowFilterGroup .bklit-tab-btn");
     cashFlowFilterBtns.forEach(btn => {
         btn.addEventListener("click", () => {
             cashFlowFilterBtns.forEach(b => b.classList.remove("active"));
             btn.classList.add("active");
-            const filter = btn.getAttribute("data-flow");
-            updateCashFlowChartMode(filter);
+            currentFlowMode = btn.getAttribute("data-flow") || "all";
+            updateCashFlowChartMode(currentFlowMode);
         });
     });
 
@@ -434,75 +451,102 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Process Time Series Data & Render Sparklines + Area Chart + Weekly Chart
     function processAndRenderAllCharts(incomes, expenses) {
-        // Daily Aggregates
-        const dailyMap = {};
         const now = new Date();
         const year = now.getFullYear();
         const month = now.getMonth();
         const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-        // Populate days
+        // ---------------------------------------------------------
+        // 1. MONTHLY AGGREGATION (Default View — Consistent Months)
+        // ---------------------------------------------------------
+        const monthlyMap = {};
+        // Seed last 6 months ending at current month
+        for (let offset = 5; offset >= 0; offset--) {
+            const d = new Date(year, month - offset, 1);
+            const mKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            monthlyMap[mKey] = { inc: 0, exp: 0 };
+        }
+
+        incomes.forEach(i => {
+            if (!i.date) return;
+            const mKey = String(i.date).slice(0, 7);
+            if (!monthlyMap[mKey]) monthlyMap[mKey] = { inc: 0, exp: 0 };
+            monthlyMap[mKey].inc += Number(i.amount || 0);
+        });
+
+        expenses.forEach(e => {
+            if (!e.date) return;
+            const mKey = String(e.date).slice(0, 7);
+            if (!monthlyMap[mKey]) monthlyMap[mKey] = { inc: 0, exp: 0 };
+            monthlyMap[mKey].exp += Number(e.amount || 0);
+        });
+
+        const sortedMonths = Object.keys(monthlyMap).sort();
+        const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const monthlyLabels = sortedMonths.map(mKey => {
+            const [y, m] = mKey.split("-");
+            return `${monthNames[parseInt(m, 10) - 1]} ${y}`;
+        });
+        const monthlyIncomes = sortedMonths.map(mKey => Math.round(monthlyMap[mKey].inc));
+        const monthlyExpenses = sortedMonths.map(mKey => Math.round(monthlyMap[mKey].exp));
+        const monthlyNet = sortedMonths.map((_, idx) => monthlyIncomes[idx] - monthlyExpenses[idx]);
+
+        // ---------------------------------------------------------
+        // 2. DAILY AGGREGATION (Current Month — Only When Selected)
+        // ---------------------------------------------------------
+        const dailyMap = {};
         for (let d = 1; d <= daysInMonth; d++) {
             const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
             dailyMap[dateKey] = { inc: 0, exp: 0, day: d };
         }
 
         incomes.forEach(i => {
-            if (dailyMap[i.date]) dailyMap[i.date].inc += i.amount;
+            if (dailyMap[i.date]) dailyMap[i.date].inc += Number(i.amount || 0);
         });
 
         expenses.forEach(e => {
-            if (dailyMap[e.date]) dailyMap[e.date].exp += e.amount;
+            if (dailyMap[e.date]) dailyMap[e.date].exp += Number(e.amount || 0);
         });
 
         const sortedDates = Object.keys(dailyMap).sort();
-        const labels = sortedDates.map(d => {
-            const dayNum = parseInt(d.split('-')[2], 10);
-            return `${dayNum}`;
-        });
+        const dailyLabels = sortedDates.map(d => `${parseInt(d.split('-')[2], 10)}`);
 
-        const incomePoints = sortedDates.map(d => dailyMap[d].inc);
-        const expensePoints = sortedDates.map(d => dailyMap[d].exp);
-        
         let cumIncome = 0;
         let cumExpense = 0;
-        let cumIncomes = sortedDates.map(d => {
+        const cumIncomes = sortedDates.map(d => {
             cumIncome += dailyMap[d].inc;
-            return cumIncome;
+            return Math.round(cumIncome);
         });
-        let cumExpenses = sortedDates.map(d => {
+        const cumExpenses = sortedDates.map(d => {
             cumExpense += dailyMap[d].exp;
-            return cumExpense;
+            return Math.round(cumExpense);
         });
-        let netFlowPoints = cumIncomes.map((inc, idx) => inc - cumExpenses[idx]);
+        const dailyNet = cumIncomes.map((inc, idx) => inc - cumExpenses[idx]);
 
-        if (incomes.length === 0 && expenses.length === 0) {
-            // Provide realistic initial curve preview so charts feel alive on zero state
-            cumIncomes = sortedDates.map((_, i) => Math.round(45000 + (i * 1100)));
-            cumExpenses = sortedDates.map((_, i) => Math.round(12000 + (i * 850) + (Math.sin(i) * 1200)));
-            netFlowPoints = cumIncomes.map((inc, idx) => inc - cumExpenses[idx]);
-        }
-
-        // Cache for filter tabs
+        // Cache both granularities
         cashFlowCache = {
-            labels,
-            incomes: cumIncomes,
-            expenses: cumExpenses,
-            netFlow: netFlowPoints
+            monthly: {
+                labels: monthlyLabels,
+                incomes: monthlyIncomes,
+                expenses: monthlyExpenses,
+                netFlow: monthlyNet
+            },
+            daily: {
+                labels: dailyLabels,
+                incomes: cumIncomes,
+                expenses: cumExpenses,
+                netFlow: dailyNet
+            }
         };
 
-        // 1. Render Sparklines
-        const sparkInc = (incomes.length > 0) ? incomePoints : [40000, 42000, 41500, 45000, 46000, 48000];
-        const sparkExp = (expenses.length > 0) ? expensePoints : [12000, 14000, 9500, 16000, 11000, 13500];
-        const sparkNet = (incomes.length > 0 || expenses.length > 0) ? netFlowPoints : [28000, 28000, 32000, 29000, 35000, 34500];
+        // 1. Render Sparklines using Monthly totals for consistency
+        renderIncomeSparkline(monthlyIncomes);
+        renderExpenseSparkline(monthlyExpenses);
+        renderSavingsSparkline(monthlyNet);
+        renderRateSparkline(monthlyIncomes, monthlyExpenses);
 
-        renderIncomeSparkline(sparkInc);
-        renderExpenseSparkline(sparkExp);
-        renderSavingsSparkline(sparkNet);
-        renderRateSparkline(cumIncomes, cumExpenses);
-
-        // 2. Render Main Cash Flow Trajectory Area Chart
-        renderCashFlowTrajectoryChart("all");
+        // 2. Render Main Cash Flow Trajectory Area Chart (Monthly by default)
+        renderCashFlowTrajectoryChart(currentFlowMode, currentGranularity);
 
         // 3. Render Weekly Spending Velocity Bar Chart
         renderWeeklyVelocityChart(sortedDates, dailyMap);
@@ -543,8 +587,8 @@ document.addEventListener("DOMContentLoaded", () => {
         };
     }
 
-    // 1. Main Cash Flow Trajectory Chart
-    function renderCashFlowTrajectoryChart(mode = "all") {
+    // 1. Main Cash Flow Trajectory Chart (Monthly by default, Daily when toggled)
+    function renderCashFlowTrajectoryChart(mode = "all", granularity = currentGranularity) {
         const ctx = document.getElementById('cashFlowTrajectoryChart');
         if (!ctx) return;
 
@@ -552,6 +596,8 @@ document.addEventListener("DOMContentLoaded", () => {
             charts.cashFlow.destroy();
         }
 
+        const series = cashFlowCache[granularity] || cashFlowCache.monthly;
+        const isMonthly = granularity === "monthly";
         const chartCtx = ctx.getContext('2d');
 
         // Income Gradient (Emerald)
@@ -573,15 +619,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (mode === "all" || mode === "income") {
             datasets.push({
-                label: 'Cumulative Income',
-                data: cashFlowCache.incomes,
+                label: isMonthly ? 'Monthly Income' : 'Cumulative Income',
+                data: series.incomes,
                 borderColor: '#10B981',
                 backgroundColor: incomeGrad,
                 fill: true,
-                tension: 0.38,
-                borderWidth: 2,
-                pointRadius: 0,
-                pointHoverRadius: 5,
+                tension: 0.35,
+                borderWidth: 2.5,
+                pointRadius: isMonthly ? 4 : 0,
+                pointBackgroundColor: '#10B981',
+                pointHoverRadius: 6,
                 pointHoverBackgroundColor: '#10B981',
                 pointHoverBorderColor: '#FFFFFF',
                 pointHoverBorderWidth: 2
@@ -590,15 +637,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (mode === "all" || mode === "expense") {
             datasets.push({
-                label: 'Cumulative Outflow',
-                data: cashFlowCache.expenses,
+                label: isMonthly ? 'Monthly Outflow' : 'Cumulative Outflow',
+                data: series.expenses,
                 borderColor: '#EF4444',
                 backgroundColor: expenseGrad,
                 fill: true,
-                tension: 0.38,
-                borderWidth: 2,
-                pointRadius: 0,
-                pointHoverRadius: 5,
+                tension: 0.35,
+                borderWidth: 2.5,
+                pointRadius: isMonthly ? 4 : 0,
+                pointBackgroundColor: '#EF4444',
+                pointHoverRadius: 6,
                 pointHoverBackgroundColor: '#EF4444',
                 pointHoverBorderColor: '#FFFFFF',
                 pointHoverBorderWidth: 2
@@ -607,15 +655,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (mode === "net") {
             datasets.push({
-                label: 'Net Balance Trajectory',
-                data: cashFlowCache.netFlow,
+                label: isMonthly ? 'Monthly Net Balance' : 'Net Balance Trajectory',
+                data: series.netFlow,
                 borderColor: '#2563EB',
                 backgroundColor: netGrad,
                 fill: true,
-                tension: 0.38,
+                tension: 0.35,
                 borderWidth: 2.5,
-                pointRadius: 0,
-                pointHoverRadius: 5,
+                pointRadius: isMonthly ? 4 : 0,
+                pointBackgroundColor: '#2563EB',
+                pointHoverRadius: 6,
                 pointHoverBackgroundColor: '#2563EB',
                 pointHoverBorderColor: '#FFFFFF',
                 pointHoverBorderWidth: 2
@@ -625,7 +674,7 @@ document.addEventListener("DOMContentLoaded", () => {
         charts.cashFlow = new Chart(ctx, {
             type: 'line',
             data: {
-                labels: cashFlowCache.labels,
+                labels: series.labels,
                 datasets: datasets
             },
             options: {
@@ -658,11 +707,11 @@ document.addEventListener("DOMContentLoaded", () => {
                             drawBorder: false
                         },
                         ticks: {
-                            font: { family: 'Inter', size: 10 },
-                            color: '#94A3B8',
+                            font: { family: 'Inter', size: 11 },
+                            color: '#64748B',
                             maxRotation: 0,
                             autoSkip: true,
-                            maxTicksLimit: 12
+                            maxTicksLimit: isMonthly ? 12 : 15
                         }
                     },
                     y: {
@@ -675,7 +724,7 @@ document.addEventListener("DOMContentLoaded", () => {
                             font: { family: 'Inter', size: 10 },
                             color: '#94A3B8',
                             callback: function(val) {
-                                if (val >= 1000) return `₹${(val / 1000).toFixed(0)}k`;
+                                if (Math.abs(val) >= 1000) return `₹${(val / 1000).toFixed(0)}k`;
                                 return `₹${val}`;
                             }
                         }
@@ -686,7 +735,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function updateCashFlowChartMode(mode) {
-        renderCashFlowTrajectoryChart(mode);
+        renderCashFlowTrajectoryChart(mode, currentGranularity);
     }
 
     // 2. Category Share Donut Chart
@@ -981,7 +1030,7 @@ document.addEventListener("DOMContentLoaded", () => {
         'Insurance': { icon: 'fa-shield-halved', bg: 'rgba(16, 185, 129, 0.1)', color: '#059669' },
         'Subscriptions': { icon: 'fa-repeat', bg: 'rgba(168, 85, 247, 0.1)', color: '#9333EA' },
         'Education': { icon: 'fa-graduation-cap', bg: 'rgba(20, 184, 166, 0.1)', color: '#0D9488' },
-        'Income': { icon: 'fa-arrow-down-left', bg: 'rgba(16, 185, 129, 0.12)', color: '#059669' },
+        'Income': { icon: 'fa-arrow-down', bg: 'rgba(16, 185, 129, 0.12)', color: '#059669' },
         'Other': { icon: 'fa-receipt', bg: 'rgba(148, 163, 184, 0.15)', color: '#64748B' }
     };
 
@@ -1017,12 +1066,12 @@ document.addEventListener("DOMContentLoaded", () => {
             const row = document.createElement("tr");
             row.innerHTML = `
                 <td>
-                    <div class="d-flex align-items-center gap-2.5">
-                        <div class="category-avatar" style="background-color: ${iconConfig.bg}; color: ${iconConfig.color};">
+                    <div class="d-flex align-items-center" style="gap: 14px;">
+                        <div class="category-avatar" style="background-color: ${iconConfig.bg}; color: ${iconConfig.color}; flex-shrink: 0; margin-right: 14px;">
                             <i class="fa-solid ${iconConfig.icon}"></i>
                         </div>
-                        <div>
-                            <div class="fw-semibold text-dark" style="letter-spacing: -0.01em;">${escapeHtml(detailName)}</div>
+                        <div style="min-width: 0;">
+                            <div class="fw-semibold text-dark text-truncate" style="letter-spacing: -0.01em;">${escapeHtml(detailName)}</div>
                             <div class="small text-muted" style="font-size: 0.725rem;">${isIncome ? 'Direct Inflow' : 'Verified Merchant'}</div>
                         </div>
                     </div>

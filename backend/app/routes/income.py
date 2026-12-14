@@ -1,6 +1,6 @@
 from datetime import datetime
-from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, status, Query
 from sqlalchemy.orm import Session
 
 from app import models, schemas, auth
@@ -36,14 +36,26 @@ def create_income(
 
 @router.get("", response_model=List[schemas.IncomeResponse])
 def get_incomes(
+    start_date: Optional[str] = Query(None),
+    end_date: Optional[str] = Query(None),
     current_user: models.User = Depends(auth.get_current_user),
     db: Session = Depends(get_db)
 ):
-    incomes = db.query(models.Income).filter(
-        models.Income.user_id == current_user.id
-    ).order_by(models.Income.date.desc()).all()
-    
-    return incomes
+    query = db.query(models.Income).filter(models.Income.user_id == current_user.id)
+    if start_date:
+        try:
+            parsed_start = datetime.strptime(start_date, "%Y-%m-%d").date()
+            query = query.filter(models.Income.date >= parsed_start)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid start_date format.")
+    if end_date:
+        try:
+            parsed_end = datetime.strptime(end_date, "%Y-%m-%d").date()
+            query = query.filter(models.Income.date <= parsed_end)
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid end_date format.")
+
+    return query.order_by(models.Income.date.desc()).all()
 
 @router.put("/{income_id}", response_model=schemas.IncomeResponse)
 def update_income(

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Financial Analyst — SmartFinance</title>
+    <title>AI Financial Analyst & Neural Auditor — SmartFinance</title>
     
     <!-- Bootstrap 5 CSS -->
     <link href="/static/vendor/bootstrap.min.css" rel="stylesheet">
@@ -11,124 +11,320 @@
     <link href="/static/vendor/all.min.css" rel="stylesheet">
     
     <!-- Custom Style sheets -->
-    <link rel="stylesheet" href="/static/css/style.css">
-    <link rel="stylesheet" href="/static/css/components.css">
-    <link rel="stylesheet" href="/static/css/mobile.css">
+    <link rel="stylesheet" href="/static/css/style.css?v=2.1.0">
+    <link rel="stylesheet" href="/static/css/components.css?v=2.1.0">
+    <link rel="stylesheet" href="/static/css/mobile.css?v=2.1.0">
     
     <style>
-        /* ===== AI Hero Card — Vibrant Clay Slab =====  */
+        /* ==============================================================================
+         * AI FINANCIAL ANALYST — VIBRANT CLAY-BRUTALIST SUITE
+         * ============================================================================== */
+        
+        /* Root Accent Palette */
+        :root {
+            --ai-glow-purple: rgba(139, 92, 246, 0.25);
+            --ai-glow-cyan: rgba(14, 165, 233, 0.25);
+            --ai-glow-emerald: rgba(16, 185, 129, 0.25);
+        }
+
+        /* Top Intelligence Telemetry Bar */
+        .ai-top-status-bar {
+            background-color: var(--color-bg-surface);
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-lg);
+            padding: var(--space-3) var(--space-5);
+            box-shadow: var(--elevation-xs);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: var(--space-5);
+        }
+
+        .engine-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.85rem;
+            background: var(--color-purple-50);
+            border: 2px solid var(--color-purple-500);
+            border-radius: var(--radius-full);
+            color: var(--color-purple-800);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 700;
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+        }
+
+        .pulsing-engine-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background-color: #10B981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulseDot 2s infinite;
+        }
+
+        @keyframes pulseDot {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        /* ===== STATE 1: AI Hero Launchpad ===== */
         .ai-hero-card {
-            background: #FFFFFF;
-            border-radius: var(--radius-xl);
-            padding: 3.5rem 2rem;
+            background: var(--color-bg-surface);
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-2xl);
+            padding: var(--space-8) var(--space-6);
             text-align: center;
             position: relative;
             overflow: hidden;
-            border: 2.5px solid var(--color-border-default);
             box-shadow: var(--elevation-lg);
         }
 
-        .ai-orb-container {
+        .ai-hero-card::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 480px;
+            height: 280px;
+            background: radial-gradient(ellipse at center, rgba(139, 92, 246, 0.18) 0%, rgba(37, 99, 235, 0.08) 50%, transparent 75%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ai-orb-stage {
             position: relative;
-            width: 110px;
-            height: 110px;
-            margin: 0 auto 1.5rem;
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 1.75rem;
             display: flex;
             align-items: center;
             justify-content: center;
+            z-index: 1;
         }
-        .ai-orb-pulse {
+
+        .ai-orb-rings {
             position: absolute;
-            width: 100%;
-            height: 100%;
+            inset: -8px;
             border-radius: 50%;
-            background: var(--color-purple-100);
-            border: 2px solid var(--color-purple-500);
-            animation: orbPulse 3s ease-in-out infinite;
+            border: 2px dashed rgba(139, 92, 246, 0.45);
+            animation: ringRotate 20s linear infinite;
         }
-        .ai-orb-inner {
-            width: 76px;
-            height: 76px;
-            border-radius: var(--radius-md);
-            background: var(--color-purple-600);
+
+        .ai-orb-pulse-wave {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.28) 0%, rgba(59, 130, 246, 0.12) 60%, transparent 80%);
+            animation: orbWave 3s ease-in-out infinite;
+        }
+
+        .ai-orb-core {
+            width: 84px;
+            height: 84px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
             border: 2.5px solid var(--color-border-default);
             display: flex;
             align-items: center;
             justify-content: center;
             color: #FFFFFF;
-            font-size: 1.75rem;
-            box-shadow: 3px 3px 0px 0px var(--shadow-solid);
+            font-size: 2rem;
+            box-shadow: 4px 4px 0px 0px var(--shadow-solid),
+                        inset 2px 2px 0px rgba(255, 255, 255, 0.4),
+                        inset -2px -2px 0px rgba(0, 0, 0, 0.25);
             position: relative;
             z-index: 2;
+            transition: transform 0.25s ease;
         }
-        @keyframes orbPulse {
-            0%, 100% { transform: scale(0.92); opacity: 0.5; }
-            50% { transform: scale(1.12); opacity: 0.9; }
+
+        .ai-orb-stage:hover .ai-orb-core {
+            transform: scale(1.06) rotate(-3deg);
+        }
+
+        @keyframes ringRotate {
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes orbWave {
+            0%, 100% { transform: scale(0.92); opacity: 0.6; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Scope Picker Pills */
+        .scope-picker-wrap {
+            display: inline-flex;
+            background: var(--color-bg-subtle);
+            border: 2px solid var(--color-border-default);
+            border-radius: var(--radius-full);
+            padding: 4px;
+            gap: 4px;
+            margin-bottom: 1.75rem;
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+            max-width: 100%;
+            overflow-x: auto;
+        }
+
+        .scope-chip {
+            border: none;
+            background: transparent;
+            padding: 0.5rem 1.15rem;
+            font-size: 0.825rem;
+            font-weight: 700;
+            border-radius: var(--radius-full);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--motion-duration-fast) ease;
+            white-space: nowrap;
+        }
+
+        .scope-chip.active {
+            background-color: var(--color-bg-surface);
+            color: var(--color-purple-700);
+            border: 2px solid var(--color-border-default);
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
         }
 
         .btn-ai-launch {
-            background-color: var(--color-purple-600);
+            background: linear-gradient(135deg, #7C3AED 0%, #6366F1 100%);
             color: #FFFFFF !important;
             border: 2.5px solid var(--color-border-default);
-            padding: 0.9rem 2.75rem;
-            font-size: 1.1rem;
+            padding: 1rem 3.25rem;
+            font-size: 1.15rem;
             font-weight: 800;
             font-family: var(--font-display);
             border-radius: var(--radius-full);
             box-shadow: 4px 4px 0px 0px var(--shadow-solid),
-                        inset 1.5px 1.5px 0px rgba(255, 255, 255, 0.4),
-                        inset -1.5px -1.5px 0px rgba(0, 0, 0, 0.2);
+                        inset 2px 2px 0px rgba(255, 255, 255, 0.4),
+                        inset -2px -2px 0px rgba(0, 0, 0, 0.25);
             transition: transform var(--motion-duration-fast) ease, box-shadow var(--motion-duration-fast) ease;
             cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
         }
+
         .btn-ai-launch:hover {
-            background-color: var(--color-purple-700);
             transform: translate(-2px, -2px);
             box-shadow: 6px 6px 0px 0px var(--shadow-solid);
-            color: #FFFFFF !important;
+            background: linear-gradient(135deg, #6D28D9 0%, #4F46E5 100%);
         }
+
         .btn-ai-launch:active {
             transform: translate(2px, 2px);
             box-shadow: 1px 1px 0px 0px var(--shadow-solid);
         }
 
-        /* Scanning Console Card */
+        /* Telemetry preview strip in initial hero */
+        .hero-telemetry-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 2.5rem;
+            padding-top: 1.75rem;
+            border-top: 2px dashed var(--color-border-subtle);
+        }
+
+        .telemetry-item-box {
+            background: var(--color-bg-subtle);
+            border: 2px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            padding: 0.85rem 1rem;
+            text-align: left;
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+        }
+
+        .telemetry-item-box .label {
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            letter-spacing: 0.04em;
+        }
+
+        .telemetry-item-box .val {
+            font-size: 1.15rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+            color: var(--color-text-primary);
+            margin-top: 2px;
+        }
+
+        /* ===== STATE 2: High-Tech Scanner ===== */
         .scan-console-card {
-            background: #FFFFFF;
+            background: var(--color-bg-surface);
             border: 2.5px solid var(--color-border-default);
-            border-radius: var(--radius-xl);
+            border-radius: var(--radius-2xl);
             padding: 3.5rem 2rem;
             text-align: center;
             box-shadow: var(--elevation-lg);
-        }
-        .scan-radar {
             position: relative;
-            width: 100px;
-            height: 100px;
+            overflow: hidden;
+        }
+
+        .scan-radar-wrap {
+            position: relative;
+            width: 120px;
+            height: 120px;
             margin: 0 auto 2rem;
         }
-        .scan-radar-ring {
+
+        .scan-radar-sweep {
             position: absolute;
             inset: 0;
-            border: 3px solid var(--color-border-subtle);
-            border-top-color: var(--color-brand-600);
             border-radius: 50%;
-            animation: radarSpin 1s linear infinite;
+            border: 3px solid var(--color-border-subtle);
+            border-top-color: #8B5CF6;
+            border-right-color: #3B82F6;
+            animation: radarSweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
         }
-        .scan-radar-core {
+
+        .scan-radar-core-box {
             position: absolute;
-            inset: 15px;
-            background: var(--color-purple-100);
-            border: 2px solid var(--color-border-default);
+            inset: 18px;
+            background: var(--color-purple-50);
+            border: 2.5px solid var(--color-border-default);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--color-purple-700);
-            font-size: 1.75rem;
-            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+            font-size: 2rem;
+            box-shadow: 3px 3px 0px 0px var(--shadow-solid);
         }
-        @keyframes radarSpin { to { transform: rotate(360deg); } }
+
+        @keyframes radarSweep {
+            to { transform: rotate(360deg); }
+        }
+
+        .scan-progress-container {
+            max-width: 480px;
+            margin: 0 auto 2rem;
+        }
+
+        .scan-progress-bar {
+            height: 12px;
+            background-color: var(--color-bg-subtle);
+            border: 2px solid var(--color-border-default);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            box-shadow: inset 1px 1px 0px rgba(0, 0, 0, 0.15);
+            margin-bottom: 0.5rem;
+        }
+
+        .scan-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8B5CF6 0%, #3B82F6 50%, #10B981 100%);
+            border-radius: var(--radius-full);
+            transition: width 0.4s ease;
+        }
 
         .scan-step-item {
             display: flex;
@@ -140,36 +336,40 @@
             border: 2px solid var(--color-border-default);
             margin-bottom: 0.75rem;
             font-size: 0.925rem;
-            font-weight: var(--font-weight-medium);
+            font-weight: 600;
             color: var(--color-text-secondary);
             box-shadow: 2px 2px 0px 0px var(--shadow-solid);
             transition: all 0.2s ease;
             text-align: left;
         }
+
         .scan-step-item.active {
-            background: var(--color-brand-100);
-            border-color: var(--color-border-default);
+            background: #EFF6FF;
+            border-color: var(--color-brand-600);
             color: var(--color-brand-700);
             font-weight: 700;
             transform: translate(2px, 0);
         }
+
         .scan-step-item.completed {
-            background: var(--color-success-100);
-            border-color: var(--color-border-default);
-            color: var(--color-success-800);
+            background: #ECFDF5;
+            border-color: #059669;
+            color: #065F46;
             font-weight: 700;
         }
+
         .scan-step-item .icon-box {
-            width: 24px;
+            width: 26px;
             text-align: center;
+            font-size: 1rem;
         }
 
-        /* Results: Score Banner */
+        /* ===== STATE 3: Results Dashboard ===== */
         .score-hero-banner {
-            background-color: var(--color-neutral-900);
+            background: linear-gradient(135deg, #090D16 0%, #172554 100%);
             border: 2.5px solid var(--color-border-default);
             border-radius: var(--radius-xl);
-            padding: 2rem 2.25rem;
+            padding: 2.25rem;
             color: #FFFFFF;
             margin-bottom: 1.75rem;
             box-shadow: var(--elevation-lg);
@@ -177,28 +377,126 @@
             overflow: hidden;
         }
 
-        .score-circle-display {
-            width: 105px;
-            height: 105px;
-            border-radius: 50%;
-            background: var(--color-neutral-800);
-            border: 3px solid var(--color-success-500);
+        .score-hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.22) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .radial-gauge-box {
+            width: 120px;
+            height: 120px;
+            position: relative;
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            box-shadow: 3px 3px 0px 0px #FFFFFF;
         }
-        .score-number {
-            font-size: 2.25rem;
+
+        .radial-gauge-svg {
+            transform: rotate(-90deg);
+            width: 120px;
+            height: 120px;
+        }
+
+        .radial-gauge-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.12);
+            stroke-width: 10;
+        }
+
+        .radial-gauge-meter {
+            fill: none;
+            stroke: #10B981;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-dasharray: 314;
+            stroke-dashoffset: 60;
+            transition: stroke-dashoffset 1s ease, stroke 0.3s ease;
+        }
+
+        .radial-gauge-content {
+            position: absolute;
+            text-align: center;
+        }
+
+        .radial-gauge-number {
+            font-size: 1.85rem;
             font-weight: 900;
             line-height: 1;
             font-family: var(--font-display);
-            color: var(--color-success-400);
+            color: #FFFFFF;
         }
 
-        /* KPI and Insight Cards */
-        .kpi-card {
+        .radial-gauge-label {
+            font-size: 0.65rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.7);
+            letter-spacing: 0.05em;
+        }
+
+        .grade-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1.5px solid rgba(255, 255, 255, 0.3);
+            border-radius: var(--radius-full);
+            padding: 0.2rem 0.65rem;
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            color: #FFFFFF;
+            margin-top: 4px;
+        }
+
+        /* Segmented Dashboard Tabs */
+        .analyst-nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0.4rem;
+            background: var(--color-bg-surface);
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--elevation-xs);
+            margin-bottom: 1.75rem;
+            overflow-x: auto;
+        }
+
+        .analyst-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 0.65rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            font-family: var(--font-display);
+            border-radius: var(--radius-md);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all var(--motion-duration-fast) ease;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .analyst-tab-btn:hover {
+            color: var(--color-text-primary);
+            background: var(--color-bg-subtle);
+        }
+
+        .analyst-tab-btn.active {
+            background-color: var(--color-brand-600);
+            color: #FFFFFF !important;
+            border: 2px solid var(--color-border-default);
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+        }
+
+        /* KPI diagnostic cards */
+        .kpi-stat-card {
             background: var(--color-bg-surface);
             border: 2.5px solid var(--color-border-default);
             border-radius: var(--radius-lg);
@@ -206,53 +504,336 @@
             height: 100%;
             box-shadow: var(--elevation-md);
             transition: transform 0.15s ease, box-shadow 0.15s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
         }
-        .kpi-card:hover {
+
+        .kpi-stat-card:hover {
             transform: translate(-1px, -1px);
             box-shadow: var(--elevation-hover);
         }
 
-        .insight-card {
+        .kpi-stat-label {
+            font-size: 0.75rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--color-text-tertiary);
+            letter-spacing: 0.03em;
+        }
+
+        .kpi-stat-value {
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: var(--font-display);
+            color: var(--color-text-primary);
+            margin: 0.35rem 0;
+        }
+
+        /* Priority-ranked recommendation cards */
+        .rec-item-card {
             background: var(--color-bg-surface);
-            border: 2.5px solid var(--color-border-default);
+            border: 2px solid var(--color-border-default);
             border-radius: var(--radius-lg);
-            padding: 1.75rem;
-            margin-bottom: 1.25rem;
+            padding: 1.25rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--elevation-xs);
+            transition: all 0.2s ease;
+        }
+
+        .rec-item-card:hover {
+            transform: translate(-1px, -1px);
             box-shadow: var(--elevation-md);
         }
-        .insight-card-header {
+
+        .rec-priority-badge {
+            font-size: 0.7rem;
+            font-family: var(--font-mono);
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--color-border-default);
+            box-shadow: 1.5px 1.5px 0px 0px var(--shadow-solid);
+        }
+
+        .priority-high {
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .priority-medium {
+            background: #EFF6FF;
+            color: #2563EB;
+        }
+
+        .priority-growth {
+            background: #ECFDF5;
+            color: #059669;
+        }
+
+        .impact-pill {
+            background: var(--color-bg-subtle);
+            border: 1.5px solid var(--color-border-default);
+            border-radius: var(--radius-full);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-text-primary);
+        }
+
+        /* Dimension Scorecard */
+        .dim-bar-wrap {
+            margin-bottom: 1rem;
+        }
+
+        .dim-bar-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--color-text-secondary);
+            margin-bottom: 0.35rem;
+        }
+
+        .dim-bar-track {
+            height: 9px;
+            background: var(--color-bg-subtle);
+            border: 1.5px solid var(--color-border-default);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .dim-bar-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.8s ease;
+        }
+
+        /* ===== COPILOT CHAT TAB ===== */
+        .copilot-chat-card {
+            background: var(--color-bg-surface);
+            border: 2.5px solid var(--color-border-default);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--elevation-md);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 640px;
+        }
+
+        .copilot-header {
+            padding: 1rem 1.5rem;
+            background: var(--color-bg-subtle);
+            border-bottom: 2px solid var(--color-border-default);
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 1rem;
-            color: var(--color-text-primary);
-            margin-bottom: 1rem;
-            padding-bottom: 0.75rem;
-            border-bottom: 2px solid var(--color-border-subtle);
+            justify-content: space-between;
         }
-        .recommendation-pill {
+
+        .copilot-quick-chips-bar {
+            padding: 0.75rem 1.25rem;
+            background: var(--color-bg-canvas);
+            border-bottom: 1.5px solid var(--color-border-subtle);
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .copilot-chip-btn {
+            background: var(--color-bg-surface);
+            border: 1.5px solid var(--color-border-default);
+            border-radius: var(--radius-full);
+            padding: 0.35rem 0.85rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--color-text-secondary);
+            box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .copilot-chip-btn:hover {
+            transform: translate(-1px, -1px);
+            background: #EFF6FF;
+            color: var(--color-brand-700);
+            border-color: var(--color-brand-600);
+        }
+
+        .copilot-messages-container {
+            flex: 1;
+            padding: 1.25rem 1.5rem;
+            overflow-y: auto;
+            background: var(--color-bg-canvas);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-bubble {
+            max-width: 82%;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-lg);
+            font-size: 0.925rem;
+            line-height: 1.55;
+            position: relative;
+            box-shadow: var(--elevation-xs);
+        }
+
+        .chat-bubble.user {
+            align-self: flex-end;
+            background: var(--color-brand-600);
+            color: #FFFFFF;
+            border: 2px solid var(--color-border-default);
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-bubble.assistant {
+            align-self: flex-start;
+            background: var(--color-bg-surface);
+            color: var(--color-text-primary);
+            border: 2px solid var(--color-border-default);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-bubble.assistant h3, .chat-bubble.assistant h4 {
+            font-size: 1rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--color-brand-700);
+        }
+
+        .chat-bubble.assistant ul, .chat-bubble.assistant ol {
+            padding-left: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chat-bubble.assistant li {
+            margin-bottom: 0.25rem;
+        }
+
+        .copilot-input-area {
+            padding: 1rem 1.25rem;
+            background: var(--color-bg-surface);
+            border-top: 2px solid var(--color-border-default);
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-end;
+        }
+
+        .copilot-textarea {
+            flex: 1;
             background: var(--color-bg-subtle);
             border: 2px solid var(--color-border-default);
-            border-left: 5px solid var(--color-brand-600);
+            border-radius: var(--radius-md);
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+            font-family: var(--font-sans);
+            color: var(--color-text-primary);
+            resize: none;
+            max-height: 120px;
+            min-height: 44px;
+            box-shadow: inset 1px 1px 0px rgba(0, 0, 0, 0.08);
+            outline: none;
+        }
+
+        .copilot-textarea:focus {
+            border-color: var(--color-brand-600);
+            background: #FFFFFF;
+        }
+
+        .btn-copilot-send {
+            background-color: var(--color-brand-600);
+            color: #FFFFFF;
+            border: 2px solid var(--color-border-default);
+            border-radius: var(--radius-md);
+            width: 46px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-copilot-send:hover {
+            background-color: var(--color-brand-700);
+            transform: translate(-1px, -1px);
+            box-shadow: 3px 3px 0px 0px var(--shadow-solid);
+        }
+
+        .btn-copilot-send:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px 0px var(--shadow-solid);
+        }
+
+        /* ===== ANOMALY & BUDGET TABS ===== */
+        .anomaly-card {
+            background: var(--color-bg-surface);
+            border: 2px solid var(--color-border-default);
+            border-left: 6px solid #EF4444;
+            border-radius: var(--radius-md);
+            padding: 1.15rem 1.25rem;
+            margin-bottom: 0.85rem;
+            box-shadow: var(--elevation-xs);
+            transition: all 0.15s ease;
+        }
+
+        .anomaly-card:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: var(--elevation-md);
+        }
+
+        .budget-matrix-row {
+            background: var(--color-bg-surface);
+            border: 2px solid var(--color-border-default);
             border-radius: var(--radius-md);
             padding: 1rem 1.25rem;
             margin-bottom: 0.75rem;
-            font-size: 0.9rem;
-            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+            box-shadow: var(--elevation-xs);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.25rem;
+            flex-wrap: wrap;
         }
-        .ai-footer-info {
+
+        .budget-progress-track {
+            height: 10px;
             background: var(--color-bg-subtle);
-            border: 2px solid var(--color-border-default);
-            border-radius: var(--radius-md);
-            padding: 0.75rem 1.25rem;
-            font-size: 0.85rem;
-            color: var(--color-text-secondary);
-            box-shadow: 2px 2px 0px 0px var(--shadow-solid);
+            border: 1.5px solid var(--color-border-default);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            width: 100%;
+            margin-top: 0.35rem;
+        }
+
+        .budget-progress-fill {
+            height: 100%;
+            border-radius: var(--radius-full);
+            transition: width 0.5s ease;
+        }
+
+        /* Print formatting */
+        @media print {
+            .sidebar-fin, .mobile-header-fin, .mobile-nav-fin, .ai-top-status-bar, .analyst-nav-tabs, .btn-fin-primary, .btn-ai-launch {
+                display: none !important;
+            }
+            .app-container, .main-content-fin {
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .score-hero-banner {
+                background: #000000 !important;
+                color: #FFFFFF !important;
+                border: 2px solid #000000 !important;
+            }
         }
     </style>
-
 </head>
 <body>
 
@@ -275,6 +856,9 @@
                 </li>
                 <li class="sidebar-menu-item">
                     <a href="/static/transactions.html"><i class="fa-solid fa-receipt"></i> Transactions</a>
+                </li>
+                <li class="sidebar-menu-item">
+                    <a href="/static/review.html"><i class="fa-solid fa-calendar-check"></i> Period Review</a>
                 </li>
                 <li class="sidebar-menu-item">
                     <a href="/static/scan-receipt.html"><i class="fa-solid fa-camera"></i> Scan Receipt</a>
@@ -306,7 +890,7 @@
                     </div>
                 </div>
                 <a href="#" id="logoutBtnSidebar" class="text-muted hover-white p-1" title="Sign out">
-                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
                 </a>
             </div>
         </aside>
@@ -316,270 +900,648 @@
             <a href="/static/dashboard.html" class="mobile-header-brand">
                 <i class="fa-solid fa-wallet text-success"></i> Smart<span>Finance</span>
             </a>
-            <button class="btn btn-sm btn-outline-light border-0" id="logoutBtnMobile">
+            <button class="btn btn-sm btn-outline-light border-0" id="logoutBtnMobile" aria-label="Sign out">
                 <i class="fa-solid fa-right-from-bracket"></i>
             </button>
         </div>
 
         <!-- MAIN CONTENT -->
         <main class="main-content-fin fade-in">
-            <!-- Header bar -->
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+            <!-- TOP INTELLIGENCE STATUS BAR -->
+            <div class="ai-top-status-bar">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="engine-live-badge">
+                        <span class="pulsing-engine-dot"></span>
+                        <span id="initialEngineLabel">On-Device Money Coach</span>
+                    </div>
+                    <span class="badge bg-secondary bg-opacity-10 text-muted border px-2 py-1 small d-none d-sm-inline" id="engineStatusMeta">
+                        <i class="fa-solid fa-shield-halved text-success me-1"></i> Private & On-Device
+                    </span>
+                </div>
+                <div class="d-flex align-items-center gap-2">
+                    <button class="btn btn-outline-secondary btn-sm" id="openAiConfigBtn" data-bs-toggle="modal" data-bs-target="#aiConfigModal">
+                        <i class="fa-solid fa-sliders me-1"></i> <span id="configBtnLabel">AI Settings & Engine</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Page Header -->
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
                 <div>
-                    <h2 class="fw-bold mb-1">AI Financial Analyst</h2>
-                    <p class="text-muted small mb-0">Autonomous financial auditing, anomaly alerts & milestone roadmap.</p>
+                    <h2 class="fw-bold mb-1" style="letter-spacing: -0.02em;">AI Financial Coach & Advisor</h2>
+                    <p class="text-muted small mb-0">Clear money insights, spending checkups, and friendly savings tips in plain English.</p>
                 </div>
                 <div class="d-flex gap-2">
-                    <button class="btn btn-outline-secondary btn-sm" id="openAiConfigBtn" data-bs-toggle="modal" data-bs-target="#aiConfigModal">
-                        <i class="fa-solid fa-sliders me-1"></i> <span id="configBtnLabel">AI Engine Settings</span>
+                    <button class="btn btn-fin-outline btn-sm" id="quickCopilotBtn">
+                        <i class="fa-solid fa-comments me-1 text-primary"></i> Chat with Money Coach
+                    </button>
+                    <button class="btn btn-fin-primary btn-sm" id="topRunAuditBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Run Money Checkup
                     </button>
                 </div>
             </div>
 
-            <!-- Quick Status Alert (for notifications) -->
+            <!-- Quick Alert Container -->
             <div id="aiAlertContainer" class="d-none mb-4"></div>
 
-            <!-- ================= STATE 1: INITIAL / TRIGGER SCREEN ================= -->
+            <!-- =============================================================== -->
+            <!-- STATE 1: INITIAL / LAUNCHPAD SCREEN                            -->
+            <!-- =============================================================== -->
             <div id="aiInitialState" class="fade-in">
                 <div class="ai-hero-card">
-                    <div class="ai-hero-bg-glow"></div>
-                    <div class="ai-orb-container">
-                        <div class="ai-orb-pulse"></div>
-                        <div class="ai-orb-inner">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    
+                    <div class="ai-orb-stage">
+                        <div class="ai-orb-rings"></div>
+                        <div class="ai-orb-pulse-wave"></div>
+                        <div class="ai-orb-core">
+                            <i class="fa-solid fa-brain"></i>
                         </div>
                     </div>
 
-                    <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill fw-semibold mb-3" style="border: 1px solid rgba(37,99,235,0.2);">
-                        <i class="fa-solid fa-microchip me-1"></i> SmartFinance AI Neural Core
-                    </span>
-                    <h2 class="fw-bold mb-2" style="color: var(--color-primary);">Run Your AI Financial Audit</h2>
-                    <p class="text-muted col-md-8 mx-auto mb-4" style="font-size: 1rem;">
-                        Our AI engine scans your full transaction ledger, evaluates category caps, detects spending anomalies, and checks if you are precisely on track to achieve your financial goals.
+                    <div class="d-flex justify-content-center mb-2">
+                        <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-1 rounded-pill fw-bold border" style="border-color: rgba(37,99,235,0.3) !important;">
+                            <i class="fa-solid fa-sparkles me-1"></i> SmartFinance Money Assistant
+                        </span>
+                    </div>
+
+                    <h2 class="fw-extrabold mb-2" style="font-size: 2.1rem; color: var(--color-text-primary); letter-spacing: -0.03em;">
+                        Your Personalized Financial Health Checkup
+                    </h2>
+                    <p class="text-muted col-lg-8 mx-auto mb-4" style="font-size: 1.05rem; line-height: 1.6;">
+                        Get a clear, friendly breakdown of your income, daily spending, and savings. Discover where your money goes, catch unusual expenses, and get simple tips to reach your goals faster.
                     </p>
 
+                    <!-- Scope Selector Chips -->
+                    <div class="scope-picker-wrap">
+                        <button type="button" class="scope-chip active" data-scope="comprehensive">
+                            <i class="fa-solid fa-layer-group me-1"></i> Complete Money Checkup
+                        </button>
+                        <button type="button" class="scope-chip" data-scope="anomaly">
+                            <i class="fa-solid fa-triangle-exclamation me-1"></i> Check Unusual Expenses
+                        </button>
+                        <button type="button" class="scope-chip" data-scope="goals">
+                            <i class="fa-solid fa-bullseye me-1"></i> Savings Goals Check
+                        </button>
+                    </div>
+                    <br>
+
+                    <!-- Launch CTA -->
                     <button class="btn btn-ai-launch" id="startAnalysisBtn">
-                        <i class="fa-solid fa-sparkles me-2"></i> Start AI Analysis
+                        <i class="fa-solid fa-bolt-lightning me-2"></i> Start Money Checkup
                     </button>
 
-                    <div class="ai-footer-info mt-4 mx-auto d-inline-flex flex-wrap justify-content-center align-items-center gap-3">
-                        <span><i class="fa-solid fa-shield-halved text-success me-1"></i> Bank-grade Encryption</span>
-                        <span class="text-muted">•</span>
-                        <span>Engine: <strong class="text-primary" id="initialEngineLabel">Automatic</strong></span>
-                        <span class="text-muted">•</span>
-                        <a href="#" class="text-primary text-decoration-none fw-semibold" data-bs-toggle="modal" data-bs-target="#aiConfigModal"><i class="fa-solid fa-sliders me-1"></i>Change Engine</a>
+                    <!-- Telemetry Live Strip -->
+                    <div class="hero-telemetry-row">
+                        <div class="telemetry-item-box">
+                            <div class="label">Ledger Coverage</div>
+                            <div class="val" id="telemetryLedgerSpan">Active Month</div>
+                            <small class="text-muted">Recent spending</small>
+                        </div>
+                        <div class="telemetry-item-box">
+                            <div class="label">Unusual Purchases</div>
+                            <div class="val" id="telemetryAnomalyEngine">Automatic Scan</div>
+                            <small class="text-success"><i class="fa-solid fa-check me-1"></i>Active Scanner</small>
+                        </div>
+                        <div class="telemetry-item-box">
+                            <div class="label">Target Benchmark</div>
+                            <div class="val">30% Ideal Goal</div>
+                            <small class="text-muted">Healthy safety cushion</small>
+                        </div>
+                        <div class="telemetry-item-box">
+                            <div class="label">Privacy Protection</div>
+                            <div class="val">100% On-Device</div>
+                            <small class="text-primary"><i class="fa-solid fa-lock me-1"></i>Private & Safe</small>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Previous Audit Cache Box (if one was run before) -->
-                <div id="previousAuditBox" class="fin-card bg-white p-3 mt-4 border d-none d-flex flex-wrap align-items-center justify-content-between gap-3">
-                    <div class="d-flex align-items-center gap-3">
-                        <div class="rounded-circle p-2 bg-success bg-opacity-10 text-success">
-                            <i class="fa-solid fa-clock-rotate-left fs-4"></i>
+                <!-- Previous Cached Report Card -->
+                <div id="previousAuditBox" class="fin-card mt-4 d-none">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 p-3 bg-success bg-opacity-10 text-success border border-success border-opacity-25">
+                                <i class="fa-solid fa-clock-rotate-left fs-3"></i>
+                            </div>
+                            <div>
+                                <span class="badge bg-success bg-opacity-10 text-success fw-bold mb-1">Previous Checkup Available</span>
+                                <h6 class="fw-bold mb-0 text-dark" id="prevAuditTimestamp">Generated recently</h6>
+                                <p class="text-muted small mb-0">You can review your previous checkup anytime or run a fresh one.</p>
+                            </div>
                         </div>
-                        <div>
-                            <div class="small text-muted">Cached Statement Available</div>
-                            <div class="fw-bold text-dark" id="prevAuditTimestamp">Last generated recently</div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-fin-primary btn-sm" id="viewCachedReportBtn">
+                                <i class="fa-solid fa-eye me-1"></i> Review Previous Checkup
+                            </button>
                         </div>
                     </div>
-                    <button class="btn btn-outline-primary btn-sm" id="viewCachedReportBtn">
-                        <i class="fa-solid fa-eye me-1"></i> View Previous Audit
-                    </button>
                 </div>
             </div>
 
-            <!-- ================= STATE 2: SCANNING ANIMATION SCREEN ================= -->
+            <!-- =============================================================== -->
+            <!-- STATE 2: SCANNING / FORENSICS ANIMATION                        -->
+            <!-- =============================================================== -->
             <div id="aiScanningState" class="scan-console-card d-none fade-in">
-                <div class="scan-radar">
-                    <div class="scan-radar-ring"></div>
-                    <div class="scan-radar-core">
+                <div class="scan-radar-wrap">
+                    <div class="scan-radar-sweep"></div>
+                    <div class="scan-radar-core-box">
                         <i class="fa-solid fa-robot"></i>
                     </div>
                 </div>
 
-                <h4 class="fw-bold mb-1" id="scanMainTitle">Analyzing Your Financial Ledger</h4>
-                <p class="text-muted small mb-4" id="scanSubtitle">Running multi-factor statistical and neural evaluations...</p>
+                <h3 class="fw-bold mb-1" id="scanMainTitle">Reviewing Your Finances...</h3>
+                <p class="text-muted small mb-3" id="scanSubtitle">Looking through your income, expenses, and savings habits...</p>
 
-                <div class="mx-auto" style="max-width: 480px;">
+                <!-- Animated Progress Bar -->
+                <div class="scan-progress-container">
+                    <div class="d-flex justify-content-between align-items-center small fw-bold text-muted mb-1">
+                        <span>Checkup Progress</span>
+                        <span id="scanPercentText">25%</span>
+                    </div>
+                    <div class="scan-progress-bar">
+                        <div class="scan-progress-fill" id="scanProgressFill" style="width: 25%;"></div>
+                    </div>
+                </div>
+
+                <!-- 4 Step Checklist -->
+                <div class="mx-auto" style="max-width: 520px;">
                     <div class="scan-step-item active" id="scanStep1">
                         <div class="icon-box"><i class="fa-solid fa-spinner fa-spin"></i></div>
-                        <span>Ingesting transaction history & recurring commitments...</span>
+                        <span>Checking recent income, daily spending, and recurring bills...</span>
                     </div>
                     <div class="scan-step-item" id="scanStep2">
                         <div class="icon-box"><i class="fa-regular fa-circle"></i></div>
-                        <span>Auditing category budgets & statistical Z-score anomalies...</span>
+                        <span>Looking for unusual purchases and comparing with budgets...</span>
                     </div>
                     <div class="scan-step-item" id="scanStep3">
                         <div class="icon-box"><i class="fa-regular fa-circle"></i></div>
-                        <span>Simulating milestone trajectory & savings health...</span>
+                        <span>Calculating your savings progress and future goals...</span>
                     </div>
                     <div class="scan-step-item" id="scanStep4">
                         <div class="icon-box"><i class="fa-regular fa-circle"></i></div>
-                        <span>Synthesizing AI Track Score & strategic recommendations...</span>
+                        <span>Putting together your easy-to-read money summary...</span>
                     </div>
                 </div>
             </div>
 
-            <!-- ================= STATE 3: VISUAL RESULTS DASHBOARD ================= -->
+            <!-- =============================================================== -->
+            <!-- STATE 3: VISUAL INTELLIGENCE DASHBOARD                         -->
+            <!-- =============================================================== -->
             <div id="aiResultDashboard" class="d-none fade-in">
-                
-                <!-- Score & Track Verdict Banner -->
+
+                <!-- 1. EXECUTIVE HEALTH VERDICT BANNER -->
                 <div class="score-hero-banner">
                     <div class="row align-items-center g-4">
                         <div class="col-auto">
-                            <div class="score-circle-display" id="scoreCircle">
-                                <span class="score-number" id="resHealthScore">88%</span>
-                                <small class="text-white text-opacity-75" style="font-size: 0.7rem;">HEALTH</small>
+                            <!-- SVG Radial Gauge -->
+                            <div class="radial-gauge-box">
+                                <svg class="radial-gauge-svg" viewBox="0 0 120 120">
+                                    <circle class="radial-gauge-bg" cx="60" cy="60" r="50"></circle>
+                                    <circle class="radial-gauge-meter" id="gaugeMeterCircle" cx="60" cy="60" r="50"></circle>
+                                </svg>
+                                <div class="radial-gauge-content">
+                                    <div class="radial-gauge-number" id="resHealthScore">88%</div>
+                                    <div class="radial-gauge-label">SCORE</div>
+                                    <div class="grade-pill" id="scoreGradeBadge">GREAT</div>
+                                </div>
                             </div>
                         </div>
-                        <div class="col">
-                            <div class="d-flex align-items-center gap-2 mb-2">
-                                <span class="badge bg-success" id="resTrackBadge">
+
+                        <div class="col-12 col-md">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <span class="badge bg-success px-3 py-1 fw-bold" id="resTrackBadge">
                                     <i class="fa-solid fa-circle-check me-1"></i> ON TRACK
                                 </span>
-                                <span class="small text-light text-opacity-60" id="resAuditDate">August 16, 2026</span>
+                                <span class="small text-white text-opacity-75" id="resAuditDate">
+                                    <i class="fa-regular fa-calendar me-1"></i> October 23, 2026
+                                </span>
+                                <span class="badge bg-white bg-opacity-10 text-white border border-light border-opacity-25 px-2 py-1 small" id="resProviderBadge">
+                                    <i class="fa-solid fa-microchip me-1"></i> Engine: On-Device
+                                </span>
                             </div>
-                            <h3 class="fw-bold text-white mb-2" id="resTrackHeading">Your Finances Are in Strong Momentum!</h3>
-                            <p class="text-light text-opacity-80 mb-0 small col-lg-10" id="resTrackSummary">
-                                Your savings velocity is pacing ahead of minimum requirements, keeping your primary financial milestone on track.
+                            <h3 class="fw-bold text-white mb-2" id="resTrackHeading" style="letter-spacing: -0.02em;">
+                                Your Finances Are in Strong Momentum!
+                            </h3>
+                            <p class="text-white text-opacity-80 mb-0 small col-lg-11" id="resTrackSummary">
+                                You are saving consistently and staying well within your safe boundaries.
                             </p>
                         </div>
+
+                        <div class="col-12 col-lg-auto d-flex flex-row flex-lg-column gap-2 justify-content-start justify-content-lg-end">
+                            <button class="btn btn-fin-primary btn-sm text-nowrap" id="reRunAnalysisBtn">
+                                <i class="fa-solid fa-arrows-rotate me-1" id="reRunIcon"></i> Re-Run Checkup
+                            </button>
+                            <button class="btn btn-outline-light btn-sm text-nowrap" id="printReportBtn">
+                                <i class="fa-solid fa-print me-1"></i> Print / Save PDF
+                            </button>
+                            <button class="btn btn-outline-light btn-sm text-nowrap" id="copyBriefBtn">
+                                <i class="fa-solid fa-copy me-1"></i> Copy Summary
+                            </button>
+                        </div>
                     </div>
                 </div>
 
-                <!-- 4 KPI Diagnostic Cards -->
+                <!-- 2. 4 VOLUMETRIC KPI DIAGNOSTIC CARDS -->
                 <div class="row g-3 mb-4">
-                    <div class="col-6 col-lg-3">
-                        <div class="kpi-card">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <small class="text-muted fw-semibold">Goal Trajectory</small>
-                                <i class="fa-solid fa-bullseye text-primary"></i>
+                    <!-- KPI 1: Savings Rate -->
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="kpi-stat-label">Savings Rate</span>
+                                <div class="badge bg-primary bg-opacity-10 text-primary p-2 rounded-2">
+                                    <i class="fa-solid fa-piggy-bank"></i>
+                                </div>
                             </div>
-                            <div class="fs-5 fw-bold text-dark" id="kpiGoalTrack">On Target</div>
-                            <small class="text-success" id="kpiGoalVelocity">+₹18,500/mo pacing</small>
+                            <div>
+                                <div class="kpi-stat-value text-primary" id="kpiSavingsRate">32%</div>
+                                <div class="small fw-semibold text-success" id="kpiSavingsAmount">+₹25,000 kept</div>
+                            </div>
+                            <div class="small text-muted mt-2 border-top pt-2" id="kpiSavingsBenchmark">Goal: Save 20-30% of income</div>
                         </div>
                     </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="kpi-card">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <small class="text-muted fw-semibold">Budget Discipline</small>
-                                <i class="fa-solid fa-chart-pie text-success"></i>
+
+                    <!-- KPI 2: Budget Control -->
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="kpi-stat-label">Budget Control</span>
+                                <div class="badge bg-success bg-opacity-10 text-success p-2 rounded-2">
+                                    <i class="fa-solid fa-chart-pie"></i>
+                                </div>
                             </div>
-                            <div class="fs-5 fw-bold text-dark" id="kpiBudgetScore">90%</div>
-                            <small class="text-muted" id="kpiBudgetStatus">Under limits in all categories</small>
+                            <div>
+                                <div class="kpi-stat-value text-dark" id="kpiBudgetScore">90%</div>
+                                <div class="small fw-semibold text-muted" id="kpiBudgetStatus">All budgets safe</div>
+                            </div>
+                            <div class="small text-muted mt-2 border-top pt-2">Staying within monthly limits</div>
                         </div>
                     </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="kpi-card">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <small class="text-muted fw-semibold">Savings Velocity</small>
-                                <i class="fa-solid fa-piggy-bank text-info"></i>
+
+                    <!-- KPI 3: Unusual Purchases -->
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="kpi-stat-label">Unusual Purchases</span>
+                                <div class="badge bg-warning bg-opacity-10 text-warning p-2 rounded-2">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
                             </div>
-                            <div class="fs-5 fw-bold text-dark" id="kpiSavingsRate">32.5%</div>
-                            <small class="text-muted" id="kpiSavingsAmount">₹25,000 saved this mo</small>
+                            <div>
+                                <div class="kpi-stat-value" id="kpiAnomalyRisk">All Normal</div>
+                                <div class="small fw-semibold text-muted" id="kpiAnomalyCount">No surprise spikes</div>
+                            </div>
+                            <div class="small text-muted mt-2 border-top pt-2">Higher than your usual spending</div>
                         </div>
                     </div>
-                    <div class="col-6 col-lg-3">
-                        <div class="kpi-card">
-                            <div class="d-flex align-items-center justify-content-between mb-2">
-                                <small class="text-muted fw-semibold">Anomaly Risk</small>
-                                <i class="fa-solid fa-triangle-exclamation text-warning"></i>
+
+                    <!-- KPI 4: Goal Pace -->
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="kpi-stat-card">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="kpi-stat-label">Savings Goal Pace</span>
+                                <div class="badge bg-info bg-opacity-10 text-info p-2 rounded-2">
+                                    <i class="fa-solid fa-bullseye"></i>
+                                </div>
                             </div>
-                            <div class="fs-5 fw-bold text-dark" id="kpiAnomalyRisk">Low Risk</div>
-                            <small class="text-muted" id="kpiAnomalyCount">0 critical deviations</small>
+                            <div>
+                                <div class="kpi-stat-value text-dark" id="kpiGoalTrack">On Target</div>
+                                <div class="small fw-semibold text-success" id="kpiGoalVelocity">+₹18,500/mo saved</div>
+                            </div>
+                            <div class="small text-muted mt-2 border-top pt-2" id="kpiGoalEta">Progress on main goal</div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Strategic Recommendations Section -->
-                <div class="insight-card">
-                    <div class="insight-card-header">
-                        <i class="fa-solid fa-bolt text-warning"></i>
-                        <span>AI Strategic Recommendations & Action Plan</span>
-                    </div>
-                    <div id="resRecommendationsContainer">
-                        <!-- Injected dynamically -->
-                    </div>
-                </div>
-
-                <!-- Structured Insights Grid -->
-                <div class="row g-3 mb-4">
-                    <div class="col-lg-6">
-                        <div class="insight-card h-100 mb-0">
-                            <div class="insight-card-header">
-                                <i class="fa-solid fa-scale-balanced text-primary"></i>
-                                <span>Income & Cash Flow Balance</span>
-                            </div>
-                            <div class="small text-muted" id="resIncomeAnalysisBody">
-                                <!-- Injected dynamically -->
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-6">
-                        <div class="insight-card h-100 mb-0">
-                            <div class="insight-card-header">
-                                <i class="fa-solid fa-tags text-info"></i>
-                                <span>Category Spending & Budget Alerts</span>
-                            </div>
-                            <div class="small text-muted" id="resCategorySpendBody">
-                                <!-- Injected dynamically -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Action Toolbar -->
-                <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 bg-white border rounded-3 mb-4">
-                    <div class="d-flex gap-2">
-                        <button class="btn btn-fin-primary btn-sm" id="reRunAnalysisBtn">
-                            <i class="fa-solid fa-arrows-rotate me-1" id="reRunIcon"></i> Re-Run AI Audit
-                        </button>
-                        <a href="/static/simulator.html" class="btn btn-outline-primary btn-sm">
-                            <i class="fa-solid fa-sliders me-1"></i> Test in What-If Simulator
-                        </a>
-                    </div>
-                    <button class="btn btn-link text-muted btn-sm text-decoration-none" id="toggleRawStatementBtn" type="button" data-bs-toggle="collapse" data-bs-target="#rawStatementCollapse">
-                        <i class="fa-solid fa-file-lines me-1"></i> View Full Audit Statement
+                <!-- 3. INTERACTIVE SEGMENTED TABS -->
+                <div class="analyst-nav-tabs">
+                    <button class="analyst-tab-btn active" data-tab="tab-overview">
+                        <i class="fa-solid fa-chart-line"></i> Summary & Advice
+                    </button>
+                    <button class="analyst-tab-btn" data-tab="tab-copilot">
+                        <i class="fa-solid fa-comments"></i> Chat with Money Coach
+                    </button>
+                    <button class="analyst-tab-btn" data-tab="tab-anomalies">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Unusual Purchases <span class="badge bg-warning text-dark ms-1" id="tabAnomalyCountBadge">0</span>
+                    </button>
+                    <button class="analyst-tab-btn" data-tab="tab-budgets">
+                        <i class="fa-solid fa-tags"></i> Budget Check <span class="badge bg-primary ms-1" id="tabBudgetCountBadge">0</span>
+                    </button>
+                    <button class="analyst-tab-btn" data-tab="tab-statement">
+                        <i class="fa-solid fa-file-invoice"></i> Detailed Report
                     </button>
                 </div>
 
-                <!-- Expandable Full Statement -->
-                <div class="collapse" id="rawStatementCollapse">
-                    <div class="fin-card bg-white p-4 border mb-4">
-                        <h6 class="fw-bold text-primary mb-3"><i class="fa-solid fa-scroll me-2"></i>Full Generated Statement</h6>
-                        <div class="small text-dark lh-lg" id="rawStatementBody"></div>
+                <!-- ================= TAB 1: SUMMARY & ADVICE ================= -->
+                <div id="tab-overview" class="tab-pane-content fade-in">
+                    
+                    <!-- Strategic Action Plan -->
+                    <div class="fin-card mb-4">
+                        <div class="card-header-flex">
+                            <div>
+                                <h5 class="card-title-main">
+                                    <i class="fa-solid fa-bolt text-warning"></i> Simple Tips to Grow Your Money
+                                </h5>
+                                <div class="card-subtitle-sub">Clear, practical steps you can take this month to save more and stress less</div>
+                            </div>
+                            <a href="/static/simulator.html" class="btn btn-fin-outline btn-sm">
+                                <i class="fa-solid fa-sliders me-1"></i> What-If Simulator
+                            </a>
+                        </div>
+
+                        <div id="resRecommendationsContainer">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Structured Diagnostics & Financial Scorecard -->
+                    <div class="row g-4 mb-4">
+                        
+                        <!-- Financial Dimensions Scorecard -->
+                        <div class="col-lg-5">
+                            <div class="fin-card h-100">
+                                <div class="card-header-flex">
+                                    <h5 class="card-title-main">
+                                        <i class="fa-solid fa-chart-simple text-primary"></i> Financial Health Breakdown
+                                    </h5>
+                                    <span class="badge bg-light text-dark border">Overview</span>
+                                </div>
+
+                                <div class="py-2">
+                                    <!-- Dimension 1 -->
+                                    <div class="dim-bar-wrap">
+                                        <div class="dim-bar-header">
+                                            <span>Monthly Income vs Spending</span>
+                                            <span id="dimCashFlowVal" class="text-primary fw-bold">90%</span>
+                                        </div>
+                                        <div class="dim-bar-track">
+                                            <div class="dim-bar-fill bg-primary" id="dimCashFlowBar" style="width: 90%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dimension 2 -->
+                                    <div class="dim-bar-wrap">
+                                        <div class="dim-bar-header">
+                                            <span>Savings & Safety Cushion</span>
+                                            <span id="dimSavingsVal" class="text-success fw-bold">85%</span>
+                                        </div>
+                                        <div class="dim-bar-track">
+                                            <div class="dim-bar-fill bg-success" id="dimSavingsBar" style="width: 85%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dimension 3 -->
+                                    <div class="dim-bar-wrap">
+                                        <div class="dim-bar-header">
+                                            <span>Staying Within Budgets</span>
+                                            <span id="dimBudgetVal" class="text-info fw-bold">92%</span>
+                                        </div>
+                                        <div class="dim-bar-track">
+                                            <div class="dim-bar-fill bg-info" id="dimBudgetBar" style="width: 92%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dimension 4 -->
+                                    <div class="dim-bar-wrap">
+                                        <div class="dim-bar-header">
+                                            <span>Monthly Bills & Subscriptions</span>
+                                            <span id="dimRecurringVal" class="text-warning fw-bold">80%</span>
+                                        </div>
+                                        <div class="dim-bar-track">
+                                            <div class="dim-bar-fill bg-warning" id="dimRecurringBar" style="width: 80%;"></div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Dimension 5 -->
+                                    <div class="dim-bar-wrap mb-0">
+                                        <div class="dim-bar-header">
+                                            <span>Savings Goals Progress</span>
+                                            <span id="dimStabilityVal" class="text-purple fw-bold">88%</span>
+                                        </div>
+                                        <div class="dim-bar-track">
+                                            <div class="dim-bar-fill" id="dimStabilityBar" style="width: 88%; background-color: #8B5CF6;"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Income & Spending Balance Insights -->
+                        <div class="col-lg-7">
+                            <div class="fin-card h-100">
+                                <div class="card-header-flex">
+                                    <h5 class="card-title-main">
+                                        <i class="fa-solid fa-scale-balanced text-success"></i> Money In vs. Money Out
+                                    </h5>
+                                    <span class="badge bg-success bg-opacity-10 text-success fw-bold">Reviewed</span>
+                                </div>
+
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-light rounded-3 border h-100">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <i class="fa-solid fa-wallet text-primary"></i>
+                                                <strong class="text-dark small">Total Earnings & Inflow</strong>
+                                            </div>
+                                            <div class="small text-muted" id="resIncomeAnalysisBody">
+                                                Your income comfortably covers your monthly spending with money left over.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="p-3 bg-light rounded-3 border h-100">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <i class="fa-solid fa-tags text-info"></i>
+                                                <strong class="text-dark small">Where Money Went</strong>
+                                            </div>
+                                            <div class="small text-muted" id="resCategorySpendBody">
+                                                Your spending across categories is well balanced this month.
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-3 p-3 bg-primary bg-opacity-10 rounded-3 border border-primary border-opacity-25 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <i class="fa-solid fa-lightbulb text-primary fs-5"></i>
+                                        <div class="small text-dark">
+                                            <strong>Want to see how much you could save?</strong> Test custom spending cuts in the simulator.
+                                        </div>
+                                    </div>
+                                    <a href="/static/simulator.html" class="btn btn-fin-primary btn-sm py-1 px-3">
+                                        Open Simulator
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
+
+                <!-- ================= TAB 2: INTERACTIVE AI COPILOT ================= -->
+                <div id="tab-copilot" class="tab-pane-content d-none fade-in">
+                    <div class="copilot-chat-card">
+                        
+                        <!-- Copilot Header -->
+                        <div class="copilot-header">
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="ai-orb-core" style="width: 36px; height: 36px; font-size: 1rem; border-radius: var(--radius-sm);">
+                                    <i class="fa-solid fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-dark">SmartFinance Money Coach</h6>
+                                    <small class="text-muted" style="font-size: 0.75rem;">Ask anything in plain English — no financial jargon needed</small>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary btn-xs py-1 px-2 small" id="copilotClearBtn" title="Clear conversation history">
+                                    <i class="fa-solid fa-trash-can me-1"></i> Clear
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Chips Bar -->
+                        <div class="copilot-quick-chips-bar" id="copilotQuickChips">
+                            <button class="copilot-chip-btn" data-query="How can I save ₹10,000 more every month?">
+                                💡 How can I save ₹10,000 more?
+                            </button>
+                            <button class="copilot-chip-btn" data-query="Did I spend too much on anything or go over budget?">
+                                🔍 Did I spend too much on anything?
+                            </button>
+                            <button class="copilot-chip-btn" data-query="How are my category budgets doing?">
+                                🏷️ How are my category budgets?
+                            </button>
+                            <button class="copilot-chip-btn" data-query="Am I on track for my savings goal?">
+                                🎯 Am I on track for my goal?
+                            </button>
+                            <button class="copilot-chip-btn" data-query="Where did most of my money go this month?">
+                                🛒 Where did my money go?
+                            </button>
+                        </div>
+
+                        <!-- Chat Messages Container -->
+                        <div class="copilot-messages-container" id="copilotMessages">
+                            <!-- Initial Greeting -->
+                            <div class="chat-bubble assistant">
+                                <div class="d-flex align-items-center gap-2 mb-2">
+                                    <span class="badge bg-purple text-white px-2 py-0.5 rounded-pill small" style="background-color: #8B5CF6;">Money Coach</span>
+                                    <small class="text-muted" id="copilotInitTime">Just now</small>
+                                </div>
+                                <h4 class="mb-1 text-dark fw-bold">Hello! I'm your SmartFinance Money Coach.</h4>
+                                <p class="mb-2">I have looked over your income, spending, and budgets. Ask me anything in plain English—like how to save more, where your money went, or how to reach a savings goal faster!</p>
+                                <div class="small text-muted">
+                                    <i class="fa-solid fa-sparkles text-warning me-1"></i> Tap any quick question above or type your question below.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Input Box -->
+                        <form class="copilot-input-area" id="copilotForm">
+                            <textarea class="copilot-textarea" id="copilotInput" placeholder="Ask anything about your money, saving more, or your budgets..." rows="1" required></textarea>
+                            <button type="submit" class="btn-copilot-send" id="copilotSendBtn" aria-label="Send message">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 3: UNUSUAL PURCHASES ================= -->
+                <div id="tab-anomalies" class="tab-pane-content d-none fade-in">
+                    <div class="fin-card">
+                        <div class="card-header-flex">
+                            <div>
+                                <h5 class="card-title-main">
+                                    <i class="fa-solid fa-triangle-exclamation text-warning"></i> Unusual Spending Check
+                                </h5>
+                                <div class="card-subtitle-sub">Purchases that were noticeably higher than your typical spending in that category</div>
+                            </div>
+                            <span class="badge bg-warning bg-opacity-10 text-dark border px-3 py-1 fw-bold" id="anomalyInspectorBadge">
+                                Smart Scanner Active
+                            </span>
+                        </div>
+
+                        <!-- Anomaly Cards Container -->
+                        <div id="anomaliesListContainer">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 4: BUDGET CHECK ================= -->
+                <div id="tab-budgets" class="tab-pane-content d-none fade-in">
+                    <div class="fin-card">
+                        <div class="card-header-flex">
+                            <div>
+                                <h5 class="card-title-main">
+                                    <i class="fa-solid fa-tags text-primary"></i> Category Budgets & Spending Limits
+                                </h5>
+                                <div class="card-subtitle-sub">Track how much you've spent versus your monthly spending limit</div>
+                            </div>
+                            <a href="/static/settings.html" class="btn btn-fin-outline btn-sm">
+                                <i class="fa-solid fa-gear me-1"></i> Edit Budgets
+                            </a>
+                        </div>
+
+                        <!-- Budget Matrix Container -->
+                        <div id="budgetMatrixContainer">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= TAB 5: FULL STATEMENT ================= -->
+                <div id="tab-statement" class="tab-pane-content d-none fade-in">
+                    <div class="fin-card">
+                        <div class="card-header-flex">
+                            <div>
+                                <h5 class="card-title-main">
+                                    <i class="fa-solid fa-file-invoice text-primary"></i> Complete Financial Health Report
+                                </h5>
+                                <div class="card-subtitle-sub">Full summary of your monthly financial checkup</div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-secondary btn-sm" id="copyFullStatementBtn">
+                                    <i class="fa-solid fa-copy me-1"></i> Copy Report Text
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-light rounded-3 border" style="font-family: var(--font-sans); line-height: 1.7;" id="rawStatementBody">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </main>
 
-        <!-- AI CONFIGURATION MODAL -->
+        <!-- =============================================================== -->
+        <!-- AI CONFIGURATION MODAL                                          -->
+        <!-- =============================================================== -->
         <div class="modal fade" id="aiConfigModal" tabindex="-1" aria-labelledby="aiConfigModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog-centered">
-                <div class="modal-content border-0 shadow-lg">
-                    <div class="modal-header border-bottom bg-light">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: var(--radius-xl); overflow: hidden; border: 2.5px solid var(--color-border-default) !important;">
+                    <div class="modal-header border-bottom bg-light px-4 py-3">
                         <h5 class="modal-title fw-bold" id="aiConfigModalLabel">
-                            <i class="fa-solid fa-robot text-primary me-2"></i>AI Engine & API Setup
+                            <i class="fa-solid fa-brain text-purple me-2" style="color: #8B5CF6;"></i>AI Engine & Provider Setup
                         </h5>
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body p-4">
                         <form id="modalAiForm">
                             <div class="mb-3">
-                                <label for="modalAiProvider" class="form-label fw-semibold small mb-1">AI Provider</label>
+                                <label for="modalAiProvider" class="form-label fw-bold small mb-1">AI Inference Engine</label>
                                 <select id="modalAiProvider" class="form-select form-select-sm" required>
-                                    <option value="fallback">Offline Statistical Auditor (No API Key Required)</option>
+                                    <option value="fallback">Offline Statistical Auditor (No API Key Required - Instant)</option>
                                     <option value="openai">OpenAI API (Cloud GPT-4o / GPT-4o-mini)</option>
                                     <option value="gemini">Google Gemini API (Cloud Gemini-1.5)</option>
                                     <option value="deepseek">DeepSeek API (Cloud)</option>
                                     <option value="lm-studio">LM Studio / Custom Local Server</option>
                                     <option value="ollama">Ollama Inference Service</option>
                                 </select>
-                                <div class="form-text small" id="providerHintText">Select where your AI queries are processed.</div>
+                                <div class="form-text small" id="providerHintText">Offline statistical auditor runs on-device with zero data sharing.</div>
                             </div>
 
                             <div class="mb-3 d-none" id="modalUrlGroup">
-                                <label for="modalAiBaseUrl" class="form-label fw-semibold small mb-1">API Base URL</label>
+                                <label for="modalAiBaseUrl" class="form-label fw-bold small mb-1">API Base URL</label>
                                 <input type="text" id="modalAiBaseUrl" class="form-control form-control-sm" placeholder="http://host.docker.internal:1234/v1">
                                 <div class="mt-1 d-flex gap-1">
                                     <button type="button" class="btn btn-outline-secondary btn-xs py-0 px-2 small" id="presetDockerBtn" style="font-size: 0.75rem;">Preset: Docker Host</button>
@@ -589,10 +1551,10 @@
                             </div>
 
                             <div class="mb-3 d-none" id="modalKeyGroup">
-                                <label for="modalAiApiKey" class="form-label fw-semibold small mb-1">API Key</label>
+                                <label for="modalAiApiKey" class="form-label fw-bold small mb-1">API Key</label>
                                 <div class="input-group input-group-sm">
                                     <input type="password" id="modalAiApiKey" class="form-control" placeholder="Enter API Key">
-                                    <button class="btn btn-outline-secondary" type="button" id="toggleKeyVisibilityBtn">
+                                    <button class="btn btn-outline-secondary" type="button" id="toggleKeyVisibilityBtn" aria-label="Toggle password visibility">
                                         <i class="fa-regular fa-eye"></i>
                                     </button>
                                 </div>
@@ -600,7 +1562,7 @@
                             </div>
 
                             <div class="mb-3 d-none" id="modalModelGroup">
-                                <label for="modalAiModel" class="form-label fw-semibold small mb-1">Model Name / Identifier</label>
+                                <label for="modalAiModel" class="form-label fw-bold small mb-1">Model Name / Identifier</label>
                                 <input type="text" id="modalAiModel" class="form-control form-control-sm" placeholder="e.g. gpt-4o-mini, gemini-1.5-flash, deepseek-chat">
                                 <div class="form-text small text-muted" id="modelHintText">e.g. <code>gpt-4o-mini</code>, <code>gemini-1.5-flash</code>, or custom model ID.</div>
                             </div>
@@ -628,7 +1590,7 @@
                 <span>Home</span>
             </a>
             <a href="/static/transactions.html" class="mobile-nav-item">
-                <i class="fa-solid fa-list-check"></i>
+                <i class="fa-solid fa-receipt"></i>
                 <span>List</span>
             </a>
             <a href="/static/scan-receipt.html" class="mobile-nav-item">
@@ -648,10 +1610,8 @@
 
     <!-- Bootstrap Bundle JS -->
     <script src="/static/vendor/bootstrap.bundle.min.js"></script>
-    <!-- JS scripts with cache busting -->
-    <script src="/static/js/api.js?v=1.2.0"></script>
-    <script src="/static/js/analyst.js?v=1.2.0"></script>
+    <!-- Core JS scripts with cache busting -->
+    <script src="/static/js/api.js?v=2.1.0"></script>
+    <script src="/static/js/analyst.js?v=2.1.0"></script>
 </body>
 </html>
-
-

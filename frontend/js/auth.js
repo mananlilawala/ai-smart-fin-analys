@@ -44,13 +44,14 @@ document.addEventListener("DOMContentLoaded", () => {
         loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
             
-            const email = document.getElementById("email").value.trim();
+            const identifierInput = document.getElementById("username") || document.getElementById("name") || document.getElementById("email");
+            const username = identifierInput ? identifierInput.value.trim() : "";
             const password = document.getElementById("password").value;
             const submitBtn = document.getElementById("submitBtn");
             const loadingSpinner = document.getElementById("loadingSpinner");
 
-            if (!email || !password) {
-                showError("Please enter both email and password.");
+            if (!username || !password) {
+                showError("Please enter both username and password.");
                 return;
             }
 
@@ -62,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
             try {
                 const response = await apiFetch("/auth/login", {
                     method: "POST",
-                    body: JSON.stringify({ email, password })
+                    body: JSON.stringify({ username, password })
                 });
 
                 if (response.ok) {
@@ -91,14 +92,13 @@ document.addEventListener("DOMContentLoaded", () => {
             e.preventDefault();
 
             const name = document.getElementById("name").value.trim();
-            const email = document.getElementById("email").value.trim();
             const password = document.getElementById("password").value;
             const confirmPassword = document.getElementById("confirmPassword").value;
             const currency = document.getElementById("currency").value;
             const submitBtn = document.getElementById("submitBtn");
             const loadingSpinner = document.getElementById("loadingSpinner");
 
-            if (!name || !email || !password || !confirmPassword || !currency) {
+            if (!name || !password || !confirmPassword || !currency) {
                 showError("All fields are required.");
                 return;
             }
@@ -119,17 +119,17 @@ document.addEventListener("DOMContentLoaded", () => {
             hideError();
 
             try {
-                // 1. Register User
+                // 1. Register User (No email required - 100% on-device privacy)
                 const regResponse = await apiFetch("/auth/register", {
                     method: "POST",
-                    body: JSON.stringify({ name, email, password, currency })
+                    body: JSON.stringify({ name, password, currency })
                 });
 
                 if (regResponse.ok) {
                     // 2. Auto-login immediately on success
                     const loginResponse = await apiFetch("/auth/login", {
                         method: "POST",
-                        body: JSON.stringify({ email, password })
+                        body: JSON.stringify({ username: name, password })
                     });
 
                     if (loginResponse.ok) {
@@ -142,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
                     }
                 } else {
                     const errData = await regResponse.json();
-                    showError(errData.detail || "Registration failed. Try using a different email address.");
+                    showError(errData.detail || "Registration failed. A profile with this name may already exist.");
                 }
             } catch (err) {
                 console.error("Registration error:", err);

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SmartFinance — AI-Powered Financial Analytics</title>
-    <meta name="description" content="AI-powered smart financial analysis and decision support system. Track expenses, scan receipts, detect anomalies, and get personalized AI insights.">
+    <title>SmartFinance — Private On-Device Financial Analytics</title>
+    <meta name="description" content="100% on-device smart financial analysis and decision support. Track expenses, scan receipts locally, detect anomalies with statistical auditors, and simulate financial choices with complete privacy.">
 
     <!-- Bootstrap 5 CSS -->
     <link href="/static/vendor/bootstrap.min.css" rel="stylesheet">
@@ -227,10 +227,15 @@
                     <li class="nav-item">
                         <a class="nav-link text-light-50" href="#ai-insights">AI Analyst</a>
                     </li>
+                    <li class="nav-item">
+                        <span class="badge bg-dark border border-secondary text-success ms-lg-2 py-2 px-3 fw-semibold d-inline-flex align-items-center gap-1 mt-1 mt-lg-0" style="font-size: 0.75rem;">
+                            <span style="color: #10B981;">●</span> On-Device 127.0.0.1
+                        </span>
+                    </li>
                 </ul>
                 <div class="d-flex gap-2">
-                    <a href="/static/login.html" class="btn btn-fin-outline text-white border-white">Log In</a>
-                    <a href="/static/register.html" class="btn btn-fin-primary">Get Started</a>
+                    <a href="/static/login.html" id="navLoginBtn" class="btn btn-fin-outline text-white border-white">Unlock Vault</a>
+                    <a href="/static/register.html" id="navRegisterBtn" class="btn btn-fin-primary">Create Profile</a>
                 </div>
             </div>
         </div>
@@ -248,28 +253,28 @@
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-5 mb-lg-0">
                     <div class="badge bg-success bg-opacity-25 text-success px-3 py-2 mb-3 rounded-pill fw-semibold slide-in">
-                        <i class="fa-solid fa-sparkles me-1"></i> AI-Powered Analytics
+                        <i class="fa-solid fa-shield-halved me-1"></i> 100% On-Device &bull; Zero Cloud Telemetry
                     </div>
                     <h1 class="display-4 text-white fw-extrabold mb-3 lh-sm">
                         <span id="heroTyped"></span><span class="typewriter-cursor"></span>
                     </h1>
                     <p class="lead text-light text-opacity-75 mb-4 col-lg-10 ps-0 fade-in" style="animation-delay: 1.5s;">
-                        A state-of-the-art financial analysis dashboard built around your actual spending habits. Scan receipts, detect spending anomalies, and simulate financial choices with an intelligent AI financial advisor.
+                        A private financial analysis system running 100% locally on your computer. Scan physical receipts, detect spending anomalies with local Z-score statistical models, and simulate financial choices with complete privacy. No email required.
                     </p>
                     <div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3 fade-in" style="animation-delay: 2s;">
-                        <a href="/static/register.html" class="btn btn-fin-primary btn-lg px-4 py-3 pulse-ring">
-                            Start Free Trial <i class="fa-solid fa-arrow-right ms-1"></i>
+                        <a href="/static/register.html" id="heroPrimaryBtn" class="btn btn-fin-primary btn-lg px-4 py-3 pulse-ring">
+                            Launch Local Workspace <i class="fa-solid fa-arrow-right ms-1"></i>
                         </a>
-                        <a href="#features" class="btn btn-outline-light btn-lg px-4 py-3">
-                            Explore Features
+                        <a href="/static/login.html" id="heroSecondaryBtn" class="btn btn-outline-light btn-lg px-4 py-3">
+                            Unlock Workspace
                         </a>
                     </div>
                 </div>
                 <div class="col-lg-6 fade-in" style="animation-delay: 0.8s;">
                     <div class="hero-preview-card p-4 text-dark">
                         <div class="d-flex align-items-center justify-content-between border-bottom pb-3 mb-3">
-                            <span class="fw-bold"><i class="fa-solid fa-chart-line text-primary me-2"></i>Live Dashboard Preview</span>
-                            <span class="badge bg-success bg-opacity-10 text-success"><span class="pulsing-dot me-1" style="width:7px;height:7px;"></span> Active</span>
+                            <span class="fw-bold"><i class="fa-solid fa-chart-line text-primary me-2"></i>On-Device Vault Preview</span>
+                            <span class="badge bg-success bg-opacity-10 text-success"><span class="pulsing-dot me-1" style="width:7px;height:7px;"></span> SQLite Active</span>
                         </div>
                         <div class="row g-3">
                             <div class="col-6">
@@ -298,8 +303,8 @@
                             </div>
                         </div>
                         <div class="mt-3 p-3 border rounded border-primary border-opacity-20" style="background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(16,185,129,0.05));">
-                            <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-robot me-2"></i>AI Insight</h6>
-                            <p class="small text-muted mb-0">Your shopping expenses rose 21% this month. Reducing discretionary spend by ₹2,000 keeps your Emergency Fund goal on track.</p>
+                            <h6 class="fw-bold text-primary mb-1"><i class="fa-solid fa-robot me-2"></i>Local AI Auditor</h6>
+                            <p class="small text-muted mb-0">Shopping expenses rose 21% this month. Reducing discretionary spend by ₹2,000 keeps your Emergency Fund goal on track.</p>
                         </div>
                     </div>
                 </div>
@@ -312,20 +317,20 @@
         <div class="container">
             <div class="row text-center g-4">
                 <div class="col-6 col-md-3 reveal stagger-1">
-                    <div class="stat-number" data-target="12000">0</div>
-                    <small class="text-light text-opacity-50 d-block mt-1">Transactions Tracked</small>
+                    <div class="stat-number" data-target="100">0</div>
+                    <small class="text-light text-opacity-50 d-block mt-1">% On-Device Execution</small>
                 </div>
                 <div class="col-6 col-md-3 reveal stagger-2">
                     <div class="stat-number" data-target="98">0</div>
-                    <small class="text-light text-opacity-50 d-block mt-1">% OCR Accuracy</small>
+                    <small class="text-light text-opacity-50 d-block mt-1">% Local OCR Accuracy</small>
                 </div>
                 <div class="col-6 col-md-3 reveal stagger-3">
                     <div class="stat-number" data-target="500">0</div>
-                    <small class="text-light text-opacity-50 d-block mt-1">Anomalies Detected</small>
+                    <small class="text-light text-opacity-50 d-block mt-1">Z-Score Anomalies Caught</small>
                 </div>
                 <div class="col-6 col-md-3 reveal stagger-4">
                     <div class="stat-number" data-target="100">0</div>
-                    <small class="text-light text-opacity-50 d-block mt-1">% Private & Encrypted</small>
+                    <small class="text-light text-opacity-50 d-block mt-1">% Zero Cloud Telemetry</small>
                 </div>
             </div>
         </div>
@@ -336,10 +341,10 @@
         <div class="container py-4">
             <div class="text-center mb-5 reveal">
                 <div class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3 rounded-pill fw-semibold">
-                    <i class="fa-solid fa-cubes me-1"></i> Core Features
+                    <i class="fa-solid fa-cubes me-1"></i> Core Capabilities
                 </div>
-                <h2 class="fw-bold mb-2">Designed for Smarter Money Management</h2>
-                <p class="text-muted col-lg-7 mx-auto">A comprehensive set of tools to track, model, and secure your financial wellness — powered by state-of-the-art AI.</p>
+                <h2 class="fw-bold mb-2">Engineered for Sovereign Money Management</h2>
+                <p class="text-muted col-lg-7 mx-auto">A comprehensive suite of financial tools to track, model, and forecast your wealth — powered entirely on your device.</p>
             </div>
 
             <div class="row g-4">
@@ -350,7 +355,7 @@
                             <i class="fa-solid fa-receipt"></i>
                         </div>
                         <h5 class="fw-bold mb-2">Smart Receipt Scanning</h5>
-                        <p class="text-muted mb-0 small">Scan receipts instantly using OCR parsing. Capture invoices, verify merchant amounts, and auto-categorize transactions.</p>
+                        <p class="text-muted mb-0 small">Scan receipts locally using offline Tesseract OCR. Capture merchant amounts, dates, and auto-categorize expenses without uploading images to any third party.</p>
                     </div>
                 </div>
                 <!-- Card 2 -->
@@ -360,7 +365,7 @@
                             <i class="fa-solid fa-chart-pie"></i>
                         </div>
                         <h5 class="fw-bold mb-2">Advanced Analytics</h5>
-                        <p class="text-muted mb-0 small">Category spending limits, income vs expenses, interactive graphical models and trend visualizations over time.</p>
+                        <p class="text-muted mb-0 small">Category spending limits, income vs expenses, interactive graphical charts, and EWMA trend visualizations computed on your machine.</p>
                     </div>
                 </div>
                 <!-- Card 3 -->
@@ -370,7 +375,7 @@
                             <i class="fa-solid fa-sliders"></i>
                         </div>
                         <h5 class="fw-bold mb-2">What-If Simulator</h5>
-                        <p class="text-muted mb-0 small">Simulate saving adjustments in real-time. Slide to lower spending and observe long-term financial health changes.</p>
+                        <p class="text-muted mb-0 small">Simulate saving adjustments in real-time with stochastic Monte Carlo models. Slide spending down and observe long-term financial health changes.</p>
                     </div>
                 </div>
                 <!-- Card 4 -->
@@ -380,7 +385,7 @@
                             <i class="fa-solid fa-triangle-exclamation"></i>
                         </div>
                         <h5 class="fw-bold mb-2">Anomaly Detection</h5>
-                        <p class="text-muted mb-0 small">Automated Z-score statistical analysis flags high-frequency or unusually large transactions before they become problems.</p>
+                        <p class="text-muted mb-0 small">Automated Z-score statistical analysis flags unusually large or high-frequency transactions instantly before they become budget leaks.</p>
                     </div>
                 </div>
                 <!-- Card 5 -->
@@ -390,7 +395,7 @@
                             <i class="fa-solid fa-bullseye"></i>
                         </div>
                         <h5 class="fw-bold mb-2">Goal Tracking</h5>
-                        <p class="text-muted mb-0 small">Set savings targets — Emergency Fund, Vacation, or custom goals — with timeline projections and milestone progress bars.</p>
+                        <p class="text-muted mb-0 small">Set savings targets — Emergency Fund, House, or custom goals — with timeline projections and milestone progress meters.</p>
                     </div>
                 </div>
                 <!-- Card 6 -->
@@ -399,8 +404,8 @@
                         <div class="feature-icon-box feature-icon-purple">
                             <i class="fa-solid fa-shield-halved"></i>
                         </div>
-                        <h5 class="fw-bold mb-2">Bank-Grade Privacy & Security</h5>
-                        <p class="text-muted mb-0 small">Your financial privacy is top priority. High-grade encryption keeps your data safe, with full multi-provider AI flexibility on web and mobile.</p>
+                        <h5 class="fw-bold mb-2">100% On-Device Privacy</h5>
+                        <p class="text-muted mb-0 small">No email collection, no remote telemetry, and zero tracking. Stored securely in a local SQLite file (<code>financial.db</code>) with local password hashing.</p>
                     </div>
                 </div>
             </div>
@@ -414,8 +419,8 @@
                 <div class="badge bg-success bg-opacity-10 text-success px-3 py-2 mb-3 rounded-pill fw-semibold">
                     <i class="fa-solid fa-route me-1"></i> How It Works
                 </div>
-                <h2 class="fw-bold mb-2">Get Started in 4 Simple Steps</h2>
-                <p class="text-muted">From sign-up to AI-powered insights in under 5 minutes.</p>
+                <h2 class="fw-bold mb-2">Start In 4 Simple Steps</h2>
+                <p class="text-muted">From quick local profile creation to AI insights in under 3 minutes.</p>
             </div>
 
             <div class="row justify-content-center">
@@ -424,8 +429,8 @@
                     <div class="d-flex gap-3 reveal stagger-1">
                         <div class="step-number">1</div>
                         <div>
-                            <h5 class="fw-bold mb-1">Complete Your Financial Profile</h5>
-                            <p class="text-muted small mb-0">Answer a quick 5-step onboarding quiz about your income, spending habits, and savings goals.</p>
+                            <h5 class="fw-bold mb-1">Create Your Local Profile (No Email)</h5>
+                            <p class="text-muted small mb-0">Simply choose a username and password. No email address is ever asked or recorded.</p>
                         </div>
                     </div>
                     <div class="step-connector reveal stagger-1"></div>
@@ -435,7 +440,7 @@
                         <div class="step-number">2</div>
                         <div>
                             <h5 class="fw-bold mb-1">Log Transactions or Scan Receipts</h5>
-                            <p class="text-muted small mb-0">Manually add expenses, income entries, or upload a photo of a receipt for instant OCR parsing.</p>
+                            <p class="text-muted small mb-0">Manually record expenses, set recurring income, or upload receipt photos for instant offline OCR processing.</p>
                         </div>
                     </div>
                     <div class="step-connector reveal stagger-2"></div>
@@ -445,7 +450,7 @@
                         <div class="step-number">3</div>
                         <div>
                             <h5 class="fw-bold mb-1">Explore Analytics & Simulations</h5>
-                            <p class="text-muted small mb-0">View interactive charts, run what-if scenarios, and track your progress toward financial goals.</p>
+                            <p class="text-muted small mb-0">Inspect interactive category breakdowns, run what-if Monte Carlo simulations, and keep tabs on budgets.</p>
                         </div>
                     </div>
                     <div class="step-connector reveal stagger-3"></div>
@@ -454,8 +459,8 @@
                     <div class="d-flex gap-3 reveal stagger-4">
                         <div class="step-number">4</div>
                         <div>
-                            <h5 class="fw-bold mb-1">Get AI-Powered Reports</h5>
-                            <p class="text-muted small mb-0">Your private local AI analyst compiles structured reports with anomaly alerts, trend analysis, and personalized recommendations.</p>
+                            <h5 class="fw-bold mb-1">Generate AI Reports & Anomaly Audits</h5>
+                            <p class="text-muted small mb-0">Your private on-device engine compiles structured reports with Z-score outlier alerts and deterministic guidance.</p>
                         </div>
                     </div>
                 </div>
@@ -471,9 +476,9 @@
                     <div class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 mb-3 rounded-pill fw-semibold">
                         <i class="fa-solid fa-brain me-1"></i> Private Local AI
                     </div>
-                    <h2 class="fw-bold mb-3">Structured, Traceable AI Financial Reports</h2>
+                    <h2 class="fw-bold mb-3">Structured, Traceable On-Device Analytics</h2>
                     <p class="text-muted mb-4">
-                        Unlike random chatbots, our local AI system reviews structured summaries of your transactions, anomaly flags, and savings goals to write comprehensive natural language reports.
+                        Unlike external chatbots, our local AI engine reviews structured summaries of your transactions, anomaly flags, and savings goals to produce comprehensive, grounded reports.
                     </p>
                     <ul class="list-unstyled mb-0">
                         <li class="mb-3 d-flex align-items-start">
@@ -482,7 +487,7 @@
                             </div>
                             <div>
                                 <strong>Secure Local Execution</strong>
-                                <p class="text-muted small mb-0">Processed fully locally without sharing private data or API keys.</p>
+                                <p class="text-muted small mb-0">Processed locally on your CPU/GPU without sharing private data or financial accounts.</p>
                             </div>
                         </li>
                         <li class="mb-3 d-flex align-items-start">
@@ -490,8 +495,8 @@
                                 <i class="fa-solid fa-bell text-danger" style="font-size:0.85rem;"></i>
                             </div>
                             <div>
-                                <strong>Anomaly Alert Detection</strong>
-                                <p class="text-muted small mb-0">Z-score flags trigger for high-frequency or high-amount anomalous transactions.</p>
+                                <strong>Statistical Anomaly Detection</strong>
+                                <p class="text-muted small mb-0">Z-score mathematical checks flag high-frequency or unusually high transactions.</p>
                             </div>
                         </li>
                         <li class="d-flex align-items-start">
@@ -499,8 +504,8 @@
                                 <i class="fa-solid fa-chart-line text-primary" style="font-size:0.85rem;"></i>
                             </div>
                             <div>
-                                <strong>Trend Forecasting</strong>
-                                <p class="text-muted small mb-0">Moving average models predict next month's spending range with confidence bounds.</p>
+                                <strong>Trend & EWMA Forecasting</strong>
+                                <p class="text-muted small mb-0">Exponential moving average models forecast next month's spending range with confidence bounds.</p>
                             </div>
                         </li>
                     </ul>
@@ -533,16 +538,16 @@
     <section class="cta-section py-5 text-white text-center">
         <div class="container py-5 position-relative" style="z-index: 2;">
             <div class="reveal">
-                <h2 class="fw-bold display-6 mb-3">Ready to Take Control of Your Finances?</h2>
+                <h2 class="fw-bold display-6 mb-3">Ready to Take Control of Your Financial Privacy?</h2>
                 <p class="text-light text-opacity-60 mb-4 col-lg-7 mx-auto">
-                    Join thousands of users making smarter financial decisions with AI-powered insights, anomaly detection, and private local processing.
+                    Experience private financial intelligence. No cloud accounts, no email tracking, and no third-party telemetry — 100% on your machine.
                 </p>
                 <div class="d-flex justify-content-center gap-3 flex-wrap">
-                    <a href="/static/register.html" class="btn btn-fin-primary btn-lg px-5 py-3">
-                        <i class="fa-solid fa-rocket me-2"></i>Get Started Free
+                    <a href="/static/register.html" id="ctaPrimaryBtn" class="btn btn-fin-primary btn-lg px-5 py-3">
+                        <i class="fa-solid fa-rocket me-2"></i>Create Local Profile
                     </a>
-                    <a href="/static/login.html" class="btn btn-outline-light btn-lg px-5 py-3">
-                        Sign In
+                    <a href="/static/login.html" id="ctaSecondaryBtn" class="btn btn-outline-light btn-lg px-5 py-3">
+                        Unlock Workspace
                     </a>
                 </div>
             </div>
@@ -559,10 +564,10 @@
                     </a>
                 </div>
                 <div class="col-md-4 text-center mb-3 mb-md-0">
-                    <small>&copy; 2026 SmartFinance. All rights reserved.</small>
+                    <small>&copy; 2026 SmartFinance &bull; Running On-Device (127.0.0.1)</small>
                 </div>
                 <div class="col-md-4 text-center text-md-end">
-                    <small class="text-light text-opacity-40">Secure, Private, Intelligent Finance.</small>
+                    <small class="text-light text-opacity-40">Zero Telemetry &bull; Local SQLite &bull; No Email Required</small>
                 </div>
             </div>
         </div>
@@ -574,9 +579,9 @@
     <script>
         // ===== TYPEWRITER EFFECT =====
         const heroLines = [
-            "Understand your money.",
-            "Make smarter decisions.",
-            "AI-powered insights.",
+            "100% on-device financial intelligence.",
+            "Your money stays on your machine.",
+            "Zero cloud servers, zero telemetry.",
             "Smart, private & mobile-ready."
         ];
         let lineIndex = 0, charIndex = 0, isDeleting = false;
@@ -641,7 +646,8 @@
                             if (progress < 1) requestAnimationFrame(updateCounter);
                             else {
                                 // Add suffix
-                                const suffix = counter.parentElement.querySelector('small').textContent;
+                                const smallElem = counter.parentElement.querySelector('small');
+                                const suffix = smallElem ? smallElem.textContent : '';
                                 if (suffix.includes('%')) counter.textContent = target + '%';
                                 else counter.textContent = target.toLocaleString() + '+';
                             }
@@ -661,6 +667,43 @@
                 navbar.classList.add('scrolled');
             } else {
                 navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== AUTH-AWARE SMART BUTTONS =====
+        document.addEventListener("DOMContentLoaded", () => {
+            const token = localStorage.getItem("authToken");
+            if (token) {
+                // If user is already authenticated on this device, let them jump straight to dashboard
+                const heroPrimary = document.getElementById("heroPrimaryBtn");
+                if (heroPrimary) {
+                    heroPrimary.innerHTML = '<i class="fa-solid fa-gauge-high me-2"></i>Enter Dashboard <i class="fa-solid fa-arrow-right ms-1"></i>';
+                    heroPrimary.href = "/static/dashboard.html";
+                }
+                const heroSecondary = document.getElementById("heroSecondaryBtn");
+                if (heroSecondary) {
+                    heroSecondary.innerHTML = '<i class="fa-solid fa-compass me-1"></i>Explore Features';
+                    heroSecondary.href = "#features";
+                }
+                const ctaPrimary = document.getElementById("ctaPrimaryBtn");
+                if (ctaPrimary) {
+                    ctaPrimary.innerHTML = '<i class="fa-solid fa-gauge-high me-2"></i>Enter Dashboard';
+                    ctaPrimary.href = "/static/dashboard.html";
+                }
+                const ctaSecondary = document.getElementById("ctaSecondaryBtn");
+                if (ctaSecondary) {
+                    ctaSecondary.innerHTML = '<i class="fa-solid fa-compass me-1"></i>Explore Features';
+                    ctaSecondary.href = "#features";
+                }
+                const navReg = document.getElementById("navRegisterBtn");
+                if (navReg) {
+                    navReg.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket me-1"></i>Dashboard';
+                    navReg.href = "/static/dashboard.html";
+                }
+                const navLogin = document.getElementById("navLoginBtn");
+                if (navLogin) {
+                    navLogin.style.display = "none";
+                }
             }
         });
     </script>

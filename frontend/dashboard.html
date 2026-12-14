@@ -38,6 +38,9 @@
                     <a href="/static/transactions.html"><i class="fa-solid fa-receipt"></i> Transactions</a>
                 </li>
                 <li class="sidebar-menu-item">
+                    <a href="/static/review.html"><i class="fa-solid fa-calendar-check"></i> Period Review</a>
+                </li>
+                <li class="sidebar-menu-item">
                     <a href="/static/scan-receipt.html"><i class="fa-solid fa-camera"></i> Scan Receipt</a>
                 </li>
             </ul>
@@ -198,19 +201,26 @@
                 <!-- Large Spline Area Chart: Cash Flow Trajectory -->
                 <div class="col-lg-8">
                     <div class="fin-card h-100">
-                        <div class="card-header-flex">
+                        <div class="card-header-flex flex-wrap gap-2">
                             <div>
                                 <h5 class="card-title-main">
                                     <i class="fa-solid fa-chart-area text-primary"></i> Cash Flow Trajectory
                                 </h5>
-                                <div class="card-subtitle-sub">Income, expenses, and net cash accumulation curves</div>
+                                <div class="card-subtitle-sub" id="cashFlowSubtitle">Monthly income, outflow, and net balance overview</div>
                             </div>
-                            <!-- Segmented Pill Controls -->
-                            <div class="bklit-segmented-tabs" id="cashFlowFilterGroup">
-                                <button type="button" class="bklit-tab-btn active" data-flow="all">All</button>
-                                <button type="button" class="bklit-tab-btn" data-flow="income">Income</button>
-                                <button type="button" class="bklit-tab-btn" data-flow="expense">Expenses</button>
-                                <button type="button" class="bklit-tab-btn" data-flow="net">Net Flow</button>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <!-- Granularity Toggle: Monthly (Default) vs Daily -->
+                                <div class="bklit-segmented-tabs" id="cashFlowGranularityGroup">
+                                    <button type="button" class="bklit-tab-btn active" data-granularity="monthly">Monthly</button>
+                                    <button type="button" class="bklit-tab-btn" data-granularity="daily">Daily</button>
+                                </div>
+                                <!-- Segmented Pill Controls -->
+                                <div class="bklit-segmented-tabs" id="cashFlowFilterGroup">
+                                    <button type="button" class="bklit-tab-btn active" data-flow="all">All</button>
+                                    <button type="button" class="bklit-tab-btn" data-flow="income">Income</button>
+                                    <button type="button" class="bklit-tab-btn" data-flow="expense">Expenses</button>
+                                    <button type="button" class="bklit-tab-btn" data-flow="net">Net Flow</button>
+                                </div>
                             </div>
                         </div>
                         <div style="height: 310px; position: relative;" class="w-100">

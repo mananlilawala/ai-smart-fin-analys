@@ -23,7 +23,37 @@ def init_db():
         with engine.connect() as conn:
             is_sqlite = "sqlite" in str(engine.url)
             if is_sqlite:
-                cols = [row[1] for row in conn.execute(text("PRAGMA table_info(users)")).fetchall()]
+                table_info = conn.execute(text("PRAGMA table_info(users)")).fetchall()
+                cols = [row[1] for row in table_info]
+                email_col = next((row for row in table_info if row[1] == 'email'), None)
+                if email_col and email_col[3] == 1:
+                    # SQLite: migrate table to make email nullable for on-device privacy
+                    conn.execute(text("PRAGMA foreign_keys=OFF"))
+                    conn.execute(text("""
+                    CREATE TABLE IF NOT EXISTS users_privacy_migrated (
+                        id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+                        name VARCHAR(100) NOT NULL,
+                        email VARCHAR(150) NULL,
+                        password_hash VARCHAR(255) NOT NULL,
+                        currency VARCHAR(10),
+                        ai_provider VARCHAR(50),
+                        ai_base_url VARCHAR(255),
+                        ai_api_key VARCHAR(255),
+                        ai_model VARCHAR(100),
+                        created_at DATETIME DEFAULT (CURRENT_TIMESTAMP)
+                    )
+                    """))
+                    conn.execute(text("""
+                    INSERT INTO users_privacy_migrated (id, name, email, password_hash, currency, ai_provider, ai_base_url, ai_api_key, ai_model, created_at)
+                    SELECT id, name, email, password_hash, currency, ai_provider, ai_base_url, ai_api_key, ai_model, created_at FROM users
+                    """))
+                    conn.execute(text("DROP TABLE users"))
+                    conn.execute(text("ALTER TABLE users_privacy_migrated RENAME TO users"))
+                    conn.execute(text("PRAGMA foreign_keys=ON"))
+                    conn.commit()
+                    table_info = conn.execute(text("PRAGMA table_info(users)")).fetchall()
+                    cols = [row[1] for row in table_info]
+
                 if cols and "ai_provider" not in cols:
                     conn.execute(text("ALTER TABLE users ADD COLUMN ai_provider VARCHAR(50) DEFAULT 'fallback'"))
                     conn.execute(text("ALTER TABLE users ADD COLUMN ai_base_url VARCHAR(255) NULL"))
@@ -31,6 +61,10 @@ def init_db():
                     conn.execute(text("ALTER TABLE users ADD COLUMN ai_model VARCHAR(100) NULL"))
                     conn.commit()
             else:
+                email_result = conn.execute(text("SHOW COLUMNS FROM users LIKE 'email'")).fetchone()
+                if email_result and len(email_result) > 2 and email_result[2] == 'NO':
+                    conn.execute(text("ALTER TABLE users MODIFY COLUMN email VARCHAR(150) NULL"))
+                    conn.commit()
                 result = conn.execute(text("SHOW COLUMNS FROM users LIKE 'ai_provider'")).fetchone()
                 if not result:
                     conn.execute(text("ALTER TABLE users ADD COLUMN ai_provider VARCHAR(50) DEFAULT 'fallback'"))
@@ -171,6 +205,10 @@ def page_analytics(): return serve_html("trends.html")
 
 @app.get("/page/transactions", tags=["UI"])
 def page_transactions(): return serve_html("transactions.html")
+
+@app.get("/page/review", tags=["UI"])
+@app.get("/review.html", tags=["UI"])
+def page_review(): return serve_html("review.html")
 
 @app.get("/page/scan-receipt", tags=["UI"])
 def page_scan_receipt(): return serve_html("scan-receipt.html")

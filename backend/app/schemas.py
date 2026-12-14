@@ -4,18 +4,20 @@ from pydantic import BaseModel, EmailStr, Field
 
 class UserCreate(BaseModel):
     name: str = Field(..., min_length=1, max_length=100)
-    email: EmailStr
-    password: str = Field(..., min_length=6, max_length=100)
+    email: Optional[str] = None
+    password: str = Field(..., min_length=4, max_length=100)
     currency: str = Field("INR", min_length=1, max_length=10)
 
 class UserLogin(BaseModel):
-    email: EmailStr
+    username: Optional[str] = None
+    name: Optional[str] = None
+    email: Optional[str] = None
     password: str
 
 class UserResponse(BaseModel):
     id: int
     name: str
-    email: EmailStr
+    email: Optional[str] = None
     currency: str
     ai_provider: str
     ai_base_url: Optional[str] = None
@@ -30,6 +32,7 @@ class Token(BaseModel):
     token_type: str
 
 class TokenData(BaseModel):
+    name: Optional[str] = None
     email: Optional[str] = None
     user_id: Optional[int] = None
 
@@ -275,6 +278,17 @@ class InsightResponse(BaseModel):
         from_attributes = True
 
 
+class AIChatRequest(BaseModel):
+    question: str
+    conversation_history: Optional[List[Dict[str, str]]] = None
+
+
+class AIChatResponse(BaseModel):
+    answer: str
+    suggested_actions: Optional[List[str]] = None
+    provider: Optional[str] = "fallback"
+
+
 class AISettingsUpdate(BaseModel):
     ai_provider: str # "fallback", "ollama", "lm-studio", "gemini", "openai"
     ai_base_url: Optional[str] = None
@@ -299,6 +313,53 @@ class AITestResponse(BaseModel):
     detected_model: Optional[str] = None
     latency_ms: Optional[float] = None
 
+# Period Review Schemas
+class PeriodTransactionItem(BaseModel):
+    id: int
+    type: str # "expense" or "income"
+    date: date
+    title: str
+    category: str
+    amount: float
+    payment_method: Optional[str] = "UPI"
+    is_anomaly: bool = False
+    z_score: Optional[float] = None
 
+class PeriodCategoryStat(BaseModel):
+    category: str
+    amount: float
+    percentage: float
+    count: int
 
+class PeriodDailyStat(BaseModel):
+    date: str
+    day_name: str
+    income: float
+    expenses: float
+    net: float
+    count: int
 
+class PeriodSummaryStats(BaseModel):
+    total_income: float
+    total_expenses: float
+    net_savings: float
+    savings_rate: float
+    transaction_count: int
+    expense_count: int
+    income_count: int
+    anomaly_count: int
+    top_category: Optional[str] = None
+    top_category_amount: Optional[float] = 0.0
+
+class PeriodReviewResponse(BaseModel):
+    period_type: str
+    period_label: str
+    start_date: str
+    end_date: str
+    currency: str
+    summary: PeriodSummaryStats
+    categories: List[PeriodCategoryStat]
+    daily_stats: List[PeriodDailyStat]
+    transactions: List[PeriodTransactionItem]
+    anomalies: List[Dict[str, Any]]
+    digest_text: str

@@ -114,16 +114,43 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 const isIncome = tx.type === "income";
                 const amountClass = isIncome ? "text-success fw-bold" : "fw-bold text-dark";
-                const amountPrefix = isIncome ? "+" : "";
+                const amountPrefix = isIncome ? "+" : "-";
                 
                 const detailName = isIncome ? (tx.source || "Income Source") : (tx.merchant || "Expense Merchant");
-                const categoryTag = isIncome ? '<span class="badge-fin badge-fin-info">Income</span>' : `<span class="badge-fin badge-fin-warning">${escapeHtml(tx.category_name)}</span>`;
+                const catName = isIncome ? "Income" : (tx.category_name || "Other");
+                const categoryTag = isIncome ? '<span class="badge-fin badge-fin-info">Income</span>' : `<span class="badge-fin badge-fin-warning">${escapeHtml(catName)}</span>`;
                 const sourceTag = isIncome ? "Bank Transfer" : (tx.payment_method || "UPI");
+
+                const catIcons = {
+                    'Food': { icon: 'fa-utensils', bg: 'rgba(239, 68, 68, 0.1)', color: '#DC2626' },
+                    'Shopping': { icon: 'fa-bag-shopping', bg: 'rgba(59, 130, 246, 0.1)', color: '#2563EB' },
+                    'Transport': { icon: 'fa-car', bg: 'rgba(245, 158, 11, 0.1)', color: '#D97706' },
+                    'Bills': { icon: 'fa-file-invoice-dollar', bg: 'rgba(16, 185, 129, 0.1)', color: '#059669' },
+                    'Entertainment': { icon: 'fa-film', bg: 'rgba(168, 85, 247, 0.1)', color: '#9333EA' },
+                    'Rent': { icon: 'fa-house', bg: 'rgba(99, 102, 241, 0.1)', color: '#4F46E5' },
+                    'EMI/Loan': { icon: 'fa-landmark', bg: 'rgba(100, 116, 139, 0.1)', color: '#475569' },
+                    'Insurance': { icon: 'fa-shield-halved', bg: 'rgba(16, 185, 129, 0.1)', color: '#059669' },
+                    'Subscriptions': { icon: 'fa-repeat', bg: 'rgba(168, 85, 247, 0.1)', color: '#9333EA' },
+                    'Education': { icon: 'fa-graduation-cap', bg: 'rgba(20, 184, 166, 0.1)', color: '#0D9488' },
+                    'Income': { icon: 'fa-arrow-down', bg: 'rgba(16, 185, 129, 0.12)', color: '#059669' },
+                    'Other': { icon: 'fa-receipt', bg: 'rgba(148, 163, 184, 0.15)', color: '#64748B' }
+                };
+                const iconConfig = catIcons[catName] || catIcons['Other'];
 
                 const row = document.createElement("tr");
                 row.innerHTML = `
                     <td class="text-muted ps-4">${formattedDate}</td>
-                    <td class="fw-semibold">${escapeHtml(detailName)}</td>
+                    <td class="fw-semibold">
+                        <div class="d-flex align-items-center" style="gap: 14px;">
+                            <div class="category-avatar" style="background-color: ${iconConfig.bg}; color: ${iconConfig.color}; flex-shrink: 0; margin-right: 14px;">
+                                <i class="fa-solid ${iconConfig.icon}"></i>
+                            </div>
+                            <div style="min-width: 0;">
+                                <div class="text-dark text-truncate">${escapeHtml(detailName)}</div>
+                                <div class="small text-muted" style="font-size: 0.725rem;">${isIncome ? 'Direct Inflow' : 'Verified Merchant'}</div>
+                            </div>
+                        </div>
+                    </td>
                     <td>${categoryTag}</td>
                     <td class="text-muted">${sourceTag}</td>
                     <td class="text-end ${amountClass}">${amountPrefix}${formatCurrency(tx.amount)}</td>

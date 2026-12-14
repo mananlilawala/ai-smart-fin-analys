@@ -62,6 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
         draftConfirmPanel.classList.add("d-none");
         uploaderPanel.classList.remove("d-none");
         confirmDraftForm.reset();
+        fileInput.value = "";
     });
 
     async function handleFileUpload(file) {
@@ -74,10 +75,13 @@ document.addEventListener("DOMContentLoaded", () => {
         if (stepUploadText) stepUploadText.textContent = isPdf ? "Saving PDF document" : "Saving receipt image";
         if (stepOCRText) stepOCRText.textContent = isPdf ? "Extracting invoice text & pages" : "Reading OCR character text";
 
-        // Reset steps classes
+        // Reset steps classes & icons
         stepUpload.className = "loading-progress-step active";
+        stepUpload.querySelector("i").className = "fa-solid fa-circle-notch fa-spin";
         stepOCR.className = "loading-progress-step";
+        stepOCR.querySelector("i").className = "fa-regular fa-circle";
         stepParse.className = "loading-progress-step";
+        stepParse.querySelector("i").className = "fa-regular fa-circle";
         
         // Show loader
         uploaderPanel.classList.add("d-none");
@@ -90,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
             
             stepOCR.className = "loading-progress-step active";
             stepOCR.querySelector("i").className = "fa-solid fa-circle-notch fa-spin";
-        }, 600);
+        }, 400);
 
         // Step 2: OCR scanning visual animation
         setTimeout(() => {
@@ -102,7 +106,7 @@ document.addEventListener("DOMContentLoaded", () => {
             
             // Trigger actual API call
             uploadAndParseReceipt(file);
-        }, 1200);
+        }, 800);
     }
 
     async function uploadAndParseReceipt(file) {
@@ -120,10 +124,16 @@ document.addEventListener("DOMContentLoaded", () => {
             });
 
             if (!res.ok) {
-                throw new Error("OCR pipeline request failed");
+                let errMsg = "OCR pipeline request failed";
+                try {
+                    const errBody = await res.json();
+                    if (errBody.detail) errMsg = errBody.detail;
+                } catch (_) {}
+                throw new Error(errMsg);
             }
 
             const data = await res.json();
+            fileInput.value = "";
 
             // Completed final step animation
             stepParse.className = "loading-progress-step completed";
@@ -149,11 +159,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 // Show confirmation panel
                 draftConfirmPanel.classList.remove("d-none");
-            }, 600);
+            }, 400);
 
         } catch (err) {
             console.error("Receipt OCR upload failed:", err);
-            alert("OCR parsing failed. Check server status or file structure.");
+            fileInput.value = "";
+            alert(`OCR Error: ${err.message}`);
             loaderPanel.classList.add("d-none");
             uploaderPanel.classList.remove("d-none");
         }

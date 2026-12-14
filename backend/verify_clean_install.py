@@ -74,22 +74,21 @@ class TestCleanInstallFinora(unittest.TestCase):
 
     def test_01_user_registration_and_login(self):
         """Verify user onboarding and JWT issuance with SQLite."""
-        # 1. Register synthetic user
+        # 1. Register synthetic user (Privacy-hardened: no email required)
         reg_payload = {
             "name": "Synthetic Auditor",
-            "email": "synthetic_audit@local.dev",
             "password": "StrongTestPassword123!",
             "currency": "INR"
         }
         res = self.client.post("/auth/register", json=reg_payload)
         self.assertEqual(res.status_code, 201, f"Registration failed: {res.text}")
         data = res.json()
-        self.assertEqual(data["email"], "synthetic_audit@local.dev")
+        self.assertEqual(data["name"], "Synthetic Auditor")
         self.assertEqual(data["currency"], "INR")
 
-        # 2. Login
+        # 2. Login using name/username
         login_res = self.client.post("/auth/login", json={
-            "email": "synthetic_audit@local.dev",
+            "username": "Synthetic Auditor",
             "password": "StrongTestPassword123!"
         })
         self.assertEqual(login_res.status_code, 200, f"Login failed: {login_res.text}")
@@ -194,8 +193,23 @@ class TestCleanInstallFinora(unittest.TestCase):
         res = self.client.post("/insights/generate", headers=self.auth_headers)
         self.assertEqual(res.status_code, 200)
         data = res.json()
-        self.assertIn("FINANCIAL AUDIT STATEMENT", data["insight_text"])
-        self.assertIn("Client Profile: Synthetic Auditor", data["insight_text"])
+        self.assertIn("FINANCIAL HEALTH REPORT", data["insight_text"])
+        self.assertIn("Prepared for: Synthetic Auditor", data["insight_text"])
+
+        # Verify GET /insights/latest with force=True and force=False
+        res_latest = self.client.get("/insights/latest?force=true", headers=self.auth_headers)
+        self.assertEqual(res_latest.status_code, 200)
+        self.assertIn("FINANCIAL HEALTH REPORT", res_latest.json()["insight_text"])
+
+        # Verify test-connection with fallback
+        res_test = self.client.post("/insights/test-connection", json={"ai_provider": "fallback"}, headers=self.auth_headers)
+        self.assertEqual(res_test.status_code, 200)
+        self.assertTrue(res_test.json()["success"])
+
+        # Verify copilot ask with fallback
+        res_ask = self.client.post("/insights/ask", json={"question": "How can I save more money?"}, headers=self.auth_headers)
+        self.assertEqual(res_ask.status_code, 200)
+        self.assertIn("answer", res_ask.json())
 
     def test_07_receipt_upload_security(self):
         """Verify file upload extension restrictions and synthetic receipt parsing."""

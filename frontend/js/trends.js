@@ -136,140 +136,183 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    let cashFlowChartInstance = null;
+    let cashFlowGranularity = "monthly";
+    let cachedTrendsIncomes = [];
+    let cachedTrendsExpenses = [];
+
+    const granBtns = document.querySelectorAll("#cashFlowGranularityGroup .bklit-tab-btn");
+    granBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            granBtns.forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            cashFlowGranularity = btn.getAttribute("data-granularity") || "monthly";
+            const sub = document.getElementById("cashFlowTimelineSubtitle");
+            if (sub) {
+                sub.textContent = cashFlowGranularity === "monthly"
+                    ? "Monthly income vs outflow comparison"
+                    : "Current month daily income vs outflow";
+            }
+            renderCashFlowTimelineChart();
+        });
+    });
+
     async function loadCashFlowChart() {
         const canvas = document.getElementById('cashFlowChart');
         if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        
+
         try {
             const [incRes, expRes] = await Promise.all([
                 apiFetch("/income"),
                 apiFetch("/expenses")
             ]);
 
-            let incomes = incRes.ok ? await incRes.json() : [];
-            let expenses = expRes.ok ? await expRes.json() : [];
+            cachedTrendsIncomes = incRes.ok ? await incRes.json() : [];
+            cachedTrendsExpenses = expRes.ok ? await expRes.json() : [];
+            renderCashFlowTimelineChart();
+        } catch (err) {
+            console.error("Cash flow chart load failed:", err);
+        }
+    }
 
-            const now = new Date();
-            const year = now.getFullYear();
-            const month = now.getMonth();
+    function renderCashFlowTimelineChart() {
+        const canvas = document.getElementById('cashFlowChart');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        if (cashFlowChartInstance) cashFlowChartInstance.destroy();
+
+        const incomes = cachedTrendsIncomes;
+        const expenses = cachedTrendsExpenses;
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = now.getMonth();
+
+        let labels = [];
+        let incomePoints = [];
+        let expensePoints = [];
+        const isMonthly = cashFlowGranularity === "monthly";
+
+        if (isMonthly) {
+            const monthlyMap = {};
+            for (let offset = 5; offset >= 0; offset--) {
+                const d = new Date(year, month - offset, 1);
+                const mKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+                monthlyMap[mKey] = { inc: 0, exp: 0 };
+            }
+            incomes.forEach(i => {
+                if (!i.date) return;
+                const mKey = String(i.date).slice(0, 7);
+                if (!monthlyMap[mKey]) monthlyMap[mKey] = { inc: 0, exp: 0 };
+                monthlyMap[mKey].inc += Number(i.amount || 0);
+            });
+            expenses.forEach(e => {
+                if (!e.date) return;
+                const mKey = String(e.date).slice(0, 7);
+                if (!monthlyMap[mKey]) monthlyMap[mKey] = { inc: 0, exp: 0 };
+                monthlyMap[mKey].exp += Number(e.amount || 0);
+            });
+
+            const sortedMonths = Object.keys(monthlyMap).sort();
+            const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            labels = sortedMonths.map(mKey => {
+                const [y, m] = mKey.split("-");
+                return `${monthNames[parseInt(m, 10) - 1]} ${y}`;
+            });
+            incomePoints = sortedMonths.map(mKey => Math.round(monthlyMap[mKey].inc));
+            expensePoints = sortedMonths.map(mKey => Math.round(monthlyMap[mKey].exp));
+        } else {
             const daysInMonth = new Date(year, month + 1, 0).getDate();
-
             const dailyMap = {};
             for (let d = 1; d <= daysInMonth; d++) {
                 const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                 dailyMap[dateKey] = { inc: 0, exp: 0 };
             }
-
-            incomes.forEach(i => {
-                if (dailyMap[i.date]) dailyMap[i.date].inc += i.amount;
-            });
-            expenses.forEach(e => {
-                if (dailyMap[e.date]) dailyMap[e.date].exp += e.amount;
-            });
+            incomes.forEach(i => { if (dailyMap[i.date]) dailyMap[i.date].inc += Number(i.amount || 0); });
+            expenses.forEach(e => { if (dailyMap[e.date]) dailyMap[e.date].exp += Number(e.amount || 0); });
 
             const sortedDates = Object.keys(dailyMap).sort();
-            const labels = sortedDates.map(d => {
-                const parts = d.split('-');
-                return `${parseInt(parts[2], 10)}`;
-            });
+            labels = sortedDates.map(d => `${parseInt(d.split('-')[2], 10)}`);
+            let cumIncSum = 0, cumExpSum = 0;
+            incomePoints = sortedDates.map(d => { cumIncSum += dailyMap[d].inc; return Math.round(cumIncSum); });
+            expensePoints = sortedDates.map(d => { cumExpSum += dailyMap[d].exp; return Math.round(cumExpSum); });
+        }
 
-            let cumIncSum = 0;
-            let cumExpSum = 0;
-            let incomePoints, expensePoints;
+        const incGrad = ctx.createLinearGradient(0, 0, 0, 300);
+        incGrad.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
+        incGrad.addColorStop(1, 'rgba(16, 185, 129, 0.00)');
 
-            if (incomes.length === 0 && expenses.length === 0) {
-                incomePoints = sortedDates.map((_, i) => Math.round(45000 + (i * 1100)));
-                expensePoints = sortedDates.map((_, i) => Math.round(12000 + (i * 850) + (Math.sin(i) * 1200)));
-            } else {
-                incomePoints = sortedDates.map(d => {
-                    cumIncSum += dailyMap[d].inc;
-                    return cumIncSum;
-                });
-                expensePoints = sortedDates.map(d => {
-                    cumExpSum += dailyMap[d].exp;
-                    return cumExpSum;
-                });
-            }
+        const expGrad = ctx.createLinearGradient(0, 0, 0, 300);
+        expGrad.addColorStop(0, 'rgba(239, 68, 68, 0.22)');
+        expGrad.addColorStop(1, 'rgba(239, 68, 68, 0.00)');
 
-            const incGrad = ctx.createLinearGradient(0, 0, 0, 300);
-            incGrad.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
-            incGrad.addColorStop(1, 'rgba(16, 185, 129, 0.00)');
-
-            const expGrad = ctx.createLinearGradient(0, 0, 0, 300);
-            expGrad.addColorStop(0, 'rgba(239, 68, 68, 0.22)');
-            expGrad.addColorStop(1, 'rgba(239, 68, 68, 0.00)');
-
-            new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: labels,
-                    datasets: [
-                        {
-                            label: 'Cumulative Income',
-                            data: incomePoints,
-                            borderColor: '#10B981',
-                            backgroundColor: incGrad,
-                            fill: true,
-                            tension: 0.38,
-                            borderWidth: 2,
-                            pointRadius: 0,
-                            pointHoverRadius: 5,
-                            pointHoverBackgroundColor: '#10B981'
-                        },
-                        {
-                            label: 'Cumulative Expenses',
-                            data: expensePoints,
-                            borderColor: '#EF4444',
-                            backgroundColor: expGrad,
-                            fill: true,
-                            tension: 0.38,
-                            borderWidth: 2,
-                            pointRadius: 0,
-                            pointHoverRadius: 5,
-                            pointHoverBackgroundColor: '#EF4444'
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    interaction: { intersect: false, mode: 'index' },
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            align: 'end',
-                            labels: {
-                                boxWidth: 8,
-                                boxHeight: 8,
-                                usePointStyle: true,
-                                pointStyle: 'circle',
-                                font: { family: 'Inter', size: 11, weight: '600' },
-                                color: '#64748B'
-                            }
-                        },
-                        tooltip: getBklitTooltipOptions()
+        cashFlowChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: isMonthly ? 'Monthly Income' : 'Cumulative Income',
+                        data: incomePoints,
+                        borderColor: '#10B981',
+                        backgroundColor: incGrad,
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2.5,
+                        pointRadius: isMonthly ? 4 : 0,
+                        pointBackgroundColor: '#10B981',
+                        pointHoverRadius: 6,
+                        pointHoverBackgroundColor: '#10B981'
                     },
-                    scales: {
-                        x: {
-                            grid: { display: false },
-                            ticks: { font: { family: 'Inter', size: 10 }, color: '#94A3B8', autoSkip: true, maxTicksLimit: 12 }
-                        },
-                        y: {
-                            grid: { color: '#F1F5F9', borderDash: [4, 4] },
-                            ticks: {
-                                font: { family: 'Inter', size: 10 },
-                                color: '#94A3B8',
-                                callback: v => `₹${(v / 1000).toFixed(0)}k`
-                            }
+                    {
+                        label: isMonthly ? 'Monthly Outflow' : 'Cumulative Outflow',
+                        data: expensePoints,
+                        borderColor: '#EF4444',
+                        backgroundColor: expGrad,
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 2.5,
+                        pointRadius: isMonthly ? 4 : 0,
+                        pointBackgroundColor: '#EF4444',
+                        pointHoverRadius: 6,
+                        pointHoverBackgroundColor: '#EF4444'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { intersect: false, mode: 'index' },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            boxWidth: 8,
+                            boxHeight: 8,
+                            usePointStyle: true,
+                            pointStyle: 'circle',
+                            font: { family: 'Inter', size: 11, weight: '600' },
+                            color: '#64748B'
+                        }
+                    },
+                    tooltip: getBklitTooltipOptions()
+                },
+                scales: {
+                    x: {
+                        grid: { display: false },
+                        ticks: { font: { family: 'Inter', size: 11 }, color: '#64748B', autoSkip: true, maxTicksLimit: 12 }
+                    },
+                    y: {
+                        grid: { color: '#F1F5F9', borderDash: [4, 4] },
+                        ticks: {
+                            font: { family: 'Inter', size: 10 },
+                            color: '#94A3B8',
+                            callback: v => v >= 1000 ? `₹${(v / 1000).toFixed(0)}k` : `₹${v}`
                         }
                     }
                 }
-            });
-
-        } catch (err) {
-            console.error("Cash flow chart load failed:", err);
-        }
+            }
+        });
     }
 
     async function loadAnomalies() {

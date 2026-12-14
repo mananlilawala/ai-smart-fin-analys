@@ -1,7 +1,8 @@
-from datetime import date, timedelta
-from typing import List
+import calendar
+from datetime import date, datetime, timedelta
+from typing import List, Optional, Dict, Any
 import numpy as np
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 
@@ -228,3 +229,220 @@ def get_forecast(
             
     db.commit()
     return {"forecasts": forecasts}
+
+@router.get("/period-review", response_model=schemas.PeriodReviewResponse)
+def get_period_review(
+    period_type: str = Query("month", description="'month' or 'week'"),
+    year: Optional[int] = Query(None),
+    month: Optional[int] = Query(None),
+    week_start: Optional[str] = Query(None),
+    start_date: Optional[str] = Query(None),
+    end_date: Optional[str] = Query(None),
+    current_user: models.User = Depends(auth.get_current_user),
+    db: Session = Depends(get_db)
+):
+    today = date.today()
+    
+    # 1. Determine date range
+    if start_date and end_date:
+        try:
+            p_start = datetime.strptime(start_date, "%Y-%m-%d").date()
+            p_end = datetime.strptime(end_date, "%Y-%m-%d").date()
+        except ValueError:
+            raise HTTPException(status_code=400, detail="Invalid date format. Expected YYYY-MM-DD.")
+        p_label = f"{p_start.strftime('%b %d, %Y')} – {p_end.strftime('%b %d, %Y')}"
+    elif period_type == "week":
+        if week_start:
+            try:
+                p_start = datetime.strptime(week_start, "%Y-%m-%d").date()
+            except ValueError:
+                raise HTTPException(status_code=400, detail="Invalid week_start format.")
+        else:
+            p_start = today - timedelta(days=today.weekday()) # Monday
+        p_end = p_start + timedelta(days=6) # Sunday
+        week_num = p_start.isocalendar()[1]
+        p_label = f"Week {week_num}: {p_start.strftime('%b %d')} – {p_end.strftime('%b %d, %Y')}"
+    else: # Month
+        y = year or today.year
+        m = month or today.month
+        p_start = date(y, m, 1)
+        last_day = calendar.monthrange(y, m)[1]
+        p_end = date(y, m, last_day)
+        p_label = f"{p_start.strftime('%B %Y')}"
+
+    # 2. Query user expenses and incomes within [p_start, p_end]
+    expenses = db.query(models.Expense).filter(
+        models.Expense.user_id == current_user.id,
+        models.Expense.date >= p_start,
+        models.Expense.date <= p_end
+    ).order_by(models.Expense.date.desc(), models.Expense.id.desc()).all()
+
+    incomes = db.query(models.Income).filter(
+        models.Income.user_id == current_user.id,
+        models.Income.date >= p_start,
+        models.Income.date <= p_end
+    ).order_by(models.Income.date.desc(), models.Income.id.desc()).all()
+
+    # Query anomalies for these expenses
+    expense_ids = [e.id for e in expenses]
+    anomalies_map = {}
+    if expense_ids:
+        anomalies = db.query(models.Anomaly).filter(
+            models.Anomaly.expense_id.in_(expense_ids)
+        ).all()
+        for a in anomalies:
+            anomalies_map[a.expense_id] = a
+
+    # 3. Calculate financial totals
+    total_logged_expenses = sum(float(e.amount) for e in expenses)
+    total_logged_income = sum(float(i.amount) for i in incomes)
+
+    # Category calculations
+    cat_totals = {}
+    cat_counts = {}
+    for e in expenses:
+        cat_name = e.category.name if e.category else "Other"
+        cat_totals[cat_name] = cat_totals.get(cat_name, 0.0) + float(e.amount)
+        cat_counts[cat_name] = cat_counts.get(cat_name, 0) + 1
+
+    cat_stats = []
+    top_cat = None
+    top_cat_amt = 0.0
+    for cat_name, amt in sorted(cat_totals.items(), key=lambda x: x[1], reverse=True):
+        if amt > top_cat_amt:
+            top_cat_amt = amt
+            top_cat = cat_name
+        pct = (amt / total_logged_expenses * 100) if total_logged_expenses > 0 else 0.0
+        cat_stats.append(schemas.PeriodCategoryStat(
+            category=cat_name,
+            amount=round(amt, 2),
+            percentage=round(pct, 1),
+            count=cat_counts[cat_name]
+        ))
+
+    # Daily breakdown from p_start to p_end
+    daily_map = {}
+    cur = p_start
+    while cur <= p_end:
+        daily_map[cur] = {
+            "income": 0.0,
+            "expenses": 0.0,
+            "count": 0
+        }
+        cur += timedelta(days=1)
+
+    for i in incomes:
+        if i.date in daily_map:
+            daily_map[i.date]["income"] += float(i.amount)
+            daily_map[i.date]["count"] += 1
+
+    for e in expenses:
+        if e.date in daily_map:
+            daily_map[e.date]["expenses"] += float(e.amount)
+            daily_map[e.date]["count"] += 1
+
+    daily_stats = []
+    for d, stats in sorted(daily_map.items()):
+        daily_stats.append(schemas.PeriodDailyStat(
+            date=d.strftime("%Y-%m-%d"),
+            day_name=d.strftime("%a"),
+            income=round(stats["income"], 2),
+            expenses=round(stats["expenses"], 2),
+            net=round(stats["income"] - stats["expenses"], 2),
+            count=stats["count"]
+        ))
+
+    # Unified transactions list
+    unified_tx = []
+    for e in expenses:
+        anomaly = anomalies_map.get(e.id)
+        unified_tx.append(schemas.PeriodTransactionItem(
+            id=e.id,
+            type="expense",
+            date=e.date,
+            title=e.merchant or "Expense",
+            category=e.category.name if e.category else "Other",
+            amount=float(e.amount),
+            payment_method=e.payment_method or "UPI",
+            is_anomaly=bool(anomaly),
+            z_score=float(anomaly.z_score) if anomaly else None
+        ))
+
+    for i in incomes:
+        unified_tx.append(schemas.PeriodTransactionItem(
+            id=i.id,
+            type="income",
+            date=i.date,
+            title=i.source or "Income",
+            category="Income",
+            amount=float(i.amount),
+            payment_method="Deposit",
+            is_anomaly=False,
+            z_score=None
+        ))
+
+    unified_tx.sort(key=lambda x: (x.date, x.id), reverse=True)
+
+    # Net and savings rate
+    net_savings = total_logged_income - total_logged_expenses
+    savings_rate = (net_savings / total_logged_income * 100) if total_logged_income > 0 else 0.0
+
+    # Summary
+    summary = schemas.PeriodSummaryStats(
+        total_income=round(total_logged_income, 2),
+        total_expenses=round(total_logged_expenses, 2),
+        net_savings=round(net_savings, 2),
+        savings_rate=round(savings_rate, 1),
+        transaction_count=len(unified_tx),
+        expense_count=len(expenses),
+        income_count=len(incomes),
+        anomaly_count=len(anomalies_map),
+        top_category=top_cat,
+        top_category_amount=round(top_cat_amt, 2)
+    )
+
+    # Natural language digest
+    currency_symbol = "₹" if current_user.currency == "INR" else current_user.currency
+    if len(unified_tx) == 0:
+        digest = f"No transactions recorded for {p_label}. Log expenses or scan receipts to generate your period review."
+    else:
+        digest_lines = [
+            f"Review for {p_label}: Total income {currency_symbol}{total_logged_income:,.2f} against expenses of {currency_symbol}{total_logged_expenses:,.2f}."
+        ]
+        if net_savings >= 0:
+            digest_lines.append(f"Net cash flow is positive with {currency_symbol}{net_savings:,.2f} retained ({savings_rate:.1f}% savings rate).")
+        else:
+            digest_lines.append(f"Net cash flow is negative by {currency_symbol}{abs(net_savings):,.2f}.")
+        
+        if top_cat:
+            digest_lines.append(f"Primary spending driver: {top_cat} at {currency_symbol}{top_cat_amt:,.2f}.")
+        
+        if anomalies_map:
+            digest_lines.append(f"⚠️ {len(anomalies_map)} anomalous transactions detected requiring review.")
+        else:
+            digest_lines.append("All transactions remained within standard variance thresholds.")
+            
+        digest = " ".join(digest_lines)
+
+    return schemas.PeriodReviewResponse(
+        period_type=period_type,
+        period_label=p_label,
+        start_date=p_start.strftime("%Y-%m-%d"),
+        end_date=p_end.strftime("%Y-%m-%d"),
+        currency=current_user.currency or "INR",
+        summary=summary,
+        categories=cat_stats,
+        daily_stats=daily_stats,
+        transactions=unified_tx,
+        anomalies=[
+            {
+                "id": a.id,
+                "expense_id": a.expense_id,
+                "z_score": float(a.z_score),
+                "reason": a.reason
+            }
+            for a in anomalies_map.values()
+        ],
+        digest_text=digest
+    )
+

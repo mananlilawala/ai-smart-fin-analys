@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Sliders
     const sliders = document.querySelectorAll(".category-slider");
     const resetSlidersBtn = document.getElementById("resetSlidersBtn");
+    const aiScenarioContainer = document.getElementById("aiScenarioContainer");
     
     // Top Summary elements
     const baseIncomeDisp = document.getElementById("baseIncomeDisp");
@@ -17,6 +18,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const simSavingsRate = document.getElementById("simSavingsRate");
     const simGoalImpact = document.getElementById("simGoalImpact");
 
+    let initialAutoApplied = false;
+
     // Listeners
     sliders.forEach(slider => {
         slider.addEventListener("input", onSliderChange);
@@ -26,19 +29,19 @@ document.addEventListener("DOMContentLoaded", () => {
         resetSlidersBtn.addEventListener("click", () => {
             sliders.forEach(slider => {
                 slider.value = 0;
-                const catName = slider.dataset.cat;
-                const labelVal = document.getElementById(`val${catName}`);
-                if (labelVal) {
-                    labelVal.className = "badge bg-light text-dark border";
-                    labelVal.textContent = "0% change";
-                }
+                updateSliderBadge(slider, 0);
             });
+            if (aiScenarioContainer) aiScenarioContainer.innerHTML = "";
+            // Clean URL query parameters without reloading
+            if (window.location.search) {
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
             triggerSimulation();
         });
     }
 
-    // Run initial baseline fetch
-    triggerSimulation();
+    // Run initial startup sequence
+    initSimulator();
     loadFixedExpenses();
 
     // Logout handling
@@ -51,6 +54,144 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
         removeToken();
         window.location.href = "/static/login.html";
+    }
+
+    async function initSimulator() {
+        const baselineData = await triggerSimulation();
+        if (baselineData && baselineData.category_breakdown && !initialAutoApplied) {
+            const applied = checkAndApplyUrlScenario(baselineData.category_breakdown);
+            if (applied) {
+                initialAutoApplied = true;
+                await triggerSimulation();
+            }
+        }
+    }
+
+    function updateSliderBadge(slider, pct) {
+        const catName = slider.dataset.cat;
+        const labelVal = document.getElementById(`val${catName}`);
+        if (!labelVal) return;
+
+        if (pct === 0) {
+            labelVal.className = "badge bg-light text-dark border";
+            labelVal.textContent = "0% change";
+        } else if (pct > 0) {
+            labelVal.className = "badge bg-danger-subtle text-danger border border-danger-subtle";
+            labelVal.textContent = `+${pct}% spend`;
+        } else {
+            labelVal.className = "badge bg-success-subtle text-success border border-success-subtle";
+            labelVal.textContent = `${pct}% spend`;
+        }
+    }
+
+    function checkAndApplyUrlScenario(breakdown) {
+        const urlParams = new URLSearchParams(window.location.search);
+        const hasAuto = urlParams.get("auto_apply") === "true" || urlParams.has("cat") || urlParams.has("cut_amount") || urlParams.has("cut_pct");
+        if (!hasAuto) return false;
+
+        const recTitle = urlParams.get("title") || "AI Recommended Savings Plan";
+        const targetCat = urlParams.get("cat") || "Food";
+        const cutAmount = parseFloat(urlParams.get("cut_amount")) || 0;
+        const cutPctParam = parseFloat(urlParams.get("cut_pct"));
+
+        let appliedChanges = [];
+
+        // 1. Specific Target Category
+        const slider = document.querySelector(`.category-slider[data-cat="${targetCat}"]`);
+        if (slider) {
+            let pct = 0;
+            if (!isNaN(cutPctParam) && cutPctParam !== 0) {
+                pct = cutPctParam;
+            } else if (cutAmount > 0 && breakdown && breakdown.length > 0) {
+                const catData = breakdown.find(b => b.category.toLowerCase() === targetCat.toLowerCase());
+                const baseSpend = (catData && catData.original > 0) ? catData.original : 10000;
+                pct = -Math.round((cutAmount / baseSpend) * 100);
+                // Snap to steps of 5 and clamp between -50 and 50
+                pct = Math.round(pct / 5) * 5;
+                pct = Math.max(-50, Math.min(50, pct));
+                if (pct === 0) pct = -5;
+            } else {
+                pct = -20;
+            }
+
+            slider.value = pct;
+            updateSliderBadge(slider, pct);
+            appliedChanges.push({
+                cat: targetCat,
+                pct: pct,
+                amount: cutAmount > 0 ? cutAmount : null
+            });
+
+            // Highlight slider container
+            const sliderParent = slider.closest(".mb-4");
+            if (sliderParent) {
+                sliderParent.style.transition = "all 0.3s ease";
+                sliderParent.style.padding = "0.75rem";
+                sliderParent.style.borderRadius = "0.5rem";
+                sliderParent.style.backgroundColor = "rgba(16, 185, 129, 0.08)";
+                sliderParent.style.border = "1.5px solid rgba(16, 185, 129, 0.35)";
+            }
+        }
+
+        // 2. Direct Category Adjustments in URL (e.g. ?Food=-15&Shopping=-15)
+        sliders.forEach(s => {
+            const catName = s.dataset.cat;
+            if (catName !== targetCat && urlParams.has(catName)) {
+                const val = parseInt(urlParams.get(catName));
+                if (!isNaN(val)) {
+                    s.value = val;
+                    updateSliderBadge(s, val);
+                    appliedChanges.push({ cat: catName, pct: val, amount: null });
+                }
+            }
+        });
+
+        // 3. Render AI Plan Banner
+        if (appliedChanges.length > 0 && aiScenarioContainer) {
+            let summaryText = "";
+            const first = appliedChanges[0];
+            if (cutAmount > 0) {
+                summaryText = `Reduced <strong>${escapeHtml(first.cat)}</strong> spending by <strong>₹${cutAmount.toLocaleString("en-IN")}</strong> (${Math.abs(first.pct)}% cut) as recommended by your AI Checkup!`;
+            } else {
+                const parts = appliedChanges.map(c => `<strong>${escapeHtml(c.cat)}</strong> by ${c.pct}%`);
+                summaryText = `Automatically adjusted ${parts.join(" and ")} to test your savings plan.`;
+            }
+
+            aiScenarioContainer.innerHTML = `
+                <div class="alert alert-success d-flex flex-wrap align-items-center justify-content-between p-3 mb-4 rounded-3 border-2 border-success shadow-sm fade-in">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px; font-size: 1.15rem;">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-success d-flex align-items-center gap-2 flex-wrap" style="font-size: 0.95rem;">
+                                <span class="badge bg-success text-white px-2 py-0.5">AI Scenario Active</span>
+                                <span>${escapeHtml(recTitle)}</span>
+                            </div>
+                            <div class="small text-dark mt-1">
+                                ${summaryText} Check the new projected savings and goal impact below.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2 mt-md-0">
+                        <button type="button" class="btn btn-outline-secondary btn-sm" id="clearAiPlanBtn">
+                            <i class="fa-solid fa-rotate-left me-1"></i> Reset to Baseline
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const clearBtn = document.getElementById("clearAiPlanBtn");
+            if (clearBtn) {
+                clearBtn.addEventListener("click", () => {
+                    if (resetSlidersBtn) resetSlidersBtn.click();
+                });
+            }
+
+            return true;
+        }
+
+        return false;
     }
 
     async function loadFixedExpenses() {
@@ -97,23 +238,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let debounceTimeout;
     function onSliderChange(e) {
-        const catName = e.target.dataset.cat;
         const pct = parseInt(e.target.value);
-        
-        // Update label badge style & text
-        const labelVal = document.getElementById(`val${catName}`);
-        if (labelVal) {
-            if (pct === 0) {
-                labelVal.className = "badge bg-light text-dark border";
-                labelVal.textContent = "0% change";
-            } else if (pct > 0) {
-                labelVal.className = "badge bg-danger-subtle text-danger border border-danger-subtle";
-                labelVal.textContent = `+${pct}% spend`;
-            } else {
-                labelVal.className = "badge bg-success-subtle text-success border border-success-subtle";
-                labelVal.textContent = `${pct}% spend`;
-            }
-        }
+        updateSliderBadge(e.target, pct);
 
         // Debounce actual API call
         clearTimeout(debounceTimeout);
@@ -193,8 +319,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 simGoalImpact.innerHTML = `<i class="fa-solid fa-circle-info me-1"></i>No active savings change timeline impact modeled.`;
             }
 
+            return data;
+
         } catch (err) {
             console.error("Simulation run failed:", err);
+            return null;
         }
     }
 
@@ -218,6 +347,16 @@ document.addEventListener("DOMContentLoaded", () => {
                 element.textContent = `${prefix}${target.toLocaleString("en-IN", {maximumFractionDigits: 0})}${suffix}`;
             }
         }, stepTime);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return String(str)
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
     }
 });
 

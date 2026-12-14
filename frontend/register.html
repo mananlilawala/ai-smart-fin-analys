@@ -47,38 +47,36 @@
             <a href="/" class="navbar-brand-fin justify-content-center mb-2" style="color: var(--color-primary) !important;">
                 <i class="fa-solid fa-wallet text-success"></i> Smart<span>Finance</span>
             </a>
-            <h5 class="fw-bold mt-3 text-dark">Create your account</h5>
-            <p class="text-muted small">Access personalized AI-driven financial analytics</p>
+            <h5 class="fw-bold mt-3 text-dark">Create Local Profile</h5>
+            <p class="text-muted small">Initialize your private financial vault on this device</p>
+            <div class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill bg-light border border-dark small text-dark fw-bold mb-1" style="font-size: 0.72rem;">
+                <span style="color: #10B981;">●</span> 100% On-Device • No Email Required
+            </div>
         </div>
 
         <!-- Alert Notification Panel -->
         <div id="alertContainer" class="d-none alert alert-danger alert-dismissible fade show border-0 py-2 small" role="alert">
-            <span id="alertMessage">An error occurred during registration.</span>
+            <span id="alertMessage">An error occurred during profile creation.</span>
         </div>
 
         <!-- Form -->
         <form id="registerForm" novalidate>
             <div class="form-group-fin">
-                <label for="name" class="form-label-fin">Full Name</label>
-                <input type="text" id="name" class="form-control-fin" placeholder="Manan Lilawala" required>
-            </div>
-
-            <div class="form-group-fin">
-                <label for="email" class="form-label-fin">Email Address</label>
-                <input type="email" id="email" class="form-control-fin" placeholder="name@company.com" required>
+                <label for="name" class="form-label-fin">Your Name / Username</label>
+                <input type="text" id="name" class="form-control-fin" placeholder="e.g. Manan" autocomplete="username" required>
             </div>
 
             <div class="row g-2">
                 <div class="col-sm-6">
                     <div class="form-group-fin">
                         <label for="password" class="form-label-fin">Password</label>
-                        <input type="password" id="password" class="form-control-fin" placeholder="••••••••" required>
+                        <input type="password" id="password" class="form-control-fin" placeholder="••••••••" autocomplete="new-password" required>
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="form-group-fin">
                         <label for="confirmPassword" class="form-label-fin">Confirm Password</label>
-                        <input type="password" id="confirmPassword" class="form-control-fin" placeholder="••••••••" required>
+                        <input type="password" id="confirmPassword" class="form-control-fin" placeholder="••••••••" autocomplete="new-password" required>
                     </div>
                 </div>
             </div>
@@ -91,18 +89,18 @@
                     <option value="EUR">EUR (€)</option>
                     <option value="GBP">GBP (£)</option>
                 </select>
-                <small class="text-muted mt-1 d-block" style="font-size: 0.75rem;">Your account currency is fixed upon registration.</small>
+                <small class="text-muted mt-1 d-block" style="font-size: 0.75rem;">Stored locally in your on-device SQLite database.</small>
             </div>
 
             <button type="submit" class="btn btn-fin-primary w-100 py-2 mt-2" id="submitBtn">
                 <span class="spinner-border spinner-border-sm me-2 d-none" id="loadingSpinner" role="status" aria-hidden="true"></span>
-                Create Account
+                Create Local Profile & Start
             </button>
         </form>
 
         <!-- Redirect to Login -->
         <div class="text-center mt-4 border-top pt-3">
-            <p class="text-muted small mb-0">Already have an account? <a href="/static/login.html" class="fw-semibold text-secondary text-decoration-none">Log In</a></p>
+            <p class="text-muted small mb-0">Already created a profile? <a href="/static/login.html" class="fw-semibold text-secondary text-decoration-none">Unlock Workspace</a></p>
         </div>
     </div>
 

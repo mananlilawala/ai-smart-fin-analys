@@ -38,6 +38,9 @@
                     <a href="/static/transactions.html"><i class="fa-solid fa-receipt"></i> Transactions</a>
                 </li>
                 <li class="sidebar-menu-item">
+                    <a href="/static/review.html"><i class="fa-solid fa-calendar-check"></i> Period Review</a>
+                </li>
+                <li class="sidebar-menu-item">
                     <a href="/static/scan-receipt.html"><i class="fa-solid fa-camera"></i> Scan Receipt</a>
                 </li>
             </ul>
@@ -101,14 +104,17 @@
                 <!-- Cash Flow Trend Area Chart -->
                 <div class="col-lg-7">
                     <div class="fin-card h-100">
-                        <div class="card-header-flex">
+                        <div class="card-header-flex flex-wrap gap-2">
                             <div>
                                 <h5 class="card-title-main">
                                     <i class="fa-solid fa-chart-area text-primary"></i> Cash Flow Trajectory
                                 </h5>
-                                <div class="card-subtitle-sub">Income vs Outflow spline curves with area gradients</div>
+                                <div class="card-subtitle-sub" id="cashFlowTimelineSubtitle">Monthly income vs outflow comparison</div>
                             </div>
-                            <span class="badge-fin badge-fin-info">Timeline Trend</span>
+                            <div class="bklit-segmented-tabs" id="cashFlowGranularityGroup">
+                                <button type="button" class="bklit-tab-btn active" data-granularity="monthly">Monthly</button>
+                                <button type="button" class="bklit-tab-btn" data-granularity="daily">Daily</button>
+                            </div>
                         </div>
                         <div style="height: 310px; position: relative;">
                             <canvas id="cashFlowChart"></canvas>
@@ -140,12 +146,12 @@
                 <div class="card-header-flex flex-column flex-sm-row gap-2 align-items-start align-items-sm-center">
                     <div>
                         <h5 class="card-title-main">
-                            <i class="fa-solid fa-triangle-exclamation text-danger"></i> Statistical Anomalies & Outliers
+                            <i class="fa-solid fa-triangle-exclamation text-warning"></i> Unusual Spending & Outliers
                         </h5>
-                        <div class="card-subtitle-sub">Transactions exceeding $\pm 2.5$ standard deviations from category mean</div>
+                        <div class="card-subtitle-sub">Purchases that were noticeably higher than your typical category spending</div>
                     </div>
                     <span class="badge-fin badge-fin-danger">
-                        <i class="fa-solid fa-bolt me-1"></i> Automated Z-Score Engine
+                        <i class="fa-solid fa-bolt me-1"></i> Smart Anomaly Scanner
                     </span>
                 </div>
                 
@@ -156,15 +162,15 @@
                                 <th>Date</th>
                                 <th>Merchant</th>
                                 <th>Category</th>
-                                <th>Z-Score</th>
+                                <th>Alert Level</th>
                                 <th>Amount</th>
-                                <th>Statistical Reason / Insight</th>
+                                <th>Reason / Insight</th>
                             </tr>
                         </thead>
                         <tbody id="anomalyTableBody">
                             <tr>
                                 <td colspan="6" class="text-center py-4 text-muted">
-                                    <span class="spinner-border spinner-border-sm me-2 text-primary" role="status"></span>Auditing transaction variance...
+                                    <span class="spinner-border spinner-border-sm me-2 text-primary" role="status"></span>Checking for unusual spending...
                                 </td>
                             </tr>
                         </tbody>

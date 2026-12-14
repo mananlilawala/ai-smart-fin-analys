@@ -62,39 +62,42 @@
             <a href="/" class="navbar-brand-fin justify-content-center mb-2" style="color: var(--color-primary) !important;">
                 <i class="fa-solid fa-wallet text-success"></i> Smart<span>Finance</span>
             </a>
-            <h5 class="fw-bold mt-3 text-dark">Welcome back</h5>
-            <p class="text-muted small">Enter your credentials to access your portal</p>
+            <h5 class="fw-bold mt-3 text-dark">Local Vault Access</h5>
+            <p class="text-muted small">Enter your username and password to unlock your on-device workspace</p>
+            <div class="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill bg-light border border-dark small text-dark fw-bold" style="font-size: 0.72rem;">
+                <span style="color: #10B981;">●</span> 100% On-Device • Zero Cloud Telemetry
+            </div>
         </div>
 
         <!-- Alert Notification Panel -->
         <div id="alertContainer" class="d-none alert alert-danger alert-dismissible fade show border-0 py-2 small" role="alert">
-            <span id="alertMessage">Incorrect email or password.</span>
+            <span id="alertMessage">Incorrect username or password.</span>
         </div>
 
         <!-- Form -->
         <form id="loginForm" novalidate>
             <div class="form-group-fin">
-                <label for="email" class="form-label-fin">Email Address</label>
-                <input type="email" id="email" class="form-control-fin" placeholder="name@company.com" required>
+                <label for="username" class="form-label-fin">Username / Name</label>
+                <input type="text" id="username" class="form-control-fin" placeholder="e.g. Manan" autocomplete="username" required>
             </div>
             
             <div class="form-group-fin">
                 <label for="password" class="form-label-fin">Password</label>
                 <div class="password-field-container">
-                    <input type="password" id="password" class="form-control-fin" placeholder="••••••••" required>
+                    <input type="password" id="password" class="form-control-fin" placeholder="••••••••" autocomplete="current-password" required>
                     <i class="fa-solid fa-eye password-toggle" id="togglePasswordBtn"></i>
                 </div>
             </div>
 
             <button type="submit" class="btn btn-fin-primary w-100 py-2 mt-2" id="submitBtn">
                 <span class="spinner-border spinner-border-sm me-2 d-none" id="loadingSpinner" role="status" aria-hidden="true"></span>
-                Log In
+                Unlock Local Workspace
             </button>
         </form>
 
         <!-- Redirect to Registration -->
         <div class="text-center mt-4 border-top pt-3">
-            <p class="text-muted small mb-0">Don't have an account? <a href="/static/register.html" class="fw-semibold text-secondary text-decoration-none">Create account</a></p>
+            <p class="text-muted small mb-0">First time using Finora? <a href="/static/register.html" class="fw-semibold text-secondary text-decoration-none">Create local profile</a></p>
         </div>
     </div>
 

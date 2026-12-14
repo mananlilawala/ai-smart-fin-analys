@@ -1,5 +1,6 @@
 from datetime import timedelta
 from fastapi import APIRouter, Depends, HTTPException, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 
 from app import models, schemas, auth
@@ -9,21 +10,30 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 
 @router.post("/register", response_model=schemas.UserResponse, status_code=status.HTTP_201_CREATED)
 def register(user_in: schemas.UserCreate, db: Session = Depends(get_db)):
-    # Check if user already exists
-    existing_user = db.query(models.User).filter(models.User.email == user_in.email).first()
+    clean_name = user_in.name.strip()
+    if not clean_name:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Name/Username is required."
+        )
+
+    # Check if a user with this name already exists
+    existing_user = db.query(models.User).filter(
+        func.lower(models.User.name) == func.lower(clean_name)
+    ).first()
     if existing_user:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="A user with this email address already exists."
+            detail="A user profile with this name/username already exists. Please choose a different name or log in."
         )
     
     # Hash password and create user
     hashed_password = auth.hash_password(user_in.password)
     new_user = models.User(
-        name=user_in.name,
-        email=user_in.email,
+        name=clean_name,
+        email=user_in.email.strip() if user_in.email and user_in.email.strip() else None,
         password_hash=hashed_password,
-        currency=user_in.currency
+        currency=user_in.currency or "INR"
     )
     
     db.add(new_user)
@@ -33,16 +43,28 @@ def register(user_in: schemas.UserCreate, db: Session = Depends(get_db)):
 
 @router.post("/login", response_model=schemas.Token)
 def login(login_in: schemas.UserLogin, db: Session = Depends(get_db)):
-    user = db.query(models.User).filter(models.User.email == login_in.email).first()
+    # Lookup by username/name or email
+    identifier = (login_in.username or login_in.name or login_in.email or "").strip()
+    if not identifier:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Username or Name is required to sign in."
+        )
+
+    user = db.query(models.User).filter(
+        (func.lower(models.User.name) == func.lower(identifier)) |
+        (func.lower(models.User.email) == func.lower(identifier))
+    ).first()
+
     if not user or not auth.verify_password(login_in.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Incorrect email or password",
+            detail="Incorrect username or password.",
             headers={"WWW-Authenticate": "Bearer"},
         )
     
     access_token = auth.create_access_token(
-        data={"sub": user.email, "user_id": user.id}
+        data={"sub": user.name, "name": user.name, "user_id": user.id}
     )
     
     return {"access_token": access_token, "token_type": "bearer"}

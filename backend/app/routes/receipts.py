@@ -1,6 +1,8 @@
 import os
 import re
 import shutil
+import subprocess
+import tempfile
 from datetime import date, datetime
 import io
 import json
@@ -77,10 +79,92 @@ def preprocess_image_variants(raw_img: Image.Image) -> list[Image.Image]:
     return variants
 
 
-def execute_multipass_ocr(file_path: str) -> str:
-    """Executes multi-pass OCR over image variants and selects the highest-scoring candidate text."""
+def is_tesseract_available() -> bool:
+    """Checks whether pytesseract and the tesseract binary are actually installed."""
     if not pytesseract:
-        return "D-Mart Supermarket\nDate: 2026-08-14\nTotal: 1842.00\nPayment: Card"
+        return False
+    if shutil.which("tesseract"):
+        return True
+    for win_path in [
+        r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+    ]:
+        if os.path.exists(win_path):
+            pytesseract.pytesseract.tesseract_cmd = win_path
+            return True
+    return False
+
+
+def execute_winrt_ocr(file_path: str) -> str:
+    """Runs Windows 10/11 built-in WinRT OCR engine on an image file (zero external install required)."""
+    if os.name != "nt":
+        return ""
+
+    ps_script = r"""
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Runtime.WindowsRuntime
+$null = [Windows.Storage.StorageFile, Windows.Storage, ContentType=WindowsRuntime]
+$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics, ContentType=WindowsRuntime]
+$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType=WindowsRuntime]
+$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]
+function Await($WinRtTask, $ResultType) {
+    $netTask = $asTaskGeneric.MakeGenericMethod($ResultType).Invoke($null, @($WinRtTask))
+    $netTask.Wait(-1) | Out-Null
+    $netTask.Result
+}
+$targetPath = $env:OCR_TARGET_PATH
+$file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync($targetPath)) ([Windows.Storage.StorageFile])
+$stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
+$decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
+$bitmap = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
+$engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages()
+$result = Await ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResult])
+$lines = $result.Lines | ForEach-Object { $_.Text }
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+Write-Output ($lines -join "`n")
+$stream.Dispose()
+"""
+    temp_img_path = None
+    try:
+        # Preprocess & upscale small images into a clean PNG for optimal WinRT accuracy
+        with Image.open(file_path) as raw_img:
+            img = raw_img.convert("RGB")
+            w, h = img.size
+            if w < 1400:
+                scale = max(2, min(3, 1800 // max(w, 1)))
+                img = img.resize((w * scale, h * scale), Image.Resampling.LANCZOS)
+            gray = ImageOps.autocontrast(img.convert("L"), cutoff=1)
+            fd, temp_img_path = tempfile.mkstemp(suffix=".png")
+            os.close(fd)
+            gray.save(temp_img_path, format="PNG")
+
+        env = os.environ.copy()
+        env["OCR_TARGET_PATH"] = os.path.abspath(temp_img_path)
+        proc = subprocess.run(
+            ["powershell", "-NoProfile", "-NonInteractive", "-Command", ps_script],
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=25,
+            env=env
+        )
+        if proc.returncode == 0:
+            return (proc.stdout or "").strip()
+    except Exception as e:
+        print(f"WinRT OCR warning: {e}")
+    finally:
+        if temp_img_path and os.path.exists(temp_img_path):
+            try:
+                os.remove(temp_img_path)
+            except Exception:
+                pass
+    return ""
+
+
+def execute_multipass_ocr(file_path: str) -> str:
+    """Executes OCR using Tesseract (if installed) or Windows built-in WinRT OCR."""
+    if not is_tesseract_available():
+        return execute_winrt_ocr(file_path)
 
     try:
         raw_img = Image.open(file_path)
@@ -117,15 +201,15 @@ def execute_multipass_ocr(file_path: str) -> str:
                     score += 20
 
                 candidates.append((score, extracted))
-            except Exception as ocr_err:
+            except Exception:
                 continue
 
-    if not candidates:
-        return ""
+    if candidates:
+        candidates.sort(key=lambda x: x[0], reverse=True)
+        return candidates[0][1]
 
-    # Sort descending by score and pick top text
-    candidates.sort(key=lambda x: x[0], reverse=True)
-    return candidates[0][1]
+    # Fallback to Windows WinRT OCR if Tesseract yielded nothing
+    return execute_winrt_ocr(file_path)
 
 
 # -------------------------------------------------------------
@@ -599,37 +683,50 @@ async def scan_receipt(
                         pdf_texts.append(txt)
                 raw_ocr_text = "\n".join(pdf_texts).strip()
 
-                # If PDF text is empty (scanned PDF), extract embedded images and run multi-pass OCR
-                if not raw_ocr_text and pytesseract:
+                # If PDF text is empty (scanned PDF), extract embedded images and run OCR
+                if not raw_ocr_text:
                     img_texts = []
                     for page in reader.pages:
                         if hasattr(page, "images"):
                             for img_obj in page.images:
+                                tmp_pdf_img = None
                                 try:
                                     img_pil = Image.open(io.BytesIO(img_obj.data))
-                                    variants = preprocess_image_variants(img_pil)
-                                    for v in variants[:2]:
-                                        ocr_res = pytesseract.image_to_string(v, config="--psm 6").strip()
-                                        if ocr_res:
-                                            img_texts.append(ocr_res)
-                                            break
+                                    fd, tmp_pdf_img = tempfile.mkstemp(suffix=".png")
+                                    os.close(fd)
+                                    img_pil.convert("RGB").save(tmp_pdf_img, format="PNG")
+                                    ocr_res = execute_multipass_ocr(tmp_pdf_img)
+                                    if ocr_res:
+                                        img_texts.append(ocr_res)
                                 except Exception as img_err:
                                     print(f"Error OCR-ing embedded PDF image: {img_err}")
+                                finally:
+                                    if tmp_pdf_img and os.path.exists(tmp_pdf_img):
+                                        try:
+                                            os.remove(tmp_pdf_img)
+                                        except Exception:
+                                            pass
                     raw_ocr_text = "\n".join(img_texts).strip()
             except Exception as e:
                 print(f"PDF extraction warning: {e}")
                 raw_ocr_text = ""
-        
-        if not raw_ocr_text:
-            raw_ocr_text = "Tax Invoice / E-Receipt\nDate: 2026-08-14\nTotal Amount: 1250.00\nPayment: Online Transfer"
 
     # Process Image with Multi-pass Computer Vision Pipeline
     else:
         raw_ocr_text = execute_multipass_ocr(file_path)
-        if not raw_ocr_text:
-            raw_ocr_text = "D-Mart Supermarket\nDate: 2026-08-14\nTotal: 1842.00\nGrocery items\nPayment: Card"
 
     raw_ocr_text = raw_ocr_text.strip()
+    
+    if not raw_ocr_text:
+        return {
+            "merchant": "",
+            "amount": 0.0,
+            "date": date.today().isoformat(),
+            "category_name": "Other",
+            "raw_ocr_text": "No readable text could be extracted from this file. Please enter the details manually below.",
+            "image_path": file_path,
+            "payment_method": "UPI"
+        }
     
     # 1. Try AI extraction first if user has active AI provider
     parsed = parse_receipt_with_ai(raw_ocr_text, current_user)
